@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>날개가 지는 순간</title>
-<meta name="claude:search" content="날개 단면 주위를 흐르는 공기를 연기 줄처럼 보여 주는 2D 풍동 애니메이션입니다. 받음각 막대를 올리면 들어 올리는 힘 화살표가 커지다가 15° 근처에서 흐름이 날개에서 떨어지며(실속) 붉게 흐트러집니다. 받음각-양력 그래프, 실속한 날개 뒤에서 소용돌이가 위·아래 번갈아 떨어지며 힘(초록 위로 드는 몫·주황 뒤로 끄는 몫·분홍 합친 힘)이 흔들리는 속도 색 지도, 날개 이름표, 양력 계산 미션과 AI 판단 코너가 있습니다.">
+<meta name="claude:search" content="날개 단면 주위를 흐르는 공기를 연기 줄처럼 보여 주는 2D 풍동 애니메이션입니다. 받음각 막대를 올리면 들어 올리는 힘 화살표가 커지다가 15° 근처에서 흐름이 날개에서 떨어지며(실속) 붉게 흐트러집니다. 받음각-양력 그래프, 실속한 날개 뒤에서 소용돌이가 위·아래 번갈아 떨어지며 힘(초록 위로 드는 몫·주황 뒤로 끄는 몫·분홍 합친 힘)이 흔들리는 속도 색 지도, 받음각에 따라 압력 중심(힘이 걸리는 점)이 움직이고 무게 중심과의 거리로 돌리는 크기(모멘트)가 바뀌는 휜 날개·대칭 날개 비교, 날개 이름표, 양력 계산 미션과 AI 판단 코너가 있습니다.">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="날개가 지는 순간 · 주판봇의 초파리 추적 대작전 2편">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,7 @@
 #tun2{height:clamp(300px,44vw,470px)}
 .leg2{position:absolute;right:10px;bottom:8px;display:flex;align-items:center;gap:6px;font-size:12px;background:#ffffffe6;border-radius:6px;padding:2px 8px}
 .leg2 i{display:block;width:90px;height:10px;border-radius:5px;background:linear-gradient(90deg,#0b1f5c,#196ec8,#3ec7d6,#78dc8c,#f2d23c)}
+#tun3{height:clamp(300px,40vw,430px)}
 </style>
 </head>
 <body>
@@ -80,6 +81,38 @@
   <div class="mbox" style="margin-top:16px">
     <h3>이 현상의 이름</h3>
     <span style="font-size:15px">날개나 기둥 뒤에서 소용돌이가 위·아래 번갈아 떨어지는 것을 <b>소용돌이 떨어짐(와류 흘림, vortex shedding)</b>이라고 부릅니다. 2장 원기둥 뒤 흐름과 같은 현상이 실속한 날개에서도 일어납니다.</span>
+  </div>
+</section>
+
+<section class="wrap blk" id="cp">
+  <div class="lvh"><div class="hex">+</div><h2>힘은 어디에 걸리나 — 압력 중심</h2></div>
+  <div id="t5"></div>
+  <div class="stage">
+    <div class="view" id="tun3"><canvas id="cv3" aria-label="받음각에 따라 압력 중심이 움직이는 날개 그림"></canvas>
+      <div class="vtag" aria-live="polite"><b id="st3"></b><span id="ss3"></span></div>
+      <div class="stampx">설명용 모형</div>
+    </div>
+    <div class="panel">
+      <div class="row" style="margin-top:0"><button class="bt on" id="wc" aria-pressed="true">휜 날개</button><button class="bt" id="wsym" aria-pressed="false">대칭 날개</button></div>
+      <div class="glabel"><label for="al3">받음각</label><span id="al3v"></span></div>
+      <input type="range" id="al3" min="0" max="22" step="1" value="5">
+      <div class="glabel"><label for="cg3">무게 중심 위치 (앞에서부터)</label><span id="cg3v"></span></div>
+      <input type="range" id="cg3" min="0.15" max="0.5" step="0.01" value="0.3">
+      <canvas id="cpg" style="width:100%;height:190px;margin-top:8px;background:#fff;border:1px solid var(--rule);border-radius:10px" aria-label="받음각에 따른 압력 중심 위치 그래프"></canvas>
+      <div style="font-size:14px;color:var(--muted);margin-top:4px">압력 중심이 날개 앞에서부터 어디쯤 있는지 (0 앞 끝 · 1 뒤 끝)</div>
+    </div>
+  </div>
+  <div class="mbox" style="margin-top:14px"><div class="chain" id="mom"></div><div id="momw" style="font-size:16px;margin-top:6px"></div></div>
+  <div id="ms3"></div>
+  <div id="t6"></div>
+  <div class="mbox" style="margin-top:14px">
+    <h3>숫자로 보기</h3>
+    <span style="font-size:15px">길이 10cm 휜 날개, 무게 중심은 앞에서 3cm. 받음각 5°이면 압력 중심은 앞에서 약 3.8cm, 힘은 0.4N입니다. 두 점이 0.8cm(0.008m) 떨어져 있으니 0.4 × 0.008 = 0.0032만큼 앞을 숙이게 돌립니다. 받음각을 12°로 올리면 압력 중심이 약 3.2cm로 앞으로 오고 힘은 0.75N, 거리는 0.2cm라서 0.75 × 0.002 = 0.0015로 돌리는 크기가 절반쯤으로 줄어듭니다. 각도만 바꿨는데 기수를 돌리는 크기가 바뀌는 것, 이것이 드론이 바람을 받으면 갑자기 고개를 드는 이유 중 하나입니다.</span>
+  </div>
+  <div class="quiz" id="q4"></div>
+  <div class="mbox" style="margin-top:16px">
+    <h3>이 이름들</h3>
+    <span style="font-size:15px">날개 곳곳의 작은 힘을 모두 합친 힘이 걸리는 점을 <b>압력 중심(center of pressure)</b>, 힘 × 떨어진 거리로 생기는 돌리는 크기를 <b>모멘트</b>라고 부릅니다. 휜 날개는 압력 중심이 움직여서 계산이 번거로우므로, 기술자들은 각도가 바뀌어도 돌리는 크기가 거의 그대로인 점을 따로 잡아 씁니다. 이 점이 <b>공력 중심</b>(그림의 주황 마름모)이고, 보통 속도에서는 앞에서 약 1/4, 소리보다 빠르면 1/2 쪽으로 옮겨 갑니다.</span>
   </div>
 </section>
 
@@ -252,6 +285,76 @@ LAB.loop(dt=>{if(!paused){step(dt);acc+=dt;while(acc>1/60){acc-=1/60;hist.push(u
  $('st2').textContent=stall()?'소용돌이가 번갈아 떨어지는 중':'흐름이 날개에 붙어 있음';
  $('ss2').textContent=stall()?'떨어진 소용돌이 '+count+'개 · 위로 드는 힘 '+up().toFixed(2):'위로 드는 힘 '+up().toFixed(2)+' (흔들림 없음)'});
 new ResizeObserver(()=>{}).observe(cv);
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+LAB.talk('#t5',[['robo','calc','힘은 날개 한가운데 걸리는 거 아냐? 계산 끝!'],['asst','report','날개 위아래의 작은 힘을 다 합치면 한 점에 걸린 힘 하나가 돼요. 그 점이 각도에 따라 움직여요.'],['fly','magnify','초록 점을 봐. 각도를 올리면 앞으로 기어가.']]);
+LAB.quiz('#q4',{q:'대칭 날개에서 받음각을 5°에서 10°로 올리면 압력 중심은?',o:['앞으로 간다','뒤로 간다','앞에서 1/4 근처에 그대로 있다'],a:2,why:'위아래가 같은 대칭 날개는 실속 전까지 힘이 커져도 걸리는 점이 1/4 근처에 머뭅니다. 휜 날개만 점이 움직여요.'});
+const done=LAB.mission('#ms3',['① 휜 날개에서 압력 중심이 가장 앞에 오는 각도 찾기','② 대칭 날개로 바꿔 각도를 5° 넘게 움직여도 점이 그대로인 것 보기','③ 무게 중심을 옮겨 돌리는 크기를 거의 0으로 만들기']);
+let A=5,CG=.3,cam=true,symMin=99,symMax=-99;
+const CL=a=>cam?(a<=15?0.3+0.1*a:1.8-0.09*(a-15)):(a<=14?0.1*a:1.4-0.09*(a-14));
+const XCP=a=>{const st=cam?15:14;let x;if(cam){x=a<=15?0.25+0.1/CL(a):0.25+0.1/1.8+0.014*(a-15)}else{x=a<=14?0.25:0.25+0.016*(a-14)}return Math.min(.9,x)};
+const geo=c=>{const m=c?.04:0,p=.4,tk=.12,yc=x=>m?(x<p?m/p/p*(2*p*x-x*x):m/(1-p)/(1-p)*((1-2*p)+2*p*x-x*x)):0,yt=x=>5*tk*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4);return{yc,yt}};
+$('al3').addEventListener('input',e=>{A=+e.target.value});$('cg3').addEventListener('input',e=>{CG=+e.target.value});
+const setW=c=>{cam=c;$('wc').classList.toggle('on',c);$('wsym').classList.toggle('on',!c);$('wc').setAttribute('aria-pressed',c);$('wsym').setAttribute('aria-pressed',!c);symMin=99;symMax=-99};
+$('wc').onclick=()=>setW(true);$('wsym').onclick=()=>setW(false);
+const cv=$('cv3'),gr=$('cpg');
+const arrow=(g,x0,y0,x1,y1,c,lw)=>{g.strokeStyle=c;g.fillStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const an=Math.atan2(y1-y0,x1-x0),k=Math.max(7,lw*3);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-k*Math.cos(an-.45),y1-k*Math.sin(an-.45));g.lineTo(x1-k*Math.cos(an+.45),y1-k*Math.sin(an+.45));g.fill()};
+const tag=(g,t,x,y,c)=>{g.font='bold 13px sans-serif';const tw=g.measureText(t).width;g.fillStyle='rgba(255,255,255,.92)';g.strokeStyle=c;g.lineWidth=1.2;g.beginPath();g.roundRect?g.roundRect(x-4,y-14,tw+8,20,6):g.rect(x-4,y-14,tw+8,20);g.fill();g.stroke();g.fillStyle=c;g.fillText(t,x,y)};
+function draw(){const {g,w,h}=LAB.fit(cv);g.fillStyle='#fff';g.fillRect(0,0,w,h);
+ const sc=Math.min(w*.66,h*1.45),ox=w*.2,oy=h*.5,a=A*Math.PI/180,{yc,yt}=geo(cam);
+ const P=(xa,ya)=>[ox+xa*sc,oy-ya*sc];
+ // 바람 (아래 왼쪽에서 받음각만큼 기울어 들어옴)
+ for(let k=-1;k<=1;k++){const bx=w*.03,by=oy+k*sc*.13+sc*.05,L=Math.min(w*.13,70);arrow(g,bx,by,bx+L*Math.cos(a),by-L*Math.sin(a),'#9aa7b4',2)}
+ g.fillStyle='#5b6874';g.font='12px sans-serif';g.fillText('바람 '+A+'°',w*.03,oy+sc*.27);
+ // 시위선과 눈금
+ g.strokeStyle='#c5ccd6';g.setLineDash([5,5]);g.lineWidth=1.2;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+sc,oy);g.stroke();
+ const ry=oy+h*.3;g.setLineDash([]);g.strokeStyle='#5b6874';g.fillStyle='#5b6874';g.font='12px sans-serif';g.beginPath();g.moveTo(ox,ry);g.lineTo(ox+sc,ry);g.stroke();
+ [['0',0],['1/4',.25],['1/2',.5],['3/4',.75],['1',1]].forEach(([t,v])=>{g.beginPath();g.moveTo(ox+v*sc,ry-5);g.lineTo(ox+v*sc,ry+5);g.stroke();g.fillText(t,ox+v*sc-8,ry+19)});
+ // 작은 힘 화살표
+ const cl=CL(A),xc=XCP(A);
+ for(let i=0;i<9;i++){const x=.06+i*.105,wgt=Math.exp(-((x-xc)**2)/.05)*.8+.2,L=Math.min(h*.16,cl*wgt*h*.09);if(L<3)continue;
+  const [tx,ty]=P(x,yc(x)+yt(x)),[bx,by]=P(x,yc(x)-yt(x));
+  arrow(g,tx,ty-4,tx,ty-4-L,'#3a8ee6',2);arrow(g,bx,by+6+L*.6,bx,by+6,'#e88a2e',2)}
+ // 날개
+ g.fillStyle='#2a2f38';g.beginPath();for(let i=0;i<=40;i++){const x=(1-Math.cos(i/40*Math.PI))/2,[px,py]=P(x,yc(x)+yt(x));i?g.lineTo(px,py):g.moveTo(px,py)}for(let i=40;i>=0;i--){const x=(1-Math.cos(i/40*Math.PI))/2,[px,py]=P(x,yc(x)-yt(x));g.lineTo(px,py)}g.closePath();g.fill();
+ // 눈금으로 내리는 점선
+ const drop=(x,c)=>{g.strokeStyle=c;g.setLineDash([3,4]);g.lineWidth=1.3;g.beginPath();g.moveTo(ox+x*sc,oy+yt(x)*sc*.2);g.lineTo(ox+x*sc,ry);g.stroke();g.setLineDash([])};
+ drop(.25,'#e88a2e');drop(CG,'#16212b');drop(xc,'#13733a');
+ // 공력 중심
+ const [ax,ay]=P(.25,yc(.25));g.fillStyle='#e88a2e';g.save();g.translate(ax,ay);g.rotate(Math.PI/4);g.fillRect(-6,-6,12,12);g.restore();
+ // 무게 중심
+ const [gx,gy]=P(CG,yc(CG));g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(gx,gy,9,0,7);g.fill();g.fillStyle='#16212b';g.beginPath();g.moveTo(gx,gy);g.arc(gx,gy,9,0,Math.PI/2);g.lineTo(gx,gy);g.arc(gx,gy,9,Math.PI,Math.PI*1.5);g.fill();
+ // 압력 중심과 합친 힘 (바람에 수직, 뒤로 조금 기울어짐)
+ const [px,py]=P(xc,yc(xc)),FL=Math.min(h*.4,cl*h*.2);if(cl>.02)arrow(g,px,py,px+FL*Math.sin(a),py-FL*Math.cos(a),'#13733a',5);
+ g.fillStyle='#13733a';g.beginPath();g.arc(px,py,7,0,7);g.fill();
+ // 이름표 (날개 밖)
+ const yb=oy+sc*.12;
+ tag(g,'공력 중심',ox+.25*sc-70,yb+30,'#c26a12');tag(g,'무게 중심',ox+CG*sc+6,yb+52,'#16212b');tag(g,'압력 중심',ox+xc*sc+8,yb+8,'#13733a');
+ // 돌리는 화살표
+ const M=0.5*cl*(xc-CG)*0.1;if(Math.abs(M)>.0004){const r=30;g.strokeStyle=M>0?'#c42a6e':'#1e55c8';g.lineWidth=3;g.beginPath();const s0=-Math.PI*.85,s1=-Math.PI*.15,cy=gy-sc*.16;g.arc(gx,cy,r,s0,s1,false);g.stroke();
+  const ex=gx+r*Math.cos(M>0?s1:s0),ey=cy+r*Math.sin(M>0?s1:s0);g.fillStyle=g.strokeStyle;g.beginPath();g.arc(ex,ey,5,0,7);g.fill()}
+ return M}
+function graph(){const {g,w,h}=LAB.fit(gr);g.clearRect(0,0,w,h);const L=34,B=h-22,T=12,R=w-10,X=a=>L+a/22*(R-L),Y=x=>T+x/.8*(B-T);
+ g.strokeStyle='#e3e8ee';g.fillStyle='#5b6874';g.font='11px sans-serif';for(const v of [0,.25,.5,.75]){g.beginPath();g.moveTo(L,Y(v));g.lineTo(R,Y(v));g.stroke();g.fillText(v===0?'앞':v===.25?'1/4':v===.5?'1/2':'3/4',4,Y(v)+4)}
+ for(let a=0;a<=20;a+=5)g.fillText(a+'°',X(a)-6,B+15);
+ const st=cam?15:14;g.fillStyle='rgba(201,48,44,.08)';g.fillRect(X(st),T,R-X(st),B-T);
+ g.strokeStyle='#13733a';g.lineWidth=2.5;g.beginPath();for(let a=cam?0:1;a<=22;a+=.25){const y=Y(XCP(a));a<=(cam?0:1)?g.moveTo(X(a),y):g.lineTo(X(a),y)}g.stroke();
+ if(!(A===0&&!cam)){g.fillStyle='#13733a';g.beginPath();g.arc(X(A),Y(XCP(A)),6,0,7);g.fill()}
+ g.strokeStyle='#16212b';g.setLineDash([4,4]);g.lineWidth=1.2;g.beginPath();g.moveTo(L,Y(CG));g.lineTo(R,Y(CG));g.stroke();g.setLineDash([]);g.fillStyle='#16212b';g.fillText('무게 중심',R-56,Y(CG)-4)}
+LAB.loop(()=>{const M=draw();graph();const cl=CL(A),xc=XCP(A),F=0.5*cl,none=cl<.02;
+ $('al3v').textContent=A+'°';$('cg3v').textContent=(CG*10).toFixed(1)+'cm (10cm 중)';
+ $('st3').textContent=none?'힘이 거의 없음':(A>(cam?15:14)?'실속 — 점이 뒤로 물러남':'압력 중심 앞에서 '+(xc*10).toFixed(1)+'cm');
+ $('ss3').textContent=(cam?'휜 날개':'대칭 날개')+' · 합친 힘 '+F.toFixed(2)+'N';
+ const d=(xc-CG)*0.1;
+ $('mom').innerHTML=none?'대칭 날개를 0°로 두면 위아래가 똑같아 힘이 없습니다.':'<span>힘 '+F.toFixed(2)+'N</span>×<span>거리 '+(Math.abs(d)*100).toFixed(1)+'cm = '+Math.abs(d).toFixed(3)+'m</span> = <b style="font-size:22px">'+Math.abs(M).toFixed(4)+'</b>';
+ $('momw').innerHTML=none?'':Math.abs(M)<.0004?'<b style="color:#13733a">거의 돌지 않음</b> — 힘이 무게 중심 바로 위에 걸려 있어요.':M>0?'<b style="color:#c42a6e">앞을 숙이게 돌림</b> — 힘이 무게 중심보다 뒤에 걸려요.':'<b style="color:#1e55c8">앞을 들게 돌림</b> — 힘이 무게 중심보다 앞에 걸려요.';
+ if(cam&&A>=13&&A<=15&&done(0))LAB.talk('#t6',[['sia','explain','① 휜 날개는 15° 근처에서 점이 가장 앞(약 3.1cm)에 와요. 실속을 넘으면 다시 뒤로 가요.']]);
+ if(!cam&&A>=1&&A<=14){symMin=Math.min(symMin,A);symMax=Math.max(symMax,A);if(symMax-symMin>=5&&done(1))LAB.talk('#t6',[['doc','board','② 대칭 날개는 점이 1/4에 그대로 있지요. 그래서 드론 프로펠러나 꼬리 날개에 대칭 모양을 자주 씁니다.']])}
+ if(!none&&cl>.5&&Math.abs(M)<.0003&&done(2))LAB.talk('#t6',[['moa','sparkle','③ 무게 중심을 압력 중심 밑으로 옮겼더니 돌지 않아요! 기록했어요.'],['fly','point','하지만 각도를 바꾸면 휜 날개는 점이 또 움직여. 다시 확인해 봐.']]);
+});
 }
 </script>
 </body>
