@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공기는 끈적한가</title>
+<meta name="claude:search" content="원기둥 옆을 지나는 공기 입자를 3D로 보여 주는 인터랙티브 해설 시제품입니다. 속도와 크기를 바꾸면 흐름 숫자(레이놀즈 수)가 바뀌고, 흐름이 매끈한 모양에서 소용돌이 줄, 잘게 부서진 흐름으로 달라집니다. 초파리와 드론 프로펠러를 비교하고, 소용돌이가 처음 떨어져 나가는 숫자를 맞히는 게임이 있습니다. 흰 배경에 픽셀 캐릭터 대화가 들어간 연구실 해설 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#15181d;--soft:#5b6270;--line:#e3e6ec;--org:#e8713a;--teal:#149a9a;--blue:#2b6fd9;--pale:#f4f7fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(26px,4vw,34px);margin-bottom:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+canvas.px{image-rendering:pixelated;width:40px;height:40px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 12px}
+.series{color:var(--soft);font-size:14px;margin-bottom:6px}
+header p{margin:8px 0 0;color:var(--soft);max-width:70ch}
+</style>
+<header class="wrap">
+  <div class="series">주판봇의 초파리 추적 대작전 2편 · 2장 시제품 · 글 · 안상선 ((주)M-Robo 대표)</div>
+  <h1>공기는 끈적한가?</h1>
+  <p>같은 공기인데, 초파리에게는 꿀처럼 끈적하고 주판봇의 드론에게는 가볍게 흩어집니다. 속도와 크기를 바꿔 보며 흐름이 어떻게 달라지는지 직접 확인해 보세요.</p>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;height:clamp(320px,52vw,540px)}
+.view canvas{display:block;width:100%;height:100%}
+.tag{position:absolute;left:12px;top:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;max-width:calc(100% - 24px)}
+.tag b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:22px;display:block}
+.hint{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--soft);background:#ffffffd0;padding:2px 8px;border-radius:6px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel label{display:block;font-weight:700;margin-top:12px}
+.panel label span{float:right;font-weight:400;color:var(--soft)}
+input[type=range]{width:100%;height:44px;accent-color:var(--org)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--pale);border-radius:999px;padding:9px 14px;min-height:44px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.calc{margin-top:14px;background:var(--pale);border-radius:12px;padding:12px 14px;font-size:15px}
+.calc b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:40px;color:var(--org);display:block;line-height:1.1}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+</style>
+<section class="wrap stage">
+  <div class="view" id="view">
+    <div class="tag"><b id="regName">-</b><span id="regDesc"></span></div>
+    <div class="hint">고리 = 떨어져 나간 소용돌이 · 끌어서 돌리기 · 두 손가락으로 확대</div>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700">누구로 날아 볼까?</div>
+    <div class="row" id="presets"></div>
+    <div class="note">소와 트럭은 둘 다 뭉툭해서 숫자가 수십만~수백만입니다. 뒤쪽 흐름이 잘게 부서지는 것을 비교해 보세요.</div>
+    <label for="sU">속도 <span id="vU"></span></label>
+    <input type="range" id="sU" min="-3" max="2" step="0.01">
+    <label for="sD">크기 <span id="vD"></span></label>
+    <input type="range" id="sD" min="-4.3" max="0.5" step="0.01">
+    <div style="font-weight:700;margin-top:12px">무엇 속을 지나갈까?</div>
+    <div class="row" id="media"></div>
+    <div class="calc">속도 × 크기 ÷ 끈적함 =<b id="re">-</b><span id="reLine"></span></div>
+    <div class="note">설명을 위해 단순하게 만든 흐름 모형입니다. 실제 유체 계산 결과는 아닙니다.</div>
+  </div>
+</section>
+
+<style>
+.talk{margin-top:34px}
+.say{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.say div{background:var(--pale);border-radius:12px;padding:10px 14px;max-width:70ch}
+.say small{display:block;font-weight:700;color:var(--soft)}
+</style>
+<section class="wrap talk">
+  <h2>같은 공기 맞아?</h2>
+  <div id="talk1"></div>
+</section>
+
+<style>
+.bars{margin-top:30px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:8px 0}
+.bar .tr{background:var(--pale);border-radius:8px;height:26px;position:relative}
+.bar .fill{height:100%;border-radius:8px}
+.bar .num{text-align:right;font-weight:700}
+.axis{display:grid;grid-template-columns:9em minmax(0,1fr) 6.5em;gap:10px;font-size:13px;color:var(--soft)}
+.axis div:nth-child(2){display:flex;justify-content:space-between}
+@media(max-width:520px){.bar,.axis{grid-template-columns:5.5em minmax(0,1fr) 5em}}
+</style>
+<section class="wrap bars">
+  <h2>초파리 약 170, 드론 날개 약 10만</h2>
+  <p style="color:var(--soft);margin:0 0 8px">작은 숫자 계산부터 보세요. 공기의 끈적함은 0.000015로 둡니다. 막대는 숫자가 10배 커질 때마다 같은 길이만큼 늘어납니다.</p>
+  <div id="bars"></div>
+  <div class="axis"><div></div><div><span>0.01</span><span>1</span><span>100</span><span>1만</span><span>100만</span></div><div></div></div>
+</section>
+
+<style>
+.game{margin-top:34px;background:var(--ink);color:#fff;padding:28px 0}
+.game p{color:#c9ced8;max-width:70ch}
+.go{background:var(--org);color:#fff;border:0;border-radius:12px;padding:12px 20px;min-height:48px;font-weight:700}
+.res{margin-top:14px;display:flex;gap:12px;align-items:flex-start}
+.res div{background:#ffffff14;border-radius:12px;padding:10px 14px}
+</style>
+<section class="game">
+  <div class="wrap">
+    <h2>게임: 소용돌이가 처음 떨어져 나가는 순간</h2>
+    <p>숫자가 작을 때는 원기둥 뒤에 소용돌이 한 쌍이 얌전히 붙어 있습니다. 숫자를 조금씩 키우다 보면, 소용돌이가 위아래로 번갈아 떨어져 나가기 시작합니다. 그 순간이라고 생각되면 버튼을 누르세요. 하루가 숫자로 판정합니다.</p>
+    <button class="go" id="go">지금 떨어져 나가기 시작했다!</button>
+    <div class="res" id="res"></div>
+  </div>
+</section>
+
+<style>
+.name{margin:34px auto 50px}
+.name .box{border:2px solid var(--org);border-radius:14px;padding:18px}
+</style>
+<section class="wrap name">
+  <h2>이 숫자의 이름</h2>
+  <div class="box">
+    <div id="talk2"></div>
+    <p style="margin:10px 0 0">속도 × 크기 ÷ 끈적함으로 구한 이 흐름 숫자를 <b>레이놀즈 수</b>라고 부릅니다. 기호로는 <b>Re</b>라고 씁니다. 다음 장에서는 이 숫자가 드론 날개(프로펠러)가 버티지 못하는 순간과 어떻게 이어지는지 봅니다.</p>
+  </div>
+</section>
+
+
+<style>
+.next{margin:0 auto 60px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.steps div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:21px}
+.steps .now{border-color:var(--org);background:#fff5ef}
+</style>
+<section class="wrap next">
+  <h2>2편 전체 순서</h2>
+  <div class="steps" id="steps"></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+// ---------- 픽셀 캐릭터 ----------
+const PAL={K:'#1f2937',B:'#8a93a3',Y:'#f2b632',R:'#e04848',W:'#9fd3ee',D:'#6b4423',H:'#3b2a20',S:'#f6d2b4',P:'#f28cb1',G:'#a3a9b4',L:'#1f2937',E:'#d5dae2',T:'#2b6fd9'};
+const SPR={
+ bot:["..KKKK..",".KBBBBK.",".KRBBRK.",".KBBBBK.","KKKKKKKK","KYBYBYBK","KBYBYBYK",".K....K."],
+ fly:["W......W","WW....WW",".WWDDWW.","..RDDR..","..DDDD..","...DD...","..D..D..",".D....D."],
+ haru:["..HHHH..",".HHHHHH.",".HSSSSH.",".SKSSKS.","..SSSS..",".PPPPPP.","PPPPPPPP","..P..P.."],
+ doc:[".GGGGGG.","GSSSSSSG",".LLSSLL.",".SSSSSS.","..SSSS..",".EETTEE.","EEETTEEE",".EE..EE."]};
+const NAME={bot:'주판봇',fly:'초파리',haru:'하루',doc:'박사'};
+function sprite(k){const c=document.createElement('canvas');c.width=c.height=8;c.className='px';const g=c.getContext('2d');SPR[k].forEach((r,y)=>[...r].forEach((ch,x)=>{if(PAL[ch]){g.fillStyle=PAL[ch];g.fillRect(x,y,1,1)}}));return c}
+function talk(id,lines){const box=document.getElementById(id);lines.forEach(([k,t])=>{const d=document.createElement('div');d.className='say';d.appendChild(sprite(k));const b=document.createElement('div');b.innerHTML='<small>'+NAME[k]+'</small>'+t;d.appendChild(b);box.appendChild(d)})}
+talk('talk1',[
+ ['fly','주판봇, 네 드론은 공기를 밀어내며 날고, 나는 공기를 붙잡으며 날아. 우리 정말 같은 공기 속에 있는 거 맞아?'],
+ ['bot','공기는 공기지! 숫자로 증명해 주마.'],
+ ['haru','숫자 세 개만 있으면 돼요. 얼마나 빠른지, 얼마나 큰지, 공기가 얼마나 끈적한지. 속도 × 크기 ÷ 끈적함을 계산해 볼게요.'],
+ ['haru','초파리 날개: 1 × 0.0025 ÷ 0.000015 = 약 170<br>주판봇 드론 프로펠러 날: 100 × 0.015 ÷ 0.000015 = 100,000'],
+ ['bot','…600배 가까이 차이가 나잖아?']]);
+talk('talk2',[['doc','작은 쪽에게 공기는 끈적하고, 큰 쪽에게 공기는 가볍습니다. 같은 공기라도 이 숫자가 다르면 흐름의 모양이 완전히 달라지지요.']]);
+
+// ---------- 상태 ----------
+const MED={air:['공기',1.5e-5],water:['물',1e-6],honey:['꿀',2e-3]};
+const PRE=[['먼지 한 톨',0.01,0.00005,'air'],['초파리 날개',1,0.0025,'air'],['주판봇 드론 날',100,0.015,'air'],['물속 물고기',0.5,0.1,'water'],['바람 맞는 소',5,1.5,'air'],['달리는 트럭',25,2,'air']];
+let st={lu:0,ld:Math.log10(0.0025),med:'air'};
+const $=i=>document.getElementById(i);
+const fmt=n=>Number(n.toPrecision(2)).toLocaleString('ko-KR',{maximumFractionDigits:6});
+const Re=()=>10**st.lu*10**st.ld/MED[st.med][1];
+const STEPS=[['1장','주판봇, 드론을 만들다','드론 부품과 모터 네 개. 공기도 무게가 있다(1m³에 약 1.2kg).'],
+ ['2장','공기는 끈적한가?','지금 보고 있는 장. 흐름 숫자 하나로 매끈한 흐름과 어지러운 흐름이 갈린다.'],
+ ['3장','날개가 지는 순간','받음각이 15° 근처를 넘으면 흐름이 날개에서 떨어진다. 들어 올리는 힘을 숫자로 계산.'],
+ ['4장','돌면서 보면 바람이 바뀐다','드론이 돌면 같은 바람도 다르게 읽힌다. 그 차이를 보정하는 미분.'],
+ ['5장','AI가 공기를 배운다','자세히 계산할수록 컴퓨터가 오래 걸린다. AI가 빠른 예측으로 그 사이를 메운다.'],
+ ['6장','추적전 2라운드','바람 부는 3D 공간에서 드론과 초파리의 대결.']];
+$('steps').innerHTML=STEPS.map((x,i)=>'<div'+(i===1?' class="now"':'')+'><small>'+x[0]+'</small><b>'+x[1]+'</b>'+x[2]+'</div>').join('');
+
+$('presets').innerHTML=PRE.map((p,i)=>'<button class="chip" data-i="'+i+'">'+p[0]+'</button>').join('');
+$('media').innerHTML=Object.keys(MED).map(k=>'<button class="chip" data-m="'+k+'">'+MED[k][0]+' ('+MED[k][1]+')</button>').join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[b.dataset.i];st.lu=Math.log10(p[1]);st.ld=Math.log10(p[2]);st.med=p[3];sync()});
+$('media').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.med=b.dataset.m;sync()});
+$('sU').addEventListener('input',e=>{st.lu=+e.target.value;sync()});
+$('sD').addEventListener('input',e=>{st.ld=+e.target.value;sync()});
+
+const REG=[[5,'꿀처럼 달라붙는 흐름','공기가 원기둥을 감싸듯 천천히 돌아 나갑니다.'],
+ [47,'소용돌이 한 쌍이 붙어 있음','뒤쪽에 작은 소용돌이 두 개가 제자리에 머뭅니다.'],
+ [1000,'소용돌이가 번갈아 떨어짐','위아래 소용돌이가 차례로 떨어져 줄을 이룹니다.'],
+ [1e5,'소용돌이가 흐트러짐','줄 모양이 무너지고 뒤쪽이 어지러워집니다.'],
+ [Infinity,'잘게 부서진 흐름','작은 소용돌이가 마구 생기고 사라집니다.']];
+function sync(){
+ $('sU').value=st.lu;$('sD').value=st.ld;
+ $('vU').textContent=fmt(10**st.lu)+' m/s';$('vD').textContent=fmt(10**st.ld)+' m';
+ const r=Re();$('re').textContent=fmt(r);
+ $('reLine').textContent=fmt(10**st.lu)+' × '+fmt(10**st.ld)+' ÷ '+MED[st.med][1]+' ('+MED[st.med][0]+')';
+ const g=REG.find(x=>r<x[0]);$('regName').textContent=g[1];$('regDesc').textContent=g[2];
+ document.querySelectorAll('#media .chip').forEach(b=>b.classList.toggle('on',b.dataset.m===st.med));
+ document.querySelectorAll('#presets .chip').forEach(b=>{const p=PRE[b.dataset.i];b.classList.toggle('on',Math.abs(Math.log10(p[1])-st.lu)<.01&&Math.abs(Math.log10(p[2])-st.ld)<.01&&p[3]===st.med)});
+ drawBars();
+}
+
+// ---------- 막대 ----------
+function drawBars(){
+ const rows=[['먼지 한 톨',0.01*0.00005/1.5e-5,'#9aa3b2'],['초파리 날개',1*0.0025/1.5e-5,'#149a9a'],['드론 날',100*0.015/1.5e-5,'#e8713a'],['지금 설정',Re(),'#15181d']];
+ $('bars').innerHTML=rows.map(([n,v,c])=>{const w=Math.max(2,Math.min(100,(Math.log10(v)+2)/8*100));return '<div class="bar"><div>'+n+'</div><div class="tr"><div class="fill" style="width:'+w+'%;background:'+c+'"></div></div><div class="num">'+fmt(v)+'</div></div>'}).join('');
+}
+
+// ---------- 게임 ----------
+$('go').addEventListener('click',()=>{
+ const r=Re(),off=Math.abs(Math.log10(r/47)),score=Math.max(0,Math.round(100-off*100));
+ const msg=score>=85?'거의 정확해요!':score>=50?'방향은 맞았어요. 조금만 더 조절해 보세요.':r<47?'아직 소용돌이가 붙어 있는 구간이에요.':'이미 한참 지난 구간이에요.';
+ const box=$('res');box.innerHTML='';box.appendChild(sprite('haru'));const d=document.createElement('div');
+ d.innerHTML='<b>하루의 판정</b><br>내가 고른 숫자: '+fmt(r)+'<br>연구실 기준: 약 47<br>점수: '+score+'점 · '+msg;box.appendChild(d);
+});
+
+// ---------- 3D 장면 ----------
+const view=$('view');
+if(!window.THREE){view.insertAdjacentHTML('beforeend','<p style="padding:70px 16px">3D 도구를 불러오지 못했습니다. 새로고침해 보세요.</p>')}else{
+const W=()=>view.clientWidth,H=()=>view.clientHeight;
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setSize(W(),H());ren.setClearColor(0xffffff);view.prepend(ren.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(45,W()/H(),0.1,200);cam.position.set(-3,5,15);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(4,0,0);ctl.enableDamping=true;ctl.update();
+scene.add(new THREE.HemisphereLight(0xffffff,0xbfc6d2,1.0));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(-4,8,10);scene.add(dl);
+const cyl=new THREE.Mesh(new THREE.CylinderGeometry(1,1,4.4,48),new THREE.MeshStandardMaterial({color:0x2a2f38,roughness:.5}));cyl.rotation.x=Math.PI/2;scene.add(cyl);
+const grid=new THREE.GridHelper(30,30,0xd5dae2,0xe8ebf0);grid.position.set(5,-4.5,0);scene.add(grid);
+// 흐름 방향 화살표
+const arr=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(-7,3.6,0),2.4,0x2b6fd9,0.5,0.3);scene.add(arr);
+
+const N=3200,X0=-7,X1=17,pos=new Float32Array(N*3),col=new Float32Array(N*3),side=new Int8Array(N);
+const cO=new THREE.Color(0xe8713a),cT=new THREE.Color(0x149a9a);
+function spawn(i,anyX){const y=(Math.random()*2-1)*4;pos[i*3]=anyX?X0+Math.random()*(X1-X0):X0+Math.random()*.5;pos[i*3+1]=y;pos[i*3+2]=(Math.random()*2-1)*2.1;side[i]=y>0?1:-1;const c=y>0?cO:cT;col.set([c.r,c.g,c.b],i*3)}
+for(let i=0;i<N;i++){spawn(i,true);const x=pos[i*3],y=pos[i*3+1];if(x*x+y*y<1.1)pos[i*3]=-2}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+const dot=document.createElement('canvas');dot.width=dot.height=32;{const g=dot.getContext('2d');g.fillStyle='#fff';g.beginPath();g.arc(16,16,14,0,7);g.fill()}
+const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:.15,vertexColors:true,map:new THREE.CanvasTexture(dot),alphaTest:.5}));scene.add(pts);
+
+let vort=[],t=0,next=0,flip=1;
+const rings=[...Array(14)].map(()=>{const m=new THREE.Mesh(new THREE.TorusGeometry(.55,.04,8,40),new THREE.MeshBasicMaterial({color:0x15181d,transparent:true,opacity:.35}));m.visible=false;scene.add(m);return m});
+function showRings(){let k=0;for(const w of vort){if(w.c<.2||k>=rings.length)continue;const m=rings[k++];m.visible=true;m.position.set(w.x,w.y,2.25);m.material.color.set(w.g>0?0x149a9a:0xe8713a);m.material.opacity=Math.min(.6,Math.abs(w.g)/5)}for(;k<rings.length;k++)rings[k].visible=false}
+function vel(x,y,r){
+ const lr=Math.log10(r),r2=x*x+y*y,q=r2*r2;
+ let u=1-(x*x-y*y)/q,v=-2*x*y/q;
+ const rr=Math.sqrt(r2);
+ const f=r<5?1-.8*Math.exp(-(rr-1)/1.5):r<47?1-.5*Math.exp(-(rr-1)/.6):1-.3*Math.exp(-(rr-1)/.3);
+ u*=f;v*=f;
+ if(r>=5&&x>0)u-=(r<47?.5:.35)*Math.exp(-y*y/.8)*Math.exp(-Math.max(0,x-1)/5);
+ if(r>=5&&r<47){const L=.3+1.6*(lr-.7)/(1.67-.7),cx=1+L;
+  for(const[s,yy]of[[-1,.55],[1,-.55]]){const dx=x-cx,dy=y-yy,d=dx*dx+dy*dy+.15,G=2.2*s;u+=-G*dy/(6.283*d);v+=G*dx/(6.283*d)}}
+ for(const w of vort){const dx=x-w.x,dy=y-w.y,d=dx*dx+dy*dy+w.c;u+=-w.g*dy/(6.283*d);v+=w.g*dx/(6.283*d)}
+ if(r>=47)v+=.45*Math.sin(t*1.25)*Math.exp(-((x-1.6)**2+y*y));
+ return[u,v];
+}
+const clock=new THREE.Clock();
+function step(){
+ const r=Re(),lr=Math.log10(r),noise=Math.min(1,Math.max(0,(lr-3)/2)),dt=.04;
+ t+=dt;
+ if(r>=47){
+  const g=1.6+2.2*Math.min(1,(lr-1.67)/.8);
+  if(t>=next){next=t+5/1.0*(1-.15*noise*Math.random());flip=-flip;vort.push({x:1.5+noise*Math.random()*.4,y:.5*flip+(Math.random()-.5)*.4*noise,g:-g*flip,c:.25})}
+  if(Math.random()<noise*.6){const s=Math.random()<.5?1:-1;vort.push({x:1.2+Math.random()*3,y:(Math.random()*2-1)*.9,g:s*(.6+Math.random()*.8),c:.08})}
+ }else{vort.length=0;next=t}
+ for(const w of vort){w.x+=.8*dt;w.y+=Math.sign(w.y)*.015*dt;w.g*=1-.01*dt*(1+4*noise)}
+ vort=vort.filter(w=>w.x<X1);
+ for(let i=0;i<N;i++){
+  let x=pos[i*3],y=pos[i*3+1];
+  let[u,v]=vel(x,y,r);
+  if(noise>0&&x>.5&&Math.abs(y)<1.6+x*.08){u+=(Math.random()-.5)*noise*1.2;v+=(Math.random()-.5)*noise*1.2;pos[i*3+2]+=(Math.random()-.5)*noise*.08}
+  x+=u*dt;y+=v*dt;
+  const r2=x*x+y*y;if(r2<1.04){const k=1.02/Math.sqrt(r2);x*=k;y*=k}
+  pos[i*3]=x;pos[i*3+1]=y;
+  if(x>X1||x<X0-1||Math.abs(y)>5)spawn(i,false);
+ }
+ showRings();
+ geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){requestAnimationFrame(loop);if(!still||clock.getElapsedTime()%1<.02)step();ctl.update();ren.render(scene,cam)}
+for(let k=0;k<120;k++)step();
+loop();
+const ro=new ResizeObserver(()=>{ren.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()});ro.observe(view);
+}
+
+// ---------- 시작 ----------
+const start=d=>{if(d&&d.st)st=Object.assign(st,d.st);sync()};
+window.claude?.hot?.snapshot?.(()=>({st}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
