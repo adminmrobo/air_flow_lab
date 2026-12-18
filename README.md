@@ -9,7 +9,7 @@
 
 ## 페이지
 
-목차와 모든 장 맨 위에 16비트 픽셀아트 표지(`assets/cover_00~06.webp`, 1600×900)가 있습니다. 지시문은 `docs/COVER_PROMPTS_air_flow_lab.md`.
+목차와 모든 장 맨 위에 16비트 픽셀아트 표지(`assets/cover_00~06.webp`, 1600×900)가 있습니다. 지시문은 `docs/COVER_PROMPTS_air_flow_lab.md`, 원본 PNG(1672×941)는 `docs/cover_originals/`.
 
 | 파일 | 장 | 움직이는 것 |
 |---|---|---|
