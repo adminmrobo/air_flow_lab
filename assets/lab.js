@@ -20,7 +20,10 @@ LAB.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 LAB.fit=function(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);return {g,w:r.width,h:r.height}};
 LAB.loop=function(fn){let last=performance.now(),acc=0;function f(t){requestAnimationFrame(f);const dt=Math.min(.05,(t-last)/1000);last=t;if(LAB.reduced){acc+=dt;if(acc<.8)return;acc=0}fn(LAB.reduced?.05:dt,t/1000)}requestAnimationFrame(f)};
 
+LAB.seen=function(){try{return JSON.parse(localStorage.getItem('afl_seen')||'[]')}catch(e){return[]}};
+LAB.unsee=function(){try{localStorage.removeItem('afl_seen')}catch(e){}};
 function build(){
+ try{const s=LAB.seen();if(here!=='index.html'&&!s.includes(here)){s.push(here);localStorage.setItem('afl_seen',JSON.stringify(s))}}catch(e){}
  const nav=document.createElement('nav');nav.className='top';nav.setAttribute('aria-label','장 목차');
  nav.innerHTML='<div class="wrap"><b>공기 흐름 연구실</b>'+CH.map(c=>'<a href="'+c[0]+'"'+(c[0]===here?' class="on" aria-current="page"':'')+'>'+c[1]+'</a>').join('')+'</div><div id="prog"></div>';
  document.body.prepend(nav);
