@@ -1,0 +1,151 @@
+<!--META
+돌면서 보면 바람이 바뀐다
+드론이 제자리에서 돌 때 같은 바람이 드론 좌표에서는 어떻게 다르게 읽히는지 위에서 본 좌표 평면 애니메이션으로 보여 주는 공변미분 해설입니다. 읽은 숫자의 변화와 회전 보정이 합쳐져 진짜 변화가 되는 과정을 막대와 시간 그래프로 보고, 원을 그리며 나는 드론에서는 반대로 읽은 숫자는 그대로인데 진짜 변화가 생기는 모습을 비교합니다.
+-->
+<style>
+.three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:700px){.three3{grid-template-columns:minmax(0,1fr)}}
+.three3 div{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:15px}
+.three3 b{color:var(--amber);display:block;font-size:13px}
+.sq{height:clamp(320px,44vw,460px)}
+.vec{display:grid;grid-template-columns:7em minmax(0,1fr) 4.5em;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.vec .tr{height:16px;background:var(--panel2);border-radius:6px;position:relative}
+.vec .tr i{position:absolute;top:0;bottom:0;border-radius:6px}
+.vec .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.vec b{text-align:right;font-variant-numeric:tabular-nums}
+.ex{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:#fff;border-radius:10px;overflow:hidden}
+.ex td,.ex th{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:center}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="series">주판봇의 초파리 추적 대작전 2편 · 4장</div>
+  <div class="lvh"><div class="hex">4</div><h1>돌면서 보면 바람이 바뀐다</h1></div>
+  <div class="three3"><div><b>무엇을</b>내가 돌아서 생긴 숫자 변화와 진짜 변화를 가르기</div><div><b>왜</b>드론은 자기 몸 기준으로 바람을 잰다</div><div><b>업무에서는</b>드론·로봇·자율주행의 센서 보정</div></div>
+  <div id="t0"></div>
+</div></header>
+
+<section class="wrap blk">
+  <h2>장면 1 — 바람은 그대로, 드론만 돈다</h2>
+  <div class="stage">
+    <div class="view sq"><canvas id="ca" aria-label="위에서 본 바람과 회전하는 드론"></canvas><div class="vtag"><b>바람: 동쪽으로 3 m/s (고정)</b><span id="hd"></span></div></div>
+    <div class="panel">
+      <div class="glabel"><label for="th">드론이 보는 방향 (북쪽에서 시계 방향)</label><span id="thv"></span></div>
+      <input type="range" id="th" min="0" max="360" step="1" value="0">
+      <div class="row"><button class="bt" id="auto" aria-pressed="false">자동 회전</button></div>
+      <div class="ptitle" style="margin-top:10px">드론이 읽은 바람</div>
+      <div class="kpis"><div class="kpi"><small>앞 방향 성분</small><b id="rf" style="color:var(--gfp)">0</b></div><div class="kpi"><small>오른쪽 방향 성분</small><b id="rr" style="color:var(--info)">3</b></div></div>
+      <div class="ptitle">1초 동안의 변화</div>
+      <div class="vec"><span>읽은 변화</span><div class="tr"><i id="b1"></i></div><b id="n1">0</b></div>
+      <div class="vec"><span>회전 보정</span><div class="tr"><i id="b2"></i></div><b id="n2">0</b></div>
+      <div class="vec"><span><b>진짜 변화</b></span><div class="tr"><i id="b3"></i></div><b id="n3">0</b></div>
+    </div>
+  </div>
+  <div class="fig" style="margin-top:12px"><div class="ptitle" style="margin:0">시간에 따라 읽은 숫자 — 돌기만 했는데 물결이 생긴다</div><canvas id="ct" style="width:100%;height:170px" aria-label="읽은 성분의 시간 그래프"></canvas></div>
+  <div class="two">
+    <table class="ex"><tr><th>보는 방향</th><th>앞 성분</th><th>오른쪽 성분</th></tr><tr><td>북 (0°)</td><td>0</td><td>3</td></tr><tr><td>북동 (45°)</td><td>2.1</td><td>2.1</td></tr><tr><td>동 (90°)</td><td>3</td><td>0</td></tr><tr><td>남 (180°)</td><td>0</td><td>−3</td></tr></table>
+    <div id="t1"></div>
+  </div>
+</section>
+
+<section class="wrap blk">
+  <h2>장면 2 — 반대 경우: 읽은 숫자는 그대로인데 진짜로 바뀐다</h2>
+  <div class="stage">
+    <div class="view sq"><canvas id="cb" aria-label="원을 그리며 나는 드론"></canvas><div class="vtag"><b>원을 그리며 비행</b><span>드론 계기판: 앞으로 <span id="vf">4</span> m/s, 오른쪽 0</span></div></div>
+    <div class="panel">
+      <div class="glabel"><label for="vs">비행 속도</label><span id="vsv"></span></div><input type="range" id="vs" min="2" max="8" step="0.5" value="4">
+      <div class="glabel"><label for="rs">원의 반지름</label><span id="rsv"></span></div><input type="range" id="rs" min="2" max="6" step="0.5" value="4">
+      <div class="vec"><span>읽은 변화</span><div class="tr"><i id="c1"></i></div><b>0</b></div>
+      <div class="vec"><span>회전 보정</span><div class="tr"><i id="c2"></i></div><b id="m2"></b></div>
+      <div class="vec"><span><b>진짜 변화</b></span><div class="tr"><i id="c3"></i></div><b id="m3"></b></div>
+      <div class="calc" id="cc"></div>
+    </div>
+  </div>
+  <div id="ms"></div>
+  <div id="t2"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="judge">
+    <h3 style="color:var(--eye)">AI 판단 코너</h3>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img data-who="robo" data-mood="wow" alt="" aria-hidden="true" style="width:64px;height:64px"><div class="eq" style="background:#fff;flex:1">주판봇의 자동 조종기: "돌았더니 바람이 앞으로 3으로 바뀌었다! 바람이 바뀌었으니 급히 반대로 기울여!"</div></div>
+    <div class="quiz" id="q2" style="margin-bottom:0"></div>
+  </div>
+  <div class="mbox" style="margin-top:16px">
+    <h3>이 계산의 이름</h3>
+    <div class="eq">진짜 변화 = 읽은 변화 + 회전 보정</div>
+    <span style="font-size:15px">내 좌표가 돌거나 휘어서 생긴 몫을 보정해 주는 미분을 <b>공변미분</b>이라고 부릅니다. 1편 <a href="https://github.com/adminmrobo/covariant_chase_lab">추적 미사일</a>에서 휘어진 길을 따라갈 때 쓴 것과 같은 생각입니다.</span>
+  </div>
+  <div class="quiz" id="q1"></div>
+  <div class="chnav"></div>
+</section>
+
+<script src="assets/sprites.js"></script>
+<script src="assets/lab.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),F=LAB.fmt;
+LAB.talk('#t0',[['robo','calc','계기판 바람이 "오른쪽으로 3"이었다가 "앞으로 3"이 됐어. 바람이 바뀐 거지?'],['fly','point','너만 돈 거야. 막대를 돌려 봐.']]);
+LAB.talk('#t1',[['asst','report','숫자는 물결처럼 바뀌지만, 회전 보정을 더하면 진짜 변화는 늘 0이에요.'],['doc','board','앞·오른쪽 성분은 3을 두 그림자로 나눈 것뿐입니다. 사인·코사인이 바로 이것이에요.']]);
+LAB.quiz('#q1',{q:'북쪽에서 시계 방향으로 30° 돌면 앞 방향 성분은? (바람 동쪽 3)',o:['0','1.5','3'],a:1,why:'앞 성분 = 3 × sin 30° = 3 × 0.5 = 1.5입니다.'});
+LAB.quiz('#q2',{q:'조종기의 판단은?',o:['맞다 — 바람이 바뀌었다','틀리다 — 드론 좌표만 돌았다, 회전 보정을 빼먹었다','알 수 없다'],a:1,why:'진짜 변화 = 읽은 변화 + 회전 보정 = 0. 바람은 그대로이고 드론이 돈 몫만 숫자에 나타났어요.'});
+const done=LAB.mission('#ms',['① 장면 1에서 드론을 한 바퀴 돌리기','② 자동 회전 중 진짜 변화가 0인지 지켜보기','③ 장면 2에서 속도를 8로 올려 진짜 변화 키우기']);
+let TH=0,auto=false,turned=0,autoT=0,lastTH=0,rate=0;
+$('th').addEventListener('input',e=>{TH=+e.target.value});
+$('auto').onclick=()=>{auto=!auto;$('auto').classList.toggle('on',auto);$('auto').setAttribute('aria-pressed',auto)};
+let VS=4,RS=4,phi=0;$('vs').addEventListener('input',e=>VS=+e.target.value);$('rs').addEventListener('input',e=>RS=+e.target.value);
+const hist=[];
+function bar(id,val,max,col){const el=$(id),w=Math.min(50,Math.abs(val)/max*50);el.style.background=col;el.style.width=w+'%';el.style.left=(val>=0?50:50-w)+'%'}
+function arrow(g,x0,y0,x1,y1,c,wd){g.strokeStyle=c;g.fillStyle=c;g.lineWidth=wd||3;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const a=Math.atan2(y1-y0,x1-x0),h=8+(wd||3);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-h*Math.cos(a-.45),y1-h*Math.sin(a-.45));g.lineTo(x1-h*Math.cos(a+.45),y1-h*Math.sin(a+.45));g.fill()}
+let tw=0;
+function sceneA(dt){
+ const {g,w,h}=LAB.fit($('ca'));g.clearRect(0,0,w,h);const cx=w/2,cy=h/2+10,s=Math.min(w,h)/10;
+ g.strokeStyle='#eef2f6';g.lineWidth=1;for(let i=-6;i<=6;i++){g.beginPath();g.moveTo(cx+i*s,0);g.lineTo(cx+i*s,h);g.stroke();g.beginPath();g.moveTo(0,cy+i*s);g.lineTo(w,cy+i*s);g.stroke()}
+ g.strokeStyle='#9aa4ae';g.lineWidth=1.5;g.beginPath();g.moveTo(cx-4.6*s,cy);g.lineTo(cx+4.6*s,cy);g.moveTo(cx,cy-4.4*s);g.lineTo(cx,cy+4.4*s);g.stroke();
+ g.fillStyle='#5b6874';g.font='bold 13px sans-serif';g.fillText('북',cx+6,cy-4.1*s);g.fillText('동 (세계 x)',cx+3.3*s,cy-6);g.fillText('남',cx+6,cy+4.3*s);g.fillText('서',cx-4.6*s,cy-6);
+ tw+=dt;for(let i=-4;i<=4;i+=2)for(let j=-4;j<=4;j+=2){if(Math.abs(i)<2&&Math.abs(j)<2)continue;const x=cx+i*s+((tw*30)%(2*s))-s,y=cy+j*s;g.globalAlpha=.35;arrow(g,x-s*.4,y,x+s*.4,y,'#a35c00',2);g.globalAlpha=1}
+ const a=TH*Math.PI/180,fx=Math.sin(a),fy=-Math.cos(a),rx=Math.cos(a),ry=Math.sin(a);
+ // 드론
+ g.save();g.translate(cx,cy);g.rotate(a);g.strokeStyle='#5b6874';g.lineWidth=6;g.beginPath();g.moveTo(-s*.8,-s*.8);g.lineTo(s*.8,s*.8);g.moveTo(s*.8,-s*.8);g.lineTo(-s*.8,s*.8);g.stroke();
+ for(const [px,py] of [[-.8,-.8],[.8,-.8],[-.8,.8],[.8,.8]]){g.fillStyle='rgba(30,85,200,.15)';g.beginPath();g.arc(px*s,py*s,s*.45,0,7);g.fill()}
+ g.fillStyle='#16212b';g.fillRect(-s*.3,-s*.3,s*.6,s*.6);g.restore();
+ arrow(g,cx,cy,cx+fx*s*2.6,cy+fy*s*2.6,'#13733a',4);arrow(g,cx,cy,cx+rx*s*2.2,cy+ry*s*2.2,'#1e55c8',4);
+ g.font='bold 13px sans-serif';g.fillStyle='#13733a';g.fillText('앞',cx+fx*s*2.9-6,cy+fy*s*2.9+4);g.fillStyle='#1e55c8';g.fillText('오른쪽',cx+rx*s*2.6-10,cy+ry*s*2.6+4);
+ // 바람 벡터와 그림자
+ const wf=3*Math.sin(a),wr=3*Math.cos(a),k=s*.8;arrow(g,cx,cy,cx+3*k,cy,'#a35c00',5);
+ g.setLineDash([4,4]);g.strokeStyle='#13733a';g.lineWidth=1.5;g.beginPath();g.moveTo(cx+3*k,cy);g.lineTo(cx+fx*wf*k,cy+fy*wf*k);g.stroke();g.strokeStyle='#1e55c8';g.beginPath();g.moveTo(cx+3*k,cy);g.lineTo(cx+rx*wr*k,cy+ry*wr*k);g.stroke();g.setLineDash([]);
+ g.fillStyle='#13733a';g.beginPath();g.arc(cx+fx*wf*k,cy+fy*wf*k,5,0,7);g.fill();g.fillStyle='#1e55c8';g.beginPath();g.arc(cx+rx*wr*k,cy+ry*wr*k,5,0,7);g.fill();
+ return [wf,wr]}
+function chart(){const {g,w,h}=LAB.fit($('ct'));g.clearRect(0,0,w,h);const Y=v=>h/2-v*(h/2-14)/3.3;g.strokeStyle='#d5dbe2';g.beginPath();g.moveTo(0,Y(0));g.lineTo(w,Y(0));g.stroke();
+ g.fillStyle='#5b6874';g.font='11px sans-serif';g.fillText('+3',4,Y(3)+4);g.fillText('−3',4,Y(-3)+4);
+ const n=hist.length;[['f','#13733a'],['r','#1e55c8'],['z','#c9302c']].forEach(([k,c])=>{g.strokeStyle=c;g.lineWidth=k==='z'?3:2;g.beginPath();hist.forEach((p,i)=>{const x=w-(n-1-i)*2;i?g.lineTo(x,Y(p[k])):g.moveTo(x,Y(p[k]))});g.stroke()});
+ g.font='bold 12px sans-serif';g.fillStyle='#13733a';g.fillText('앞 성분',w-170,14);g.fillStyle='#1e55c8';g.fillText('오른쪽 성분',w-112,14);g.fillStyle='#c9302c';g.fillText('진짜 변화',w-170,h-6)}
+function sceneB(dt){const {g,w,h}=LAB.fit($('cb'));g.clearRect(0,0,w,h);const cx=w/2,cy=h/2+10,s=Math.min(w,h)/15;
+ const om=VS/RS;phi+=om*dt;const x=cx+RS*s*Math.cos(phi),y=cy+RS*s*Math.sin(phi);
+ g.lineWidth=1;g.strokeStyle='#eef2f6';for(let i=-8;i<=8;i++){g.beginPath();g.moveTo(cx+i*s,0);g.lineTo(cx+i*s,h);g.stroke();g.beginPath();g.moveTo(0,cy+i*s);g.lineTo(w,cy+i*s);g.stroke()}
+ g.strokeStyle='#c5ccd6';g.setLineDash([5,5]);g.beginPath();g.arc(cx,cy,RS*s,0,7);g.stroke();g.setLineDash([]);
+ // 지나온 속도 화살표들 (몇 개)
+ for(let k=1;k<=5;k++){const p=phi-k*.5,px=cx+RS*s*Math.cos(p),py=cy+RS*s*Math.sin(p);g.globalAlpha=.18;arrow(g,px,py,px-Math.sin(p)*VS*s*.6,py+Math.cos(p)*VS*s*.6,'#13733a',2);g.globalAlpha=1}
+ const vx=-Math.sin(phi),vy=Math.cos(phi);arrow(g,x,y,x+vx*VS*s*.6,y+vy*VS*s*.6,'#13733a',4);
+ const acc=VS*VS/RS;arrow(g,x,y,x+(cx-x)/(RS*s)*acc*s*.25,y+(cy-y)/(RS*s)*acc*s*.25,'#c9302c',4);
+ g.save();g.translate(x,y);g.rotate(Math.atan2(vy,vx)+Math.PI/2);g.fillStyle='#16212b';g.fillRect(-7,-7,14,14);g.restore();
+ g.fillStyle='#13733a';g.font='bold 13px sans-serif';g.fillText('속도',x+vx*VS*s*.6+6,y+vy*VS*s*.6);g.fillStyle='#c9302c';g.fillText('진짜 변화 (가운데로)',x+(cx-x)/(RS*s)*acc*s*.25+8,y+(cy-y)/(RS*s)*acc*s*.25+16);
+ return acc}
+LAB.loop(dt=>{
+ if(auto){TH=(TH+40*dt)%360;$('th').value=TH;autoT+=dt}else autoT=0;
+ let d=TH-lastTH;if(d>180)d-=360;if(d<-180)d+=360;turned+=Math.abs(d);rate=rate*.8+(d/Math.max(dt,1e-3))*.2;lastTH=TH;
+ const [wf,wr]=sceneA(dt);const om=rate*Math.PI/180;
+ const d1=[3*Math.cos(TH*Math.PI/180)*om,-3*Math.sin(TH*Math.PI/180)*om],cor=[-om*wr,om*wf],tr=[d1[0]+cor[0],d1[1]+cor[1]];
+ const mag=v=>Math.hypot(v[0],v[1])*((v[0]*d1[0]+v[1]*d1[1])>=0?1:-1);
+ $('thv').textContent=Math.round(TH)+'°';$('hd').textContent='드론 방향 '+Math.round(TH)+'°';$('rf').textContent=wf.toFixed(2);$('rr').textContent=wr.toFixed(2);
+ bar('b1',mag(d1),3,'#a35c00');bar('b2',mag(cor),3,'#9b3fb5');bar('b3',mag(tr),3,'#c9302c');$('n1').textContent=mag(d1).toFixed(2);$('n2').textContent=mag(cor).toFixed(2);$('n3').textContent=Math.abs(mag(tr))<.005?'0':mag(tr).toFixed(2);
+ hist.push({f:wf,r:wr,z:mag(tr)});if(hist.length>700)hist.shift();chart();
+ const acc=sceneB(dt);$('vsv').textContent=VS+' m/s';$('rsv').textContent=RS+' m';$('vf').textContent=VS;
+ bar('c1',0,16,'#a35c00');bar('c2',acc,16,'#9b3fb5');bar('c3',acc,16,'#c9302c');$('m2').textContent=acc.toFixed(1);$('m3').textContent=acc.toFixed(1);
+ $('cc').innerHTML='진짜 변화 = 속도² ÷ 반지름 = '+VS+'² ÷ '+RS+' = <b>'+acc.toFixed(1)+' m/s²</b> (가운데 방향)';
+ if(turned>=360&&done(0))LAB.talk('#t2',[['sia','signal','① 한 바퀴! 숫자는 3 → 0 → −3 → 0 → 3으로 돌아왔어요.']]);
+ if(autoT>3&&done(1))LAB.talk('#t2',[['asst','proud','② 자동 회전 3초 내내 진짜 변화 0. 바람은 정말 그대로였어요.']]);
+ if(VS>=8&&done(2))LAB.talk('#t2',[['moa','sparkle','③ 속도 두 배 → 진짜 변화 네 배 기록!'],['doc','verdict','계기판은 늘 "앞으로 '+VS+'"인데 실제로는 계속 방향이 꺾이지요. 보정 없이는 이걸 못 봅니다.']]);
+});
+}
+</script>
+</body>
+</html>

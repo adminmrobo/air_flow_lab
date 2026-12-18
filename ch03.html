@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>날개가 지는 순간</title>
+<meta name="claude:search" content="날개 단면 주위를 흐르는 공기를 연기 줄처럼 보여 주는 2D 풍동 애니메이션입니다. 받음각 막대를 올리면 들어 올리는 힘 화살표가 커지다가 15° 근처에서 흐름이 날개에서 떨어지며(실속) 붉게 흐트러집니다. 받음각-양력 그래프, 날개 이름표, 양력 계산 미션과 AI 판단 코너가 있습니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="날개가 지는 순간 · 주판봇의 초파리 추적 대작전 2편">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+.three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:700px){.three3{grid-template-columns:minmax(0,1fr)}}
+.three3 div{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:15px}
+.three3 b{color:var(--amber);display:block;font-size:13px}
+#tun{height:clamp(300px,44vw,470px)}
+.chain{font-variant-numeric:tabular-nums;font-size:17px}
+.chain span{display:inline-block;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:2px 8px;margin:2px}
+.meter{height:22px;background:var(--panel2);border-radius:8px;position:relative;margin-top:6px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--gfp)}
+.meter b{position:absolute;top:-4px;width:3px;height:30px;background:var(--text)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="series">주판봇의 초파리 추적 대작전 2편 · 3장</div>
+  <div class="lvh"><div class="hex">3</div><h1>날개가 지는 순간</h1></div>
+  <div class="three3"><div><b>무엇을</b>날개를 기울이면 힘이 커지다가 갑자기 무너지는 이유</div><div><b>왜</b>드론 프로펠러 날도 작은 날개</div><div><b>업무에서는</b>비행기·풍력 발전기·드론 설계의 안전 한계</div></div>
+  <div id="t0"></div>
+</div></header>
+
+<section class="wrap blk">
+  <h2>풍동 — 연기 줄로 보는 날개 주위 흐름</h2>
+  <div class="stage">
+    <div class="view" id="tun"><canvas id="cv" aria-label="날개 단면 주위의 흐름 애니메이션"></canvas>
+      <div class="vtag" aria-live="polite"><b id="stt">붙어서 흐름</b><span id="sts"></span></div>
+      <div class="stampx">설명용 모형</div>
+    </div>
+    <div class="panel">
+      <div class="glabel"><label for="al">받음각 (날개를 세운 각도)</label><span id="alv"></span></div>
+      <input type="range" id="al" min="-4" max="25" step="0.5" value="5">
+      <div class="row"><button class="bt" id="lab" aria-pressed="false">이름표 보기</button><button class="bt" id="sw">자동으로 훑기</button></div>
+      <canvas id="cl" style="width:100%;height:210px;margin-top:8px;background:#fff;border:1px solid var(--rule);border-radius:10px" aria-label="받음각과 양력 계수 그래프"></canvas>
+    </div>
+  </div>
+  <div id="t1"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="lvh"><div class="hex">N</div><h2>힘을 숫자로 — 날개 하나가 드론의 4분의 1을 들 수 있을까?</h2></div>
+  <div class="two">
+    <div class="panel">
+      <div class="glabel"><label for="vv">바람 속도</label><span id="vvv"></span></div><input type="range" id="vv" min="4" max="30" step="0.5" value="10">
+      <div class="glabel"><label for="ss">날개 넓이</label><span id="ssv"></span></div><input type="range" id="ss" min="0.004" max="0.04" step="0.001" value="0.01">
+      <div style="font-size:14px;color:var(--muted);margin-top:6px">받음각은 위 풍동 막대와 같이 움직입니다.</div>
+    </div>
+    <div class="mbox">
+      <div class="chain" id="chain"></div>
+      <div style="margin-top:10px;font-size:15px">목표: 무게 4.9N ÷ 날개 4개 = <b>1.23N</b></div>
+      <div class="meter"><i id="mi"></i><b id="mt"></b></div>
+    </div>
+  </div>
+  <div id="ms"></div>
+  <div id="t2"></div>
+  <div class="quiz" id="q1"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="judge">
+    <h3 style="color:var(--eye)">AI 판단 코너</h3>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img data-who="robo" data-mood="chart" alt="" aria-hidden="true" style="width:64px;height:64px"><div class="eq" style="background:#fff;flex:1">주판봇의 예측기: "0°~10° 자료로 직선을 그었더니, 30°에서는 양력 계수 <b>3.3</b>! 날개를 30°로 세우자."</div></div>
+    <div class="quiz" id="q2" style="margin-bottom:0"></div>
+  </div>
+  <div class="mbox" style="margin-top:16px">
+    <h3>이 식의 이름</h3>
+    <div class="eq">양력 L = ½ × ρ × v² × S × C<sub>L</sub></div>
+    <span style="font-size:15px">ρ(로) 공기 밀도 1.2 · v 속도 · S 날개 넓이 · C<sub>L</sub> 받음각에 따라 바뀌는 숫자(양력 계수). 속도는 제곱이라 두 배 빠르면 힘은 네 배입니다.</span>
+  </div>
+  <div class="chnav"></div>
+</section>
+
+<script src="assets/sprites.js"></script>
+<script src="assets/lab.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),F=LAB.fmt;
+LAB.talk('#t0',[['sia','think','날개를 더 세우면 더 잘 뜨겠죠?'],['robo','happy','당연하지! 30°로 세우자!'],['fly','magnify','막대를 올려 봐. 어느 순간 흐름이 날개에서 떨어질걸.']]);
+LAB.talk('#t1',[['asst','report','15° 근처까지는 각도를 올릴수록 힘이 커져요. 넘으면 위쪽 흐름이 떨어지며 힘이 줄어요.'],['doc','board','이 순간을 실속이라고 부릅니다. 비행기가 가장 조심하는 순간이에요.']]);
+LAB.quiz('#q1',{q:'바람 속도를 두 배로 하면 힘은?',o:['두 배','네 배','그대로'],a:1,why:'속도가 제곱으로 들어가서 2 × 2 = 4배가 됩니다.'});
+LAB.quiz('#q2',{q:'주판봇의 예측을 믿어도 될까?',o:['믿어도 된다','안 된다 — 15°를 넘으면 직선이 꺾인다','30°는 계산할 수 없다'],a:1,why:'배운 범위(0~10°) 밖으로 직선을 늘렸어요. 실제로는 15° 근처에서 실속해 힘이 줄어듭니다. 5장에서 AI 예측기의 같은 함정을 다시 봅니다.'});
+const done=LAB.mission('#ms',['① 실속 보기 (16° 이상)','② 실속 직전 최대 힘 (13°~15°)','③ 실속 없이 1.23N 이상 만들기']);
+const CL=a=>a<=15?0.3+0.1*a:1.8-0.09*(a-15), CD=a=>0.01+0.0006*a*a+(a>15?0.03*(a-15):0);
+let A=5,V=10,SS=0.01,labels=false,sweep=false,sw=1;
+$('al').addEventListener('input',e=>{A=+e.target.value;sweep=false});$('vv').addEventListener('input',e=>{V=+e.target.value});$('ss').addEventListener('input',e=>{SS=+e.target.value});
+$('lab').onclick=()=>{labels=!labels;$('lab').classList.toggle('on',labels);$('lab').setAttribute('aria-pressed',labels)};
+$('sw').onclick=()=>{sweep=!sweep;$('sw').classList.toggle('on',sweep)};
+// NACA 4412
+const m=.04,p=.4,tk=.12,yc=x=>x<p?m/p/p*(2*p*x-x*x):m/(1-p)/(1-p)*((1-2*p)+2*p*x-x*x),yt=x=>5*tk*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4);
+const shape=[];for(let i=0;i<=60;i++){const x=(1-Math.cos(i/60*Math.PI))/2;shape.push([x,yc(x)+yt(x)])}for(let i=60;i>=0;i--){const x=(1-Math.cos(i/60*Math.PI))/2;shape.push([x,yc(x)-yt(x)])}
+const N=1100,P=[];for(let i=0;i<N;i++)P.push({x:-1.2+Math.random()*3.8,y:(Math.random()*2-1)*.95,px:0,py:0,sep:0});
+let t=0;const cv=$('cv');
+function toA(X,Y,a){const c=Math.cos(a),s=Math.sin(a);return[X*c-Y*s+.25,X*s+Y*c]} // 세계 → 날개 (위가 +)
+function toW(xa,ya,a){const X=xa-.25,c=Math.cos(-a),s=Math.sin(-a);return[X*c-ya*s,X*s+ya*c]}
+function step(dt){
+ const a=A*Math.PI/180,cl=CL(A),G=cl*.5,stall=A>15;t+=dt;
+ const sepX=Math.max(.02,.62-(A-15)*.07),SW=toW(sepX,yc(sepX)+yt(sepX),a),TE=toW(1,yc(1),a);
+ for(const q of P){q.px=q.x;q.py=q.y;let u=1,v=0;
+  const dx=q.x,dy=q.y,r2=dx*dx+dy*dy+.03;u+=G*dy/(6.283*r2);v+=-G*dx/(6.283*r2);
+  let xa,ya;q.sep=0;
+  if(stall&&q.x>SW[0]){const lo=q.x<TE[0]?SW[1]+(TE[1]-SW[1])*(q.x-SW[0])/(TE[0]-SW[0]):TE[1],hi=SW[1]+.04+(.22+(A-15)*.02)*(q.x-SW[0]);
+   if(q.y>lo-.03&&q.y<hi){q.sep=1;u*=.25;v*=.25;u+=(Math.random()-.5)*.9;v+=(Math.random()-.5)*.9+.5*Math.sin(9*q.x-7*t)}}
+  q.x+=u*dt*.9;q.y+=v*dt*.9;
+  [xa,ya]=toA(q.x,q.y,a);
+  if(xa>0&&xa<1){const up=yc(xa)+yt(xa),lo=yc(xa)-yt(xa);if(ya<up&&ya>lo){const ny=ya>yc(xa)?up+.004:lo-.004;[q.x,q.y]=toW(xa,ny,a);q.px=q.x;q.py=q.y}}
+  if(q.x>2.6||q.y>1.05||q.y<-1.05||q.x<-1.4){q.x=-1.2;q.y=(Math.random()*2-1)*.95;q.px=q.x;q.py=q.y}}
+}
+let first=true;
+function draw(){
+ const {g,w,h}=LAB.fit(cv);const sc=Math.min(w/3.4,h/2.1),ox=w*.36,oy=h*.52;const X=x=>ox+x*sc,Y=y=>oy-y*sc;
+ if(first||cv._w!==w){g.fillStyle='#fff';g.fillRect(0,0,w,h);cv._w=w;first=false}
+ g.fillStyle='rgba(255,255,255,.16)';g.fillRect(0,0,w,h);
+ g.lineWidth=1.4;for(const q of P){g.strokeStyle=q.sep?'rgba(201,48,44,.85)':'rgba(30,85,200,.55)';g.beginPath();g.moveTo(X(q.px),Y(q.py));g.lineTo(X(q.x),Y(q.y));g.stroke()}
+ const a=A*Math.PI/180;g.fillStyle='#2a2f38';g.beginPath();shape.forEach(([xa,ya],i)=>{const [x,y]=toW(xa,ya,a);i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))});g.closePath();g.fill();
+ // 힘 화살표
+ const cl=CL(A),L=.5*1.2*V*V*SS*cl,len=Math.min(h*.42,30+L*70);const [qx,qy]=toW(.25,0,a);
+ const arrow=(x0,y0,x1,y1,c,lab)=>{g.strokeStyle=c;g.fillStyle=c;g.lineWidth=4;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const an=Math.atan2(y1-y0,x1-x0);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-12*Math.cos(an-.4),y1-12*Math.sin(an-.4));g.lineTo(x1-12*Math.cos(an+.4),y1-12*Math.sin(an+.4));g.fill();g.font='bold 14px sans-serif';g.fillText(lab,x1+6,y1)};
+ arrow(X(qx),Y(qy),X(qx),Y(qy)-len,'#13733a','양력 '+F(L)+'N');
+ arrow(X(qx),Y(qy),X(qx)+20+CD(A)*400,Y(qy),'#a35c00','');
+ // 바람 화살표
+ g.fillStyle='#1e55c8';g.font='13px sans-serif';g.fillText('바람 →',12,h-14);
+ if(labels){const [lx,ly]=toW(0,0,a),[tx,ty]=toW(1,0,a);g.setLineDash([5,4]);g.strokeStyle='#9b3fb5';g.lineWidth=1.5;g.beginPath();g.moveTo(X(lx)-30,Y(ly)+30*Math.tan(a)*0);g.moveTo(X(lx),Y(ly));g.lineTo(X(tx),Y(ty));g.stroke();
+  g.strokeStyle='#5b6874';g.beginPath();g.moveTo(X(lx),Y(ly));g.lineTo(X(lx)+sc*1.2,Y(ly));g.stroke();g.setLineDash([]);
+  g.strokeStyle='#9b3fb5';g.beginPath();g.arc(X(lx),Y(ly),sc*.6,-0,a>0?-a:0,a>0);g.stroke();
+  g.fillStyle='#9b3fb5';g.font='bold 14px sans-serif';g.fillText('받음각 '+A+'°',X(lx)+sc*.62,Y(ly)-8);g.fillText('앞전',X(lx)-40,Y(ly)-8);g.fillText('뒷전',X(tx)+6,Y(ty)+16);
+  const [mx,my]=toW(.55,0,a);g.fillText('시위선',X(mx),Y(my)+22)}
+}
+const clc=$('cl');
+function graph(){const {g,w,h}=LAB.fit(clc);g.clearRect(0,0,w,h);const L=36,B=h-26,T=14,R=w-10,X=a=>L+(a+4)/29*(R-L),Y=c=>B-c/2*(B-T);
+ g.fillStyle='rgba(201,48,44,.1)';g.fillRect(X(15),T,R-X(15),B-T);g.strokeStyle='#d5dbe2';g.fillStyle='#5b6874';g.font='11px sans-serif';
+ for(let c=0;c<=2;c+=.5){g.beginPath();g.moveTo(L,Y(c));g.lineTo(R,Y(c));g.stroke();g.fillText(c.toFixed(1),6,Y(c)+4)}
+ for(let a=0;a<=25;a+=5)g.fillText(a+'°',X(a)-6,B+16);g.fillStyle='#c9302c';g.fillText('실속',X(17),T+12);
+ g.strokeStyle='#13733a';g.lineWidth=2.5;g.beginPath();for(let a=-4;a<=25;a+=.25){a===-4?g.moveTo(X(a),Y(CL(a))):g.lineTo(X(a),Y(CL(a)))}g.stroke();
+ g.fillStyle=A>15?'#c9302c':'#13733a';g.beginPath();g.arc(X(A),Y(CL(A)),6,0,7);g.fill();g.fillStyle='#16212b';g.font='bold 12px sans-serif';g.fillText('C_L '+CL(A).toFixed(2),Math.min(X(A)+8,R-60),Y(CL(A))-8)}
+let lastMsg='';
+LAB.loop(dt=>{
+ if(sweep){A+=sw*dt*4;if(A>24){A=24;sw=-1}if(A<0){A=0;sw=1}$('al').value=A}
+ A=Math.round(A*2)/2;
+ step(dt);draw();graph();
+ const cl=CL(A),L=.5*1.2*V*V*SS*cl;
+ $('alv').textContent=A+'°';$('vvv').textContent=V+' m/s';$('ssv').textContent=SS.toFixed(3)+' m²';
+ $('stt').textContent=A>15?'실속! 흐름이 떨어짐':A>12?'실속 직전':'붙어서 흐름';$('sts').textContent='양력 계수 C_L '+cl.toFixed(2);
+ $('chain').innerHTML='<span>½</span>×<span>1.2</span>×<span>'+V+'²</span>×<span>'+SS.toFixed(3)+'</span>×<span>'+cl.toFixed(2)+'</span> = <b style="font-size:24px;color:var(--gfp)">'+L.toFixed(2)+' N</b>';
+ $('mi').style.width=Math.min(100,L/2.5*100)+'%';$('mi').style.background=A>15?'#c9302c':L>=1.23?'#13733a':'#a35c00';$('mt').style.left=(1.23/2.5*100)+'%';
+ if(!sweep){if(A>=16&&done(0))LAB.talk('#t2',[['fly','arms','① 봤지? 위쪽이 빨갛게 흐트러졌어.']]);
+  if(A>=13&&A<=15&&done(1))LAB.talk('#t2',[['asst','proud','② 실속 직전, 가장 큰 힘! C_L '+cl.toFixed(2)]]);
+  if(A<=15&&L>=1.23&&done(2))LAB.talk('#t2',[['moa','sparkle','③ 실속 없이 '+L.toFixed(2)+'N 달성! 기록했어요.'],['doc','verdict','속도를 올리는 게 각도를 무리하게 세우는 것보다 안전하지요.']])}
+});
+new ResizeObserver(()=>{first=true}).observe(cv);
+}
+</script>
+</body>
+</html>

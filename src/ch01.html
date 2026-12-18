@@ -1,0 +1,180 @@
+<!--META
+주판봇, 드론을 만들다
+주판봇이 만든 쿼드콥터 드론을 3D로 띄워 보는 인터랙티브 해설입니다. 스로틀·앞뒤·좌우·회전 막대로 모터 네 개의 회전수를 바꾸면 추력 막대와 위에서 본 모터 그림, x·y·z 좌표가 함께 바뀝니다. 공기 상자의 부피를 바꿔 밀도가 바뀌는 애니메이션과 그래프도 있습니다.
+-->
+<style>
+.three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:700px){.three3{grid-template-columns:minmax(0,1fr)}}
+.three3 div{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:15px}
+.three3 b{color:var(--amber);display:block;font-size:13px}
+.mot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end;height:120px;margin-top:8px}
+.mot div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px}
+.mot i{display:block;width:70%;border-radius:6px 6px 0 0;transition:height .1s}
+.wline{position:relative}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="series">주판봇의 초파리 추적 대작전 2편 · 1장</div>
+  <div class="lvh"><div class="hex">1</div><h1>주판봇, 드론을 만들다</h1></div>
+  <div class="three3"><div><b>무엇을</b>모터 네 개로 뜨고, 기울고, 도는 원리</div><div><b>왜</b>2장부터 쓸 드론의 몸과 좌표</div><div><b>업무에서는</b>드론·로봇 제어의 첫걸음</div></div>
+  <div id="t0"></div>
+</div></header>
+
+<section class="wrap blk" id="a">
+  <h2>모터 네 개로 움직이는 3D 드론</h2>
+  <div class="stage">
+    <div class="view" id="v3" aria-label="쿼드콥터 드론 3D 장면">
+      <div class="vtag" aria-live="polite"><b id="st">땅 위에 있음</b><span id="xyz"></span></div>
+      <div class="hint">끌어서 돌리기</div>
+    </div>
+    <div class="panel">
+      <div class="glabel"><label for="th">스로틀 (전체 회전)</label><span id="thv"></span></div><input type="range" id="th" min="0" max="1" step="0.005" value="0">
+      <div class="glabel"><label for="pi">앞뒤 기울기</label><span id="piv"></span></div><input type="range" id="pi" min="-0.15" max="0.15" step="0.005" value="0">
+      <div class="glabel"><label for="ro">좌우 기울기</label><span id="rov"></span></div><input type="range" id="ro" min="-0.15" max="0.15" step="0.005" value="0">
+      <div class="glabel"><label for="ya">제자리 회전</label><span id="yav"></span></div><input type="range" id="ya" min="-0.15" max="0.15" step="0.005" value="0">
+      <div class="row"><button class="bt" id="hov">호버 값으로</button><button class="bt" id="ctr">가운데로</button><button class="bt" id="rst">처음으로</button></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="fig"><div class="ptitle" style="margin:0 0 4px">위에서 본 모터 · 회전 방향</div><svg id="top" viewBox="0 0 300 230" style="max-width:330px;margin:0 auto" aria-label="위에서 본 모터 네 개"></svg></div>
+    <div class="fig"><div class="ptitle" style="margin:0">모터별 추력 (밀어 올리는 힘)</div>
+      <div class="mot" id="mot"></div>
+      <div class="calc" id="tcalc"></div>
+    </div>
+  </div>
+  <div id="ms"></div>
+  <div id="t1"></div>
+  <div class="quiz" id="q1"></div>
+</section>
+
+<section class="wrap blk" id="b">
+  <div class="lvh"><div class="hex">+</div><h2>공기도 무게가 있다</h2></div>
+  <div class="two">
+    <div class="view" style="height:320px"><canvas id="box" aria-label="공기 분자가 든 상자"></canvas><div class="vtag"><b id="rho">-</b><span>공기 1.2kg을 상자에 담았을 때</span></div></div>
+    <div class="view" style="height:320px"><canvas id="rg" aria-label="부피와 밀도 그래프"></canvas></div>
+  </div>
+  <div class="glabel"><label for="vol">상자 부피</label><span id="volv"></span></div><input type="range" id="vol" min="0.5" max="1.5" step="0.01" value="1">
+  <div class="mbox" style="margin-top:10px">
+    <div class="eq">밀도 = 무게 ÷ 부피 &nbsp;→&nbsp; 1.2kg ÷ <span id="ve">1</span>m³ = <b id="re2">1.2</b> kg/m³</div>
+    <span style="font-size:15px">상자를 줄이면 같은 공기가 빽빽해집니다. 이 숫자 1.2는 3장에서 날개 힘을 계산할 때 다시 씁니다. 기호로는 ρ(로, 그리스 문자)라고 씁니다.</span>
+  </div>
+  <div class="quiz" id="q2"></div>
+  <div class="chnav"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="assets/sprites.js"></script>
+<script src="assets/lab.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),F=LAB.fmt;
+LAB.talk('#t0',[['robo','calc','초파리를 잡으려면 하늘을 날아야 해. 모터 네 개짜리 드론을 만들었어!'],['fly','point','네 개로 어떻게 앞으로 가고, 도는데? 직접 움직여 봐.']]);
+LAB.talk('#t1',[['asst','report','뜨려면 네 모터 추력의 합이 무게 4.9N(0.5kg)보다 커야 해요.'],['doc','board','앞으로 가려면 뒤쪽 모터를 더 세게 돌립니다. 몸이 앞으로 기울어 추력 일부가 앞을 밀지요.']]);
+LAB.quiz('#q1',{q:'드론을 오른쪽으로 기울이려면?',o:['오른쪽 모터를 더 세게','왼쪽 모터를 더 세게','네 모터를 똑같이 약하게'],a:1,why:'왼쪽이 더 세게 밀어 올리면 몸이 오른쪽으로 기웁니다.'});
+LAB.quiz('#q2',{q:'상자 부피를 절반으로 줄이면 밀도는?',o:['절반','그대로','두 배'],a:2,why:'같은 1.2kg을 절반 부피에 담으니 1.2 ÷ 0.5 = 2.4, 두 배가 됩니다.'});
+const done=LAB.mission('#ms',['① 땅에서 떠서 제자리에 2초 머물기','② 앞으로 3m 이상 가기','③ 제자리에서 90° 넘게 돌기']);
+
+// --- 드론 물리 ---
+const K=4.9,M=0.5,G=9.8,W=M*G; // 추력 = 4.9 × 회전수²
+const ord=[['FL','앞왼',1],['FR','앞오',-1],['RL','뒤왼',-1],['RR','뒤오',1]]; // 1=시계, -1=반시계
+let S={x:0,y:0,z:0,vx:0,vy:0,vz:0,pitch:0,roll:0,yaw:0,hoverT:0};
+const inp={th:0,pi:0,ro:0,ya:0};
+['th','pi','ro','ya'].forEach(k=>$(k).addEventListener('input',e=>{inp[k]=+e.target.value;}));
+const hover=Math.sqrt(W/4/K);
+$('hov').onclick=()=>{inp.th=hover;$('th').value=hover;['pi','ro','ya'].forEach(k=>{inp[k]=0;$(k).value=0})};
+$('ctr').onclick=()=>{['pi','ro','ya'].forEach(k=>{inp[k]=0;$(k).value=0});S.x=S.z=0;S.vx=S.vz=0};
+$('rst').onclick=()=>{S={x:0,y:0,z:0,vx:0,vy:0,vz:0,pitch:0,roll:0,yaw:0,hoverT:0};inp.th=inp.pi=inp.ro=inp.ya=0;['th','pi','ro','ya'].forEach(k=>$(k).value=0)};
+function omegas(){const b=inp.th,p=inp.pi,r=inp.ro,y=inp.ya;
+ const w={FL:b-p+r-y,FR:b-p-r+y,RL:b+p+r+y,RR:b+p-r-y};for(const k in w)w[k]=Math.max(0,Math.min(1,w[k]));return w}
+function phys(dt){
+ const w=omegas(),T={};let sum=0;for(const k in w){T[k]=K*w[k]*w[k];sum+=T[k]}
+ // 기울기 목표: 앞뒤 차이, 좌우 차이, 회전
+ const tp=((T.RL+T.RR)-(T.FL+T.FR))*0.35, tr=((T.FL+T.RL)-(T.FR+T.RR))*0.35, ty=((T.FR+T.RL)-(T.FL+T.RR))*1.2;
+ const onG=S.y<=0.001&&sum<W;
+ S.pitch+=((onG?0:Math.max(-.6,Math.min(.6,tp)))-S.pitch)*Math.min(1,dt*4);
+ S.roll+=((onG?0:Math.max(-.6,Math.min(.6,tr)))-S.roll)*Math.min(1,dt*4);
+ if(!onG)S.yaw+=ty*dt;
+ // 몸 기울기에 따른 수평 힘 (몸 기준 앞=+x)
+ const fwd=sum*Math.sin(S.pitch),side=sum*Math.sin(S.roll),up=sum*Math.cos(S.pitch)*Math.cos(S.roll);
+ const cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);
+ const ax=(fwd*cy+side*sy)/M-0.8*S.vx, az=(-fwd*sy+side*cy)/M-0.8*S.vz, ay=(up-W)/M-0.9*S.vy;
+ S.vx+=ax*dt;S.vz+=az*dt;S.vy+=ay*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;S.z+=S.vz*dt;
+ if(S.y<0){S.y=0;S.vy=0;S.vx*=.5;S.vz*=.5}
+ S.x=Math.max(-12,Math.min(12,S.x));S.z=Math.max(-12,Math.min(12,S.z));S.y=Math.min(9,S.y);
+ if(S.y>0.4&&Math.abs(S.vy)<0.15&&Math.hypot(S.vx,S.vz)<0.4)S.hoverT+=dt;else S.hoverT=0;
+ if(S.hoverT>2&&done(0))LAB.talk('#t1',[['asst','proud','① 성공! 추력 합 '+F(sum)+'N이 무게 4.9N과 거의 같아요.'],['doc','board','앞으로 가려면 「앞뒤 기울기」를 살짝 올려 보세요.']]);
+ if(S.x>3&&S.y>0.2&&done(1))LAB.talk('#t1',[['sia','signal','② 앞으로 3m! 뒤 모터가 더 세게 돌았어요.'],['fly','magnify','이제 제자리에서 돌아 봐. 시계 방향 모터와 반대 방향 모터의 힘 차이로 돈다고.']]);
+ if(Math.abs(S.yaw)>Math.PI/2&&done(2))LAB.talk('#t1',[['moa','sparkle','③ 90° 회전 기록 완료!'],['doc','verdict','회전하면 드론이 보는 앞쪽이 바뀝니다. 이 점이 4장 공변미분의 출발점이에요.']]);
+ return {w,T,sum};
+}
+// --- 위에서 본 그림 ---
+const top=$('top');
+const pos={FL:[90,70],FR:[210,70],RL:[90,170],RR:[210,170]};
+top.innerHTML='<line x1="90" y1="70" x2="210" y2="170" stroke="#5b6874" stroke-width="8" stroke-linecap="round"/><line x1="210" y1="70" x2="90" y2="170" stroke="#5b6874" stroke-width="8" stroke-linecap="round"/><rect x="128" y="98" width="44" height="44" rx="8" fill="#16212b"/><path d="M150 20 l-10 16 h20z" fill="#13733a"/><text x="150" y="16" text-anchor="middle" font-size="12" fill="#13733a">앞 (x)</text>'+
+ ord.map(([k,n,d])=>'<g><circle id="c'+k+'" cx="'+pos[k][0]+'" cy="'+pos[k][1]+'" r="34" fill="'+(d>0?'#e6eefb':'#fcebea')+'" stroke="'+(d>0?'#1e55c8':'#c9302c')+'" stroke-width="2"/><g id="r'+k+'"><line x1="'+(pos[k][0]-28)+'" y1="'+pos[k][1]+'" x2="'+(pos[k][0]+28)+'" y2="'+pos[k][1]+'" stroke="'+(d>0?'#1e55c8':'#c9302c')+'" stroke-width="5" stroke-linecap="round"/></g><text x="'+pos[k][0]+'" y="'+(pos[k][1]+52)+'" text-anchor="middle" font-size="12" fill="#5b6874">'+n+' · '+(d>0?'시계':'반시계')+'</text></g>').join('');
+const ang={FL:0,FR:0,RL:0,RR:0};
+$('mot').innerHTML=ord.map(([k,n,d])=>'<div><span id="tv'+k+'">0</span><i id="b'+k+'" style="background:'+(d>0?'#1e55c8':'#c9302c')+';height:0"></i>'+n+'</div>').join('');
+
+// --- 3D ---
+const v3=$('v3');let R3=null;
+if(window.THREE){
+ const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setClearColor(0xffffff);v3.prepend(ren.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,200);cam.position.set(7,6,9);
+ const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(0,1.2,0);ctl.enableDamping=true;
+ sc.add(new THREE.HemisphereLight(0xffffff,0xc8ced8,1));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(5,10,6);sc.add(dl);
+ const grid=new THREE.GridHelper(24,24,0xc5ccd6,0xe6eaf0);sc.add(grid);
+ // 좌표축
+ const ax=(dir,col,lab,txt)=>{sc.add(new THREE.ArrowHelper(dir,new THREE.Vector3(-11,0.02,-11),3,col,.5,.3));const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');g.font='bold 34px sans-serif';g.fillStyle='#'+col.toString(16).padStart(6,'0');g.fillText(txt,6,44);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(1.6,.8,1);s.position.copy(new THREE.Vector3(-11,0,-11).add(dir.clone().multiplyScalar(3.6)));sc.add(s)};
+ ax(new THREE.Vector3(1,0,0),0x13733a,'x','x 앞');ax(new THREE.Vector3(0,1,0),0x9b3fb5,'y','y 위');ax(new THREE.Vector3(0,0,1),0x1e55c8,'z','z 오른쪽');
+ const dr=new THREE.Group();sc.add(dr);
+ const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.5});
+ dr.add(new THREE.Mesh(new THREE.BoxGeometry(.8,.25,.8),mat(0x2a2f38)));
+ const nose=new THREE.Mesh(new THREE.ConeGeometry(.12,.35,12),mat(0x13733a));nose.rotation.z=-Math.PI/2;nose.position.set(.55,0,0);dr.add(nose);
+ for(const a of [Math.PI/4,-Math.PI/4]){const arm=new THREE.Mesh(new THREE.BoxGeometry(2.4,.08,.12),mat(0x5b6874));arm.rotation.y=a;dr.add(arm)}
+ const rp={FL:[.85,-.85],FR:[.85,.85],RL:[-.85,-.85],RR:[-.85,.85]},props={};
+ ord.forEach(([k,n,d])=>{const g=new THREE.Group();g.position.set(rp[k][0],.18,rp[k][1]);const m=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.2,12),mat(0x16212b));g.add(m);
+  const bl=new THREE.Group();for(let i=0;i<2;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.9,.02,.12),mat(d>0?0x1e55c8:0xc9302c));b.rotation.y=i*Math.PI/2;bl.add(b)}bl.position.y=.12;g.add(bl);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.01,32),new THREE.MeshBasicMaterial({color:d>0?0x1e55c8:0xc9302c,transparent:true,opacity:.12}));disc.position.y=.12;g.add(disc);
+  const ar=new THREE.ArrowHelper(new THREE.Vector3(0,1,0),new THREE.Vector3(0,.15,0),.1,d>0?0x1e55c8:0xc9302c,.15,.12);g.add(ar);
+  dr.add(g);props[k]={bl,ar,d}});
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.1,32),new THREE.MeshBasicMaterial({color:0x16212b,transparent:true,opacity:.12}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.01;sc.add(shadow);
+ const trailG=new THREE.BufferGeometry(),TP=new Float32Array(300*3);trailG.setAttribute('position',new THREE.BufferAttribute(TP,3));trailG.setDrawRange(0,0);sc.add(new THREE.Line(trailG,new THREE.LineBasicMaterial({color:0x13733a})));let tn=0,tt=0;
+ R3={ren,cam,ctl,sc,dr,props,shadow,trail(){tt++;if(tt%4)return;if(tn<300)tn++;TP.copyWithin(3,0,(tn-1)*3);TP[0]=S.x;TP[1]=S.y+.2;TP[2]=S.z;trailG.attributes.position.needsUpdate=true;trailG.setDrawRange(0,tn)}};
+ const fit=()=>{const w=v3.clientWidth,h=v3.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};fit();new ResizeObserver(fit).observe(v3);
+}else v3.insertAdjacentHTML('beforeend','<p style="padding:70px 16px">3D 도구를 불러오지 못했습니다.</p>');
+
+LAB.loop(dt=>{
+ const {w,T,sum}=phys(dt);
+ $('thv').textContent=F(inp.th);$('piv').textContent=F(inp.pi);$('rov').textContent=F(inp.ro);$('yav').textContent=F(inp.ya);
+ ord.forEach(([k,n,d])=>{ang[k]+=d*w[k]*dt*30;$('r'+k).setAttribute('transform','rotate('+(ang[k]*57.3%360)+' '+pos[k][0]+' '+pos[k][1]+')');$('c'+k).setAttribute('fill-opacity',.25+.75*w[k]);
+  $('b'+k).style.height=Math.min(100,T[k]/2.5*100)+'%';$('tv'+k).textContent=F(T[k]);
+  if(R3){R3.props[k].bl.rotation.y+=d*w[k]*dt*60;R3.props[k].ar.setLength(.1+T[k]*.5,.15,.12)}});
+ $('tcalc').innerHTML='추력 = 4.9 × 회전수² · 합계 <b>'+F(sum)+'N</b> '+(sum>W?'&gt;':'&lt;')+' 무게 4.9N';
+ $('st').textContent=S.y<=0.001?'땅 위에 있음':S.hoverT>0.5?'제자리 비행 (호버)':S.vy>0.15?'올라가는 중':S.vy<-0.15?'내려가는 중':'비행 중';
+ $('xyz').textContent='x '+S.x.toFixed(1)+' · y '+S.y.toFixed(1)+' · z '+S.z.toFixed(1)+' m · 회전 '+Math.round(-S.yaw*57.3)+'°';
+ if(R3){R3.dr.position.set(S.x,S.y+.2,S.z);R3.dr.rotation.set(0,0,0);R3.dr.rotateY(S.yaw);R3.dr.rotateZ(-S.pitch);R3.dr.rotateX(S.roll);
+  R3.shadow.position.set(S.x,.01,S.z);R3.shadow.material.opacity=.15/(1+S.y*.3);R3.trail();R3.ctl.target.lerp(new THREE.Vector3(S.x,S.y+.6,S.z),.05);R3.ctl.update();R3.ren.render(R3.sc,R3.cam)}
+ drawBox(dt);
+});
+
+// --- 밀도 상자 ---
+const box=$('box'),rg=$('rg');const P=[...Array(90)].map(()=>({x:Math.random(),y:Math.random(),vx:Math.random()-.5,vy:Math.random()-.5}));
+let V=1;$('vol').addEventListener('input',e=>{V=+e.target.value;upd()});
+function upd(){const r=1.2/V;$('volv').textContent=V.toFixed(2)+' m³';$('rho').textContent='밀도 '+r.toFixed(2)+' kg/m³';$('ve').textContent=V.toFixed(2);$('re2').textContent=r.toFixed(2);drawGraph()}
+function drawBox(dt){const {g,w,h}=LAB.fit(box);g.clearRect(0,0,w,h);const side=Math.min(w*.55,h*.62)*Math.cbrt(V)/Math.cbrt(1.5)*1.1,x0=(w-side)/2,y0=(h-side)/2+20;
+ const r=1.2/V,c=r>1.4?'#c9302c':r<1.0?'#1e55c8':'#a35c00';g.strokeStyle=c;g.lineWidth=3;g.strokeRect(x0,y0,side,side);g.fillStyle=c+'14';g.fillRect(x0,y0,side,side);
+ for(const p of P){p.x+=p.vx*dt*.8;p.y+=p.vy*dt*.8;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;p.x=Math.max(0,Math.min(1,p.x));p.y=Math.max(0,Math.min(1,p.y));g.fillStyle=c;g.beginPath();g.arc(x0+4+p.x*(side-8),y0+4+p.y*(side-8),3.2,0,7);g.fill()}
+ g.fillStyle='#5b6874';g.font='13px sans-serif';g.textAlign='center';g.fillText('분자 수는 그대로, 상자만 바뀜',w/2,h-10)}
+function drawGraph(){const {g,w,h}=LAB.fit(rg);g.clearRect(0,0,w,h);const L=64,B=h-36,T=20,Rr=w-14;const X=v=>L+(v-.5)/(1)*(Rr-L),Y=r=>B-(r-.6)/(2.0)*(B-T);
+ g.strokeStyle='#d5dbe2';g.lineWidth=1;g.font='12px sans-serif';g.fillStyle='#5b6874';
+ for(let r=.8;r<=2.6;r+=.4){g.beginPath();g.moveTo(L,Y(r));g.lineTo(Rr,Y(r));g.stroke();g.fillText(r.toFixed(1),L-30,Y(r)+4)}
+ for(let v=.5;v<=1.51;v+=.25){g.fillText(v.toFixed(2),X(v)-12,B+16)}
+ g.fillText('부피 (m³) →',Rr-80,B+30);g.save();g.translate(16,T+110);g.rotate(-Math.PI/2);g.fillText('밀도 (kg/m³)',0,0);g.restore();
+ g.strokeStyle='#a35c00';g.lineWidth=3;g.beginPath();for(let v=.5;v<=1.5;v+=.01){const p=[X(v),Y(1.2/v)];v===.5?g.moveTo(...p):g.lineTo(...p)}g.stroke();
+ g.setLineDash([4,4]);g.strokeStyle='#5b6874';g.beginPath();g.moveTo(X(1),T);g.lineTo(X(1),B);g.stroke();g.setLineDash([]);g.fillText('기준 1m³ → 1.2',X(1)+4,T+12);
+ g.fillStyle='#c9302c';g.beginPath();g.arc(X(V),Y(1.2/V),7,0,7);g.fill()}
+upd();new ResizeObserver(drawGraph).observe(rg);
+}
+</script>
+</body>
+</html>
