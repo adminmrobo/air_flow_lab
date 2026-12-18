@@ -10,7 +10,7 @@
 @media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{display:block;border:1px solid var(--rule);border-radius:14px;padding:14px;text-decoration:none;color:var(--text);background:#fff;transition:transform .15s}
 .card:hover{transform:translateY(-3px);border-color:var(--gfp)}
-.card svg{width:100%;height:110px;display:block;background:var(--panel);border-radius:10px;margin-bottom:8px}
+.card .th{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px}.card svg{width:100%;height:64px;display:block;background:var(--panel);border-radius:8px;margin:8px 0}
 .card b{font-size:18px;display:block}
 .card span{font-size:14px;color:var(--muted)}
 .cast{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
@@ -85,7 +85,7 @@ const C=[
  ['ch04.html','4장','돌면서 보면 바람이 바뀐다','회전 보정 = 공변미분','<line x1="20" y1="55" x2="280" y2="55" stroke="#c5ccd6"/><line x1="150" y1="5" x2="150" y2="105" stroke="#c5ccd6"/><line x1="150" y1="55" x2="230" y2="55" stroke="#a35c00" stroke-width="5"/><line x1="150" y1="55" x2="195" y2="18" stroke="#13733a" stroke-width="4"/><line x1="150" y1="55" x2="187" y2="100" stroke="#1e55c8" stroke-width="4"/><path d="M175 55 A25 25 0 0 0 168 38" fill="none" stroke="#9b3fb5" stroke-width="2"/>'],
  ['ch05.html','5장','AI가 공기를 배운다','작은 신경망이 날개 곡선을 학습','<polyline points="30,95 70,78 110,60 150,40 190,28 220,40 260,60" fill="none" stroke="#9b3fb5" stroke-width="4"/>'+[[30,92],[60,82],[90,70],[120,55],[150,42],[180,30]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#13733a"/>').join('')+'<rect x="200" y="5" width="95" height="100" fill="#c9302c" fill-opacity=".08"/>'],
  ['ch06.html','6장 · 실전 연습장','추적전 2라운드','바람 속 3D 추격, 조종 방식 비교','<path d="M30 80 C80 20 150 100 200 40 S260 30 270 50" fill="none" stroke="#0b7a86" stroke-width="3"/><path d="M60 30 C120 70 180 10 270 50" fill="none" stroke="#c93030" stroke-width="3"/><circle cx="270" cy="50" r="8" fill="#c93030"/>'+[0,1,2,3].map(i=>'<line x1="'+(40+i*60)+'" y1="100" x2="'+(70+i*60)+'" y2="95" stroke="#a35c00" stroke-width="2"/>').join('')]];
-$('cards').innerHTML=C.map(c=>'<a class="card" href="'+c[0]+'"><svg viewBox="0 0 300 110" aria-hidden="true">'+c[4]+'</svg><small style="color:var(--gfp);font-weight:700">'+c[1]+'</small><b>'+c[2]+'</b><span>'+c[3]+'</span></a>').join('');
+$('cards').innerHTML=C.map((c,i)=>'<a class="card" href="'+c[0]+'"><img class="th" src="assets/cover_0'+(i+1)+'.webp" alt="" loading="lazy"><svg viewBox="0 0 300 110" aria-hidden="true">'+c[4]+'</svg><small style="color:var(--gfp);font-weight:700">'+c[1]+'</small><b>'+c[2]+'</b><span>'+c[3]+'</span></a>').join('');
 const P=[['robo','happy','주판봇','드론을 띄운 장본인'],['sia','smile','인턴 시아','속도·크기 측정'],['moa','cheer','인턴 모아','기록 담당'],['asst','smile','조수 하루','숫자로 판정'],['fly','point','초파리 연구원','의심하고 짚는다'],['doc','front','박사','초파리 편 코치'],['x1','hint','미공개 X1~X3','응원석']];
 $('cast').innerHTML=P.map(p=>'<div><img data-who="'+p[0]+'" data-mood="'+p[1]+'" alt="" aria-hidden="true"><span><b>'+p[2]+'</b><br>'+p[3]+'</span></div>').join('');LAB.fill($('cast'));
 
@@ -121,7 +121,7 @@ $('cast').innerHTML=P.map(p=>'<div><img data-who="'+p[0]+'" data-mood="'+p[1]+'"
  $('mapreset').onclick=()=>{LAB.unsee();location.reload()};
 }
 // 표지 그림
-{const cov=$('cover');const ci=new Image();ci.onload=()=>{ci.className='cv';ci.alt='연구실 옥상 풍동에서 날개 뒤로 떨어져 나온 소용돌이에 주판봇의 드론이 휘말려 돌고, 초파리는 그 소용돌이를 타고 놀리는 픽셀아트 표지';cov.prepend(ci);cov.classList.add('has-img')};ci.src='assets/img/cover_01.webp'}
+{const cov=$('cover');const ci=new Image();ci.onload=()=>{ci.className='cv';ci.alt='하얀 연구실의 유리 풍동에서 원기둥 뒤로 소용돌이가 번갈아 흐르고, 초파리 연구원과 드론을 띄운 주판봇이 마주 보며 연구실 식구들이 지켜보는 표지';cov.prepend(ci);cov.classList.add('has-img')};ci.src='assets/cover_00.webp'}
 // 배너
 const cv=$('bn');const S=window.SPRITE||{};const im={};for(const k of ['fly_point','robo_calc'])if(S[k]){im[k]=new Image();im[k].src=S[k]}
 const N=700,Q=[...Array(N)].map(()=>({x:Math.random()*14-3,y:(Math.random()*2-1)*2.6,px:0,py:0}));let V=[],t=0,nx=0,fl=1;

@@ -6,6 +6,7 @@
 <title>__TITLE__</title>
 <meta name="claude:search" content="__SEARCH__">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:image" content="assets/cover___N__.webp">
 <meta property="og:title" content="__TITLE__ · 주판봇의 초파리 추적 대작전 2편">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">

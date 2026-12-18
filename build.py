@@ -7,6 +7,6 @@ for p in sorted(pathlib.Path('src').glob('*.html')):
     st=''
     sm=re.match(r'(<style>.*?</style>)\n',body,re.S)
     if sm: st=sm.group(1);body=body[sm.end():]
-    out=H.replace('__TITLE__',t).replace('__SEARCH__',srch).replace('__STYLE__',st)+body
+    out=H.replace('__TITLE__',t).replace('__SEARCH__',srch).replace('__STYLE__',st).replace('__N__',{'index':'00'}.get(p.stem,p.stem[-2:]))+body
     (pathlib.Path('.')/p.name).write_text(out)
     print(p.name,len(out))
