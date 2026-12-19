@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>응용편 · 공기 저항 줄이기</title>
-<meta name="claude:search" content="공기 저항을 줄이는 모양을 직접 바꿔 보는 응용편입니다. 픽업트럭의 뒷문을 올리고 내리며 짐칸 속 소용돌이와 저항 계수 그래프를 비교하는 예측 투표, 엎드린 썰매 선수의 머리 높이를 바꾸며 속도 색 지도와 기록 변화를 보는 실험, 속도 세제곱으로 늘어나는 동력 계산이 있습니다.">
+<meta name="claude:search" content="공기 저항을 줄이는 모양을 직접 바꿔 보는 응용편입니다. 픽업트럭의 뒷문을 올리고 내리며 적재함 속 소용돌이와 저항 계수 그래프를 비교하는 예측 투표, 엎드린 썰매 선수의 머리 높이를 바꾸며 속도 색 지도와 기록 변화를 보는 실험, 속도 세제곱으로 늘어나는 동력 계산이 있습니다.">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:image" content="assets/cover_pp.webp">
 <meta property="og:title" content="응용편 · 공기 저항 줄이기 · 주판봇의 초파리 추적 대작전 3편">
@@ -37,12 +37,12 @@
 <section class="wrap blk">
   <div class="lvh"><div class="hex">1</div><h2>트럭 뒷문, 내릴까 올릴까?</h2></div>
   <div class="judge" style="margin-top:6px">
-    <b style="color:var(--eye)">먼저 예측해 보세요.</b> 픽업트럭 짐칸 뒷문을 내리고 달리면 공기 저항은?
+    <b style="color:var(--eye)">먼저 예측해 보세요.</b> 픽업트럭 적재함 뒷문을 내리고 달리면 공기 저항은?
     <div class="vote" id="vote"><button class="bt" data-v="0">줄어든다</button><button class="bt" data-v="1">늘어난다</button><button class="bt" data-v="2">그대로다</button></div>
     <div id="vres" aria-live="polite"></div>
   </div>
   <div class="stage">
-    <div class="view side2" id="tv"><canvas id="ct" aria-label="옆에서 본 트럭 주위 흐름"></canvas><div class="vtag" aria-live="polite"><b id="tst">뒷문 올림</b><span id="tsub">짐칸 속 소용돌이 = 공기 쿠션</span></div><div class="stampx">설명용 모형</div></div>
+    <div class="view side2" id="tv"><canvas id="ct" aria-label="옆에서 본 트럭 주위 흐름"></canvas><div class="vtag" aria-live="polite"><b id="tst">뒷문 올림</b><span id="tsub">적재함 속 소용돌이 = 공기 쿠션</span></div><div class="stampx">설명용 모형</div></div>
     <div class="panel">
       <div class="row" style="margin-top:0"><button class="bt on" id="up" aria-pressed="true">뒷문 올림</button><button class="bt" id="dn" aria-pressed="false">뒷문 내림</button></div>
       <canvas id="cdg" style="width:100%;height:190px;margin-top:10px;background:#fff;border:1px solid var(--rule);border-radius:10px" aria-label="저항 계수 시간 그래프"></canvas>
@@ -103,8 +103,8 @@ let down=false,voted=false,seenUp=true,seenDn=false;
 $('vote').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||voted)return;voted=true;const v=+b.dataset.v;$('vote').querySelectorAll('.bt').forEach(x=>x.classList.toggle('on',x===b));
  $('vres').innerHTML=LAB.sayHTML('asst',v===1?'proud':'shock',(v===1?'맞아요! ':'의외죠? ')+'참고 영상의 계산에서는 뒷문을 내리면 저항 계수가 0.547 → 0.641로 <b>약 17% 늘었어요.</b> 아래에서 이유를 보세요.');LAB.fill($('vres'));m1(0)});
 const setT=d=>{down=d;$('up').classList.toggle('on',!d);$('dn').classList.toggle('on',d);$('up').setAttribute('aria-pressed',!d);$('dn').setAttribute('aria-pressed',d);
- $('tst').textContent=d?'뒷문 내림':'뒷문 올림';$('tsub').textContent=d?'짐칸으로 흐름이 떨어져 뒤쪽 소용돌이가 커짐':'짐칸 속 소용돌이 = 공기 쿠션';if(d)seenDn=true;else seenUp=true;
- if(seenUp&&seenDn&&m1(1))LAB.talk('#t1',[['doc','board','뒷문을 올리면 짐칸 안에 소용돌이가 갇혀 공기가 그 위를 매끈하게 넘어갑니다. 내리면 그 쿠션이 사라져 흐름이 짐칸으로 떨어지고, 뒤쪽 느린 영역이 커지지요.'],['fly','arms','상식이라고 믿기 전에 계산해 봐야 한다는 거야.']])};
+ $('tst').textContent=d?'뒷문 내림':'뒷문 올림';$('tsub').textContent=d?'적재함으로 흐름이 떨어져 뒤쪽 소용돌이가 커짐':'적재함 속 소용돌이 = 공기 쿠션';if(d)seenDn=true;else seenUp=true;
+ if(seenUp&&seenDn&&m1(1))LAB.talk('#t1',[['doc','board','뒷문을 올리면 적재함 안에 소용돌이가 갇혀 공기가 그 위를 매끈하게 넘어갑니다. 내리면 그 쿠션이 사라져 흐름이 적재함으로 떨어지고, 뒤쪽 느린 영역이 커지지요.'],['fly','arms','상식이라고 믿기 전에 계산해 봐야 한다는 거야.']])};
 $('up').onclick=()=>setT(false);$('dn').onclick=()=>setT(true);
 // 트럭 모양 (길이 단위: 차 길이 1)
 const roof=x=>{ // 윗면 높이
@@ -118,7 +118,7 @@ function tstep(dt){tt+=dt;const tail=1;
   const h=prof(q.x);
   if(q.x>-.1&&q.x<.05)v+=.9*Math.exp(-((q.y-.2)**2)/.05);
   if(q.x>.2&&q.x<.3&&q.y<.75)v+=.6*Math.exp(-((q.y-.45)**2)/.05);
-  // 짐칸 (0.45~1)
+  // 적재함 (0.45~1)
   if(q.x>.45&&q.x<1&&q.y<.52){if(!down){const cx=.72,cy=.42,dx=q.x-cx,dy=q.y-cy,r=Math.hypot(dx,dy)+.02;if(r<.22){u=-dy/r*.7+.15;v=dx/r*.7}}else{v-=.35*(q.y>.3?1:0)*Math.min(1,(q.x-.45)*3);u*=.8}}
   if(!down&&q.x>.45&&q.x<1.05&&q.y>.5&&q.y<.6)v+=.05;
   for(const w of V){const dx=q.x-w.x,dy=q.y-w.y,d=dx*dx+dy*dy+.004;u+=-w.g*dy/(6.283*d)*.06;v+=w.g*dx/(6.283*d)*.06}
