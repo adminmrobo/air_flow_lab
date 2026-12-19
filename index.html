@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>공기 흐름 연구실</title>
-<meta name="claude:search" content="주판봇의 초파리 추적 대작전 2편 「공기 중의 움직임」의 목차 페이지입니다. 소용돌이가 흐르는 애니메이션 배너 아래에 드론, 끈적함(레이놀즈 수), 날개 실속, 공변미분, AI 대리 모델, 바람 속 추적전까지 여섯 장의 인터랙티브 해설로 가는 아이소메트릭 공부 지도(읽은 장 표시, 주판봇이 다음 장 앞에서 기다림)와 카드와 등장인물 소개가 있습니다.">
+<meta name="claude:search" content="주판봇의 초파리 추적 대작전 3편 「공기 중의 움직임」의 목차 페이지입니다. 소용돌이가 흐르는 애니메이션 배너 아래에 드론, 끈적함(레이놀즈 수), 날개 실속, 공변미분, AI 대리 모델, 바람 속 추적전까지 여섯 장의 인터랙티브 해설로 가는 아이소메트릭 공부 지도(읽은 장 표시, 주판봇이 다음 장 앞에서 기다림)와 카드와 등장인물 소개가 있습니다.">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:image" content="assets/cover_00.webp">
-<meta property="og:title" content="공기 흐름 연구실 · 주판봇의 초파리 추적 대작전 2편">
+<meta property="og:title" content="공기 흐름 연구실 · 주판봇의 초파리 추적 대작전 3편">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
@@ -47,15 +47,18 @@
 .start{border:2px solid var(--info);border-radius:14px;padding:12px 14px;background:var(--info-soft)}
 .start ol{margin:6px 0 0;padding-left:22px}
 .start li{margin:4px 0}
+.sband{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.sband a,.sband b{border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:14px;text-decoration:none;flex:none}.sband b{background:var(--gfp);color:#fff;border-color:var(--gfp)}
+.appcard{display:block;margin-top:12px;border:2px dashed var(--amber);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--text);background:var(--amber-soft)}.appcard b{display:block;font-size:18px;color:var(--amber)}.appcard span{font-size:15px;color:var(--muted)}
 </style>
 </head>
 <body>
 <header class="cover" id="cover" data-img="cover_01">
   <div class="fallback" aria-hidden="true"><div class="line7"><img data-who="robo" data-mood="wow" alt=""><img data-who="sia" data-mood="smile" alt=""><img data-who="moa" data-mood="cheer" alt=""><img data-who="asst" data-mood="shock" alt=""><span class="vs">VS</span><img data-who="fly" data-mood="arms" alt=""><img data-who="doc" data-mood="front" alt=""><img data-who="x1" data-mood="hint" alt=""></div></div>
-  <span class="cover-chip">주판봇의 초파리 추적 대작전 · ②편</span><span class="cover-badge">표지 그림 준비 중</span>
+  <span class="cover-chip">주판봇의 초파리 추적 대작전 · ③편</span><span class="cover-badge">표지 그림 준비 중</span>
 </header>
 <header class="hero"><div class="wrap">
-  <div class="series">주판봇의 초파리 추적 대작전 2편</div>
+  <div class="series">주판봇의 초파리 추적 대작전 3편</div>
+  <nav class="sband" aria-label="시리즈"><a href="https://adminmrobo.github.io/covariant_chase_lab/">① 공변미분 — 진짜로 꺾인 만큼만 재기</a><a href="https://adminmrobo.github.io/covariant_chase_lab/part2/index.html">② 추적 드론과 짐벌락</a><b aria-current="page">③ 공기 중의 움직임 (지금)</b></nav>
   <h1>공기 중의 움직임</h1>
   <p class="lead">같은 공기인데 초파리는 가볍게 빠져나가고 드론은 소용돌이에 휘청입니다. 여섯 장 동안 3D로 돌려 보고, 막대를 움직이고, 직접 조종하며 그 이유를 찾습니다.</p>
   <div class="ban"><canvas id="bn" aria-label="소용돌이가 흐르는 배너 애니메이션"></canvas></div>
@@ -77,6 +80,7 @@
 <section class="wrap blk" style="padding-top:40px">
   <h2>여섯 장</h2>
   <div class="cards" id="cards"></div>
+  <a class="appcard" href="app.html"><b>응용편 · 공기 저항 줄이기</b><span>트럭 뒷문을 내리면 저항이 줄까? 썰매 선수는 머리를 얼마나 들까? 예측하고 확인하기</span></a>
 </section>
 
 <section class="wrap blk">
