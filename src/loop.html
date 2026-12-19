@@ -1,0 +1,150 @@
+<!--META
+부록 · 고리를 돌면 안쪽이 보인다
+스토크스 정리를 그림으로 보는 부록입니다. 고리 크기를 바꾸며 둘레를 따라 더한 흐름과 안쪽 작은 소용돌이의 합이 같아지는 것을 확인하고, 안쪽 경계가 서로 지워지는 애니메이션, 날개를 감싸는 순환이 들어 올리는 힘이 되는 장면, 1편 지구본에서 닫힌 길을 돌고 온 화살표가 90° 돌아가는 장면을 비교합니다.
+-->
+<style>
+.three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:700px){.three3{grid-template-columns:minmax(0,1fr)}}
+.three3 div{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:15px}
+.three3 b{color:var(--amber);display:block;font-size:13px}
+.sq{height:clamp(300px,42vw,440px)}
+.eqrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:10px}
+.eqrow .kpi{text-align:center}
+.eqrow .kpi b{font-size:26px}
+.eqrow > span{font-size:26px;font-weight:700}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="series">주판봇의 초파리 추적 대작전 3편 · 부록 · 1편과 잇기</div>
+  <div class="lvh"><div class="hex">∮</div><h1>고리를 돌면 안쪽이 보인다</h1></div>
+  <div class="three3"><div><b>무엇을</b>둘레만 돌아도 안쪽 소용돌이의 합을 알 수 있는 이유</div><div><b>왜</b>날개 힘(3장)과 지구본의 곡률(1편)이 같은 모양</div><div><b>업무에서는</b>풍동 측정, 전자기 설계, 지도 항법의 공통 도구</div></div>
+  <div id="t0"></div>
+</div></header>
+
+<section class="wrap blk">
+  <div class="lvh"><div class="hex">1</div><h2>둘레를 따라 더하기 = 안쪽 소용돌이 더하기</h2></div>
+  <div class="stage">
+    <div class="view sq"><canvas id="ca" aria-label="소용돌이 흐름 속 원 모양 고리"></canvas><div class="vtag" aria-live="polite"><b id="sa">고리 반지름 1</b><span>흐름: 가운데를 도는 바람 (−y, x)</span></div></div>
+    <div class="panel">
+      <div class="glabel"><label for="r">고리 반지름</label><span id="rv"></span></div><input type="range" id="r" min="0.5" max="2.4" step="0.1" value="1">
+      <div class="row"><button class="bt" id="cut" aria-pressed="false">안쪽을 작은 고리로 나누기</button></div>
+      <div class="eqrow"><div class="kpi"><small>둘레를 따라 더한 흐름</small><b id="lhs" style="color:var(--amber)">-</b></div><span>=</span><div class="kpi"><small>안쪽 소용돌이 합 (2 × 넓이)</small><b id="rhs" style="color:var(--info)">-</b></div></div>
+      <div class="calc" id="steps"></div>
+    </div>
+  </div>
+  <div id="t1"></div>
+  <div id="ms"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="lvh"><div class="hex">2</div><h2>날개를 감싸는 고리 — 순환이 힘이 된다 (3장)</h2></div>
+  <div class="stage">
+    <div class="view sq"><canvas id="cb" aria-label="날개를 감싸는 고리와 흐름"></canvas><div class="vtag" aria-live="polite"><b id="sb">-</b><span id="sb2"></span></div><div class="stampx">설명용 모형</div></div>
+    <div class="panel">
+      <div class="glabel"><label for="g">날개를 감싸는 순환</label><span id="gv"></span></div><input type="range" id="g" min="0" max="2" step="0.1" value="0.8">
+      <div class="calc" id="lift"></div>
+      <div style="font-size:14px;color:var(--muted);margin-top:6px">조건: 바람 10m/s, 공기 밀도 1.2, 날개 폭 1m당 힘. 3장 풍동 모형도 날개 자리에 이 순환을 넣어 위쪽 흐름을 빠르게 만듭니다.</div>
+    </div>
+  </div>
+  <div id="t2"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="lvh"><div class="hex">3</div><h2>지구본 위 고리 — 화살표가 돌아간 만큼이 안쪽 곡률 (1편)</h2></div>
+  <div class="stage">
+    <div class="view sq"><canvas id="cc" aria-label="지구본 위 닫힌 길을 따라 옮긴 화살표"></canvas><div class="vtag" aria-live="polite"><b id="sc">출발: 북극</b><span id="sc2"></span></div></div>
+    <div class="panel">
+      <div class="row" style="margin-top:0"><button class="bt primary" id="go">한 바퀴 돌리기</button></div>
+      <div class="calc">길: 북극 → 적도(경도 0°) → 적도를 따라 경도 90° → 북극<br>안쪽 넓이 = 지구본 겉넓이의 1/8 = 4π ÷ 8 = <b>π/2</b> (반지름 1)<br>돌아온 화살표의 회전 = <b id="ang">0°</b> = π/2</div>
+      <div style="font-size:14px;margin-top:8px"><a href="https://adminmrobo.github.io/covariant_chase_lab/#lv4">1편 「④ 곡률」에서 직접 돌려 보기 →</a></div>
+    </div>
+  </div>
+  <div id="t3"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="judge"><h3 style="color:var(--eye)">AI 판단 코너</h3>
+    <div class="eq" style="background:#fff">주판봇의 계산기: "반지름 2인 고리의 둘레 합 = 2 × 둘레 길이 = 2 × 2π × 2 = 8π"</div>
+    <div class="quiz" id="q1" style="margin-bottom:0"></div></div>
+  <div class="quiz" id="q2"></div>
+  <div class="mbox"><h3>이 정리의 이름</h3>
+    <div class="eq">∮<sub>C</sub> F · dr = ∬<sub>S</sub> (∇ × F) · n dS</div>
+    <span style="font-size:15px">왼쪽은 고리 C를 따라 흐름 F를 더한 값(순환), 오른쪽은 고리 안쪽 면 S의 작은 소용돌이 세기(∇ × F, 「컬」)를 모두 더한 값입니다. 이것을 <b>스토크스 정리</b>라고 부릅니다. 고리를 도는 방향과 면의 위쪽 방향 n은 오른손으로 정합니다(손가락 = 도는 방향, 엄지 = n). 방향을 뒤집으면 부호가 바뀝니다. 1편의 곡률은 같은 생각을 휜 면에 쓴 것(가우스–보네 정리)입니다.</span></div>
+  <div class="chnav"></div>
+</section>
+
+<script src="assets/sprites.js"></script>
+<script src="assets/lab.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),PI=Math.PI;
+LAB.talk('#t0',[['robo','calc','안쪽 소용돌이를 다 세려면 하나하나 재야지. 오래 걸리겠다…'],['fly','point','둘레만 한 바퀴 돌면 돼. 안쪽 것들은 서로 지워지거든.']]);
+LAB.quiz('#q1',{q:'계산기의 실수는?',o:['둘레 길이가 아니라 넓이를 곱해야 한다 — 2 × π × 2² = 8π는 우연히 같다','계산이 맞다','반지름을 두 배로 써야 한다'],a:0,why:'둘레 합 = 2 × 넓이입니다. 반지름 2에서는 2 × π × 4 = 8π로 숫자가 우연히 같지만, 반지름 1에서는 계산기 방식이 4π, 정답은 2π로 갈라집니다. 한 번 맞았다고 방법이 맞는 것은 아니에요.'});
+LAB.quiz('#q2',{q:'고리를 반대 방향(시계 방향)으로 돌면 둘레 합은?',o:['그대로','부호가 바뀐다','0이 된다'],a:1,why:'오른손 규칙에서 엄지 방향 n이 뒤집히므로 양쪽 모두 부호가 바뀝니다.'});
+const done=LAB.mission('#ms',['① 반지름을 두 배로 → 합이 네 배인지 보기','② 안쪽을 작은 고리로 나누어 보기','③ 2장에서 순환을 0으로 만들어 힘이 사라지는 것 보기']);
+const arrow=(g,x0,y0,x1,y1,c,w)=>{g.strokeStyle=c;g.fillStyle=c;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const a=Math.atan2(y1-y0,x1-x0),h=6+(w||2)*1.5;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-h*Math.cos(a-.45),y1-h*Math.sin(a-.45));g.lineTo(x1-h*Math.cos(a+.45),y1-h*Math.sin(a+.45));g.fill()};
+// ---- 장면 1 ----
+let R=1,cut=false,cutT=0,r0=null,t=0;
+$('r').addEventListener('input',e=>{R=+e.target.value});
+$('cut').onclick=()=>{cut=!cut;cutT=0;$('cut').classList.toggle('on',cut);$('cut').setAttribute('aria-pressed',cut);if(cut&&done(1))LAB.talk('#t1',[['asst','report','작은 고리끼리 맞닿은 변은 화살표가 서로 반대라 지워져요. 남는 건 바깥 둘레뿐!']])};
+function circ(R){let s=0,n=720;for(let i=0;i<n;i++){const a=2*PI*i/n,x=R*Math.cos(a),y=R*Math.sin(a),dx=-Math.sin(a)*2*PI*R/n,dy=Math.cos(a)*2*PI*R/n;s+=(-y)*dx+x*dy}return s}
+function sceneA(dt){const {g,w,h}=LAB.fit($('ca'));g.clearRect(0,0,w,h);const s=Math.min(w,h)/6.2,cx=w/2,cy=h/2+8;t+=dt;
+ g.globalAlpha=.35;for(let i=-3;i<=3;i+=.6)for(let j=-2.6;j<=2.6;j+=.6){const k=.16;arrow(g,cx+i*s,cy-j*s,cx+(i-j*k)*s,cy-(j+i*k)*s,'#5b6874',1.2)}g.globalAlpha=1;
+ g.fillStyle='rgba(30,85,200,.10)';g.beginPath();g.arc(cx,cy,R*s,0,7);g.fill();
+ if(cut){cutT=Math.min(1,cutT+dt*.5);const st=.5;for(let x=-R;x<R;x+=st)for(let y=-R;y<R;y+=st){const mx=x+st/2,my=y+st/2;if(mx*mx+my*my>R*R)continue;const px=cx+x*s,py=cy-(y+st)*s,q=st*s;
+   g.strokeStyle='rgba(30,85,200,'+(0.9-0.6*cutT)+')';g.lineWidth=1;g.strokeRect(px+2,py+2,q-4,q-4);
+   const a=t*2;g.beginPath();g.arc(px+q/2,py+q/2,q*.22,a,a+4.5);g.stroke()}}
+ else{for(let x=-R+.25;x<R;x+=.5)for(let y=-R+.25;y<R;y+=.5){if(x*x+y*y>R*R*.85)continue;g.strokeStyle='rgba(30,85,200,.8)';g.lineWidth=1.5;const a=t*2+x+y;g.beginPath();g.arc(cx+x*s,cy-y*s,s*.12,a,a+4.6);g.stroke()}}
+ g.strokeStyle='#a35c00';g.lineWidth=4;g.beginPath();g.arc(cx,cy,R*s,0,7);g.stroke();
+ for(let k=0;k<6;k++){const a=-(t*.8+k*PI/3),x=cx+R*s*Math.cos(a),y=cy+R*s*Math.sin(a);arrow(g,x,y,x+Math.sin(a)*14,y-Math.cos(a)*14,'#a35c00',3)}
+ g.fillStyle='#a35c00';g.font='bold 13px sans-serif';g.fillText('고리 C',cx+R*s*.72+8,cy-R*s*.72-6);g.fillStyle='#1e55c8';g.fillText('안쪽 면 S',cx-28,cy+4)}
+// ---- 장면 2 ----
+let G=.8;$('g').addEventListener('input',e=>{G=+e.target.value});
+const P=[...Array(500)].map(()=>({x:Math.random()*5-2.5,y:Math.random()*2.6-1.3,px:0,py:0}));let seenZero=false;
+function sceneB(dt){const cv=$('cb'),{g,w,h}=LAB.fit(cv);const s=Math.min(w/5,h/2.8),cx=w/2,cy=h/2+10,X=x=>cx+x*s,Y=y=>cy-y*s;
+ if(cv._w!==w){g.fillStyle='#fff';g.fillRect(0,0,w,h);cv._w=w}g.fillStyle='rgba(255,255,255,.2)';g.fillRect(0,0,w,h);
+ for(const q of P){q.px=q.x;q.py=q.y;const r2=q.x*q.x+q.y*q.y+.04;let u=1+G*q.y/(2*PI*r2)*2,v=-G*q.x/(2*PI*r2)*2;
+  const e=(q.x/1)**2+(q.y/.18)**2;if(e<1.1){q.y+=q.y>0?.02:-.02}
+  q.x+=u*dt*.9;q.y+=v*dt*.9;if(q.x>2.6||Math.abs(q.y)>1.4){q.x=-2.5;q.y=Math.random()*2.6-1.3;q.px=q.x;q.py=q.y}
+  const sp=Math.hypot(u,v);g.strokeStyle=sp>1.08?'rgba(201,48,44,.75)':sp<.92?'rgba(30,85,200,.75)':'rgba(91,104,116,.5)';g.lineWidth=1.4;g.beginPath();g.moveTo(X(q.px),Y(q.py));g.lineTo(X(q.x),Y(q.y));g.stroke()}
+ g.fillStyle='#2a2f38';g.beginPath();g.ellipse(cx,cy,s,s*.16,-.08,0,7);g.fill();
+ g.strokeStyle='#a35c00';g.lineWidth=3;g.setLineDash([7,5]);g.beginPath();g.ellipse(cx,cy,s*1.5,s*.75,0,0,7);g.stroke();g.setLineDash([]);
+ if(G>0){for(let k=0;k<4;k++){const a=t*.6*G+k*PI/2,x=cx+s*1.5*Math.cos(a),y=cy+s*.75*Math.sin(a);arrow(g,x,y,x-Math.sin(a)*14,y+Math.cos(a)*7,'#a35c00',3)}}
+ const L=1.2*10*G*10;const len=Math.min(h*.4,10+L*.6);arrow(g,cx,cy,cx,cy-len,'#13733a',5);g.fillStyle='#13733a';g.font='bold 14px sans-serif';g.fillText('들어 올리는 힘',cx+8,cy-len+4);
+ g.fillStyle='#5b6874';g.font='12px sans-serif';g.fillText('빨강 = 빨라진 흐름 · 파랑 = 느려진 흐름',10,h-10)}
+// ---- 장면 3 ----
+let tour=-1,tq=0;$('go').onclick=()=>{tour=0;tq=0};
+const norm=v=>{const n=Math.hypot(...v);return v.map(x=>x/n)};
+function path(u){ // u 0~3
+ if(u<1){const th=u*PI/2;return[Math.sin(th),0,Math.cos(th)]}if(u<2){const ph=(u-1)*PI/2;return[Math.cos(ph),Math.sin(ph),0]}const th=(1-(u-2))*PI/2;return[0,Math.sin(th),Math.cos(th)]}
+function vecAt(u){ // 옮긴 화살표 (평행이동)
+ if(u<1){const th=u*PI/2;return[Math.cos(th),0,-Math.sin(th)]} // 남쪽(경선 따라)
+ if(u<2)return[0,0,-1]; // 적도에서 남쪽 유지
+ const th=(1-(u-2))*PI/2;return[0,Math.cos(th),-Math.sin(th)]} // 경도 90° 경선을 따라 올라가며 남쪽(뒤쪽) 유지
+function sceneC(dt){const {g,w,h}=LAB.fit($('cc'));g.clearRect(0,0,w,h);const s=Math.min(w,h)*.36,cx=w/2,cy=h/2+14;
+ const ry=-.75,rx=.45,pr=p=>{let [x,y,z]=p;let x1=x*Math.cos(ry)+y*Math.sin(ry),y1=-x*Math.sin(ry)+y*Math.cos(ry);let y2=y1*Math.cos(rx)-z*Math.sin(rx),z2=y1*Math.sin(rx)+z*Math.cos(rx);return[cx+x1*s,cy-z2*s,y2]};
+ g.fillStyle='#eef4fb';g.beginPath();g.arc(cx,cy,s,0,7);g.fill();g.strokeStyle='#c5ccd6';g.lineWidth=1;
+ for(let lon=0;lon<180;lon+=30){g.beginPath();for(let k=0;k<=72;k++){const th=k/72*2*PI,p=pr([Math.sin(th)*Math.cos(lon*PI/180),Math.sin(th)*Math.sin(lon*PI/180),Math.cos(th)]);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke()}
+ g.beginPath();for(let k=0;k<=72;k++){const p=pr([Math.cos(k/72*2*PI),Math.sin(k/72*2*PI),0]);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke();
+ g.fillStyle='rgba(163,92,0,.22)';g.beginPath();for(let k=0;k<=90;k++){const p=pr(path(k/30));k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.fill();
+ g.strokeStyle='#a35c00';g.lineWidth=3;g.stroke();
+ if(tour>=0){tour=Math.min(3,tour+dt*.45);if(tour>=3)tq+=dt}
+ const u=tour<0?0:tour,p=path(u),v=vecAt(u),a=pr(p),b=pr(p.map((x,i)=>x+v[i]*.35));arrow(g,a[0],a[1],b[0],b[1],'#13733a',4);
+ const v0=pr([0,0,1]),v0b=pr([.35,0,1]);g.globalAlpha=.35;arrow(g,v0[0],v0[1],v0b[0],v0b[1],'#13733a',3);g.globalAlpha=1;
+ g.fillStyle='#16212b';g.font='bold 13px sans-serif';g.fillText('북극',v0[0]-14,v0[1]-10);
+ const ang=tour>=3?90:Math.round(Math.max(0,(u-2))*90);$('ang').textContent=ang+'°';
+ $('sc').textContent=tour<0?'출발: 북극':tour<1?'적도로 내려가는 중':tour<2?'적도를 따라 가는 중':tour<3?'북극으로 돌아오는 중':'도착! 화살표가 90° 돌아 있음';
+ $('sc2').textContent='초록 = 옮긴 화살표 · 흐린 초록 = 처음 화살표';
+ if(tour>=3&&tq>.5&&tq<.6)LAB.talk('#t3',[['doc','board','곧게만 옮겼는데 90°가 돌았지요. 돌아간 각도 π/2가 안쪽 넓이 π/2와 같습니다. 1편에서 본 곡률이에요.'],['x2','hint','(…반짝)']])}
+let lastR=null,lastG=null;
+LAB.loop(dt=>{sceneA(dt);sceneB(dt);sceneC(dt);
+ if(R!==lastR){lastR=R;const c=circ(R),a=2*PI*R*R;$('rv').textContent=R.toFixed(1);$('sa').textContent='고리 반지름 '+R.toFixed(1);$('lhs').textContent=c.toFixed(2);$('rhs').textContent=a.toFixed(2);
+  $('steps').innerHTML='넓이 = π × '+R.toFixed(1)+'² = '+(PI*R*R).toFixed(2)+'<br>소용돌이 세기는 어디서나 2 → 2 × '+(PI*R*R).toFixed(2)+' = <b>'+a.toFixed(2)+'</b>';
+  if(r0===null)r0=R;else if(R>=2*r0-1e-9&&done(0))LAB.talk('#t1',[['moa','sparkle','① 반지름 두 배 → 합은 네 배! 넓이가 네 배라서요.']]);if(R<r0)r0=R}
+ if(G!==lastG){lastG=G;const L=1.2*10*G;$('gv').textContent=G.toFixed(1)+' m²/s';$('sb').textContent=G===0?'순환 0 — 힘 없음':'위쪽이 빨라지고 아래쪽이 느려짐';$('sb2').textContent='고리를 따라 더한 흐름 = '+G.toFixed(1);
+  $('lift').innerHTML='힘 = 공기 밀도 × 바람 × 순환<br>= 1.2 × 10 × '+G.toFixed(1)+' = <b>'+L.toFixed(1)+' N</b> (폭 1m당)';
+  if(G===0&&!seenZero){seenZero=true;if(done(2))LAB.talk('#t2',[['asst','report','③ 순환이 0이면 위아래 속도가 같아져 힘도 0이에요.'],['doc','verdict','날개 모양과 각도는 결국 이 순환을 만드는 장치입니다. 이 식을 쿠타–주콥스키 정리라고 부르지요.']])}}
+});
+}
+</script>
+</body>
+</html>

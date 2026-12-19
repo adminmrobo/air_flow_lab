@@ -1,6 +1,6 @@
 /* 공기 흐름 연구실 공통 스크립트 */
 (function(){
-const CH=[['index.html','목차'],['ch01.html','1 드론'],['ch02.html','2 끈적함'],['ch03.html','3 날개'],['ch04.html','4 공변미분'],['ch05.html','5 AI'],['ch06.html','6 추적전'],['app.html','응용']];
+const CH=[['index.html','목차'],['ch01.html','1 드론'],['ch02.html','2 끈적함'],['ch03.html','3 날개'],['ch04.html','4 공변미분'],['ch05.html','5 AI'],['ch06.html','6 추적전'],['app.html','응용'],['loop.html','부록']];
 const NAME={doc:'박사',asst:'조수 하루',fly:'초파리 연구원',robo:'주판봇',sia:'인턴 시아',moa:'인턴 모아',x1:'미공개 X1',x2:'미공개 X2',x3:'미공개 X3'};
 const here=(location.pathname.split('/').pop()||'index.html');
 const LAB=window.LAB={CH,NAME};
