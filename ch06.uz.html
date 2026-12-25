@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "uz", "auto": true, "key": "air_flow_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quvish 2-raund · amaliy mashg‘ulot</title>
+<meta name="claude:search" content="Shamol esayotgan 3D fazoda AbaBot droni meva pashshasini quvadigan trening simulyatori. Tuzatmasiz, kovariant differensial tuzatmali va AI shamol bashorati bilan uch xil boshqaruv usuli hamda shamol kuchini tanlab start berilganda dron va pashsha trayektoriyalari, shamol oqimi, tepadan xarita va koordinatalar birga harakatlanadi, tutilgan vaqt jadvalga yoziladi. Uchta vazifa avtomatik baholanadi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:image" content="assets/cover_06.webp">
+<meta property="og:title" content="Quvish 2-raund · amaliy mashg‘ulot · AbaBot meva pashshasini quvish 3-qism">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+.three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:700px){.three3{grid-template-columns:minmax(0,1fr)}}
+.three3 div{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:15px}
+.three3 b{color:var(--amber);display:block;font-size:13px}
+#arena{height:clamp(340px,50vw,540px)}
+.rec{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px}
+.rec td,.rec th{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left}
+.modes .bt{flex:1 1 120px}
+.back{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.back a{border:1px solid var(--rule);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+</style>
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<figure class="pcover"><img src="assets/cover_06.webp" width="1600" height="900" alt="Tomdagi uchish maydonchasida shamol oqimi ichida AbaBot drони va meva pashshasi yorug‘ iz chizadi, shifokor hakam bayrog‘ini ko‘tarib turadi — muqova" fetchpriority="high"></figure>
+<header class="hero"><div class="wrap">
+  <div class="series">AbaBot meva pashshasini quvish 3-qism · 6-bob · amaliy mashg‘ulot</div>
+  <div class="lvh"><div class="hex">6</div><h1>Quvish 2-raund</h1></div>
+  <div class="three3"><div><b>Nima</b> shamol ichida dron bilan meva pashshasini tutish</div><div><b>Nega</b> 2–5-boblarda o‘rganganlarni bir vaqtning o‘zida qo‘llab ko‘rish</div><div><b>Ishda</b> boshqaruv usullarini almashtirib, samaradorlikni solishtiruvchi tajriba</div></div>
+  <div id="t0"></div>
+</div></header>
+
+<section class="wrap blk">
+  <h2>Shamol ichidagi quvish simulyatori</h2>
+  <div class="stage">
+    <div class="view" id="arena" aria-label="Shamol esayotgan 3D quvish maydoni"><div class="vtag" aria-live="polite"><b id="hud">Start oldidan</b><span id="hud2"></span></div><div class="hint">Sudrab aylantiring · to‘q sariq oqim = shamol</div></div>
+    <div class="panel">
+      <div style="font-weight:700">Dron boshqaruv usuli</div>
+      <div class="row modes" id="modes"><button class="bt" data-m="0">Tuzatmasiz</button><button class="bt on" data-m="1">Kovariant differensial tuzatma</button><button class="bt" data-m="2">Tuzatma + AI bashorati</button></div>
+      <div class="glabel"><label for="wb">Shamol kuchi</label><span id="wbv"></span></div><input type="range" id="wb" min="0" max="5" step="0.5" value="3.5">
+      <div class="row"><button class="bt primary" id="go">Start!</button><button class="bt" id="spd" aria-pressed="false">2 barobar tez</button></div>
+      <canvas id="mini" style="width:100%;height:190px;margin-top:10px;background:#fff;border:1px solid var(--rule);border-radius:10px" aria-label="Tepadan xarita"></canvas>
+    </div>
+  </div>
+  <div id="ms"></div>
+  <div id="t1"></div>
+  <table class="rec" id="rec"><tr><th>Urinish</th><th>Boshqaruv usuli</th><th>Shamol</th><th>Natija</th></tr></table>
+  <div class="back"><span style="font-size:14px;color:var(--muted)">O‘rgangan joylarni qayta ko‘rish:</span><a href="ch02.html">2-bob oqim raqamlari</a><a href="ch04.html">4-bob aylanish tuzatmasi</a><a href="ch05.html">5-bob AI bashorati</a></div>
+</section>
+
+<section class="wrap blk">
+  <div class="judge"><h3 style="color:var(--eye)">AI hukm burchagi</h3>
+    <div class="eq" style="background:#fff">AbaBot: "Bir marta sinab ko‘rdim, tuzatmasiz ham 9 soniyada tutdim. Tuzatma kerak emas!"</div>
+    <div class="quiz" id="q1" style="margin-bottom:0"></div></div>
+  <div class="mbox" style="margin-top:16px"><h3>Xulosa — 3-qismda o‘rganilgan narsalar</h3>
+    <div style="font-size:15px;margin-bottom:6px">1-qism <a href="https://adminmrobo.github.io/covariant_chase_lab/#duel">«Duel» (geodezik quvish)</a> ning keyingi o‘yini. 1-qismda egilgan Yer ustidagi yo‘l edi, 3-qismda esa shamol esayotgan havodagi yo‘l.</div>
+    <div class="eq">Oqim raqami (2-bob) → qanot kuchi (3-bob) → aylanish tuzatmasi (4-bob) → AI bashorati (5-bob) → quvish (6-bob)</div>
+    <span style="font-size:15px">Model tushuntirish uchun sodda qilingan. Haqiqiy dronning shamolni baholashida sensor shovqini, kechikish, batareya kabi shartlar ham qo‘shiladi.</span></div>
+  <div class="chnav"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="assets/sprites.js"></script>
+<script src="assets/lab.js"></script>
+<script>
+{
+function makeSim(opt){
+ let seed=opt.seed||1;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const S={t:0,mode:opt.mode,Wb:opt.Wb,
+  fly:{p:[6,4,3],v:[0,0,0],tg:[6,4,3],tt:0},
+  dr:{p:[-8,3,-6],va:[0,0,0],v:[0,0,0],est:[0,0,0]},caught:false,dmin:99};
+ const wind=(p,t)=>{const W=S.Wb;return [W+0.6*W*Math.sin(0.35*p[2]+0.9*t),0.15*W*Math.sin(0.5*p[0]+t),0.9*W*Math.sin(0.45*p[0]-1.1*t)]};
+ S.wind=wind;
+ const lim=(v,m)=>{const n=Math.hypot(...v);return n>m?v.map(x=>x*m/n):v};
+ const add=(a,b,k=1)=>a.map((x,i)=>x+b[i]*k),sub=(a,b)=>a.map((x,i)=>x-b[i]);
+ S.step=function(dt){if(S.caught)return;S.t+=dt;const f=S.fly,d=S.dr;
+  // 초파리
+  f.tt-=dt;if(f.tt<=0){f.tg=[(rnd()*2-1)*8,1.5+rnd()*5,(rnd()*2-1)*8];f.tt=1.5+rnd()*1.5}
+  let des=lim(sub(f.tg,f.p),3);const away=sub(f.p,d.p),dist=Math.hypot(...away);
+  if(dist<4.5){const ad=away.map(x=>x/dist);const perp=[-ad[2],0.3*Math.sin(S.t*3),ad[0]];const side=Math.sin(S.t*0.7)>0?1:-1;des=add(ad.map(x=>x*3.4),perp,side*2.6);des=lim(des,4.2)}
+  const fw=wind(f.p,S.t);f.v=add(f.v,lim(sub(add(des,fw,0.15),f.v),16*dt));f.p=add(f.p,f.v,dt);
+  for(let i=0;i<3;i++){const lo=i===1?1:-9.5,hi=i===1?8:9.5;if(f.p[i]<lo){f.p[i]=lo;f.v[i]=Math.abs(f.v[i])}if(f.p[i]>hi){f.p[i]=hi;f.v[i]=-Math.abs(f.v[i])}}
+  // 드론
+  const w=wind(d.p,S.t);
+  if(S.mode===2)d.est=w.slice();
+  else if(S.mode===1){d.est=d.est.map((x,i)=>x+(w[i]-x)*Math.min(1,dt/1.5))}
+  else{const h=Math.atan2(d.v[2],d.v[0]),c=Math.cos(h),s=Math.sin(h);const bw=[w[0]*c+w[2]*s,w[1],-w[0]*s+w[2]*c];d.est=bw} // 몸 기준 숫자를 세계 기준인 것처럼 사용
+  const aim=add(f.p,f.v,0.35),tv=sub(aim,d.p),tn=Math.hypot(...tv)||1;const want=tv.map(x=>x/tn*6.5);
+  const cmd=lim(sub(want,d.est),6.5);d.va=add(d.va,lim(sub(cmd,d.va),5*dt));d.v=add(d.va,w);d.p=add(d.p,d.v,dt);
+  for(let i=0;i<3;i++){const lo=i===1?.8:-11,hi=i===1?9:11;if(d.p[i]<lo)d.p[i]=lo;if(d.p[i]>hi)d.p[i]=hi}
+  const dd=Math.hypot(...sub(f.p,d.p));S.dmin=Math.min(S.dmin,dd);if(dd<0.8)S.caught=true};
+ return S}
+const $=i=>document.getElementById(i),F=LAB.fmt;
+LAB.talk('#t0',[['robo','coin','Endi shamolni ham hisobladim. 2-raund boshlandi!'],['fly','arms','Shamol esganda men ustunroq ekanimni bilasan-ku?'],['asst','smile','Uchta boshqaruv usulining har biri bilan alohida start bering. Natijani men yozib boraman.']]);
+LAB.quiz('#q1',{q:'Bir natija bilan xulosa chiqarsa bo‘ladimi?',o:['Bo‘ladi — tutdim-ku','Bo‘lmaydi — bir xil shartda ko‘p marta takrorlab solishtirish kerak','Shamolni 0 qilib sinash kerak'],a:1,why:'Pashsha qayerga qochishiga qarab omad aralashadi. Har usulda bir necha marta sinab, tutish foizi va o‘rtacha vaqtni solishtirish kerak.'});
+const done=LAB.mission('#ms',['① Tuzatmasiz bir marta urinib ko‘r','② Kovariant differensial tuzatma bilan tut','③ AI bashoratini ham yoqib, 12 soniyada tut']);
+const MN=['Tuzatmasiz','Kovariant differensial tuzatma','Tuzatma + AI bashorati'];
+let mode=1,Wb=3.5,sim=null,run=0,fast=false;
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=+b.dataset.m;document.querySelectorAll('#modes .bt').forEach(x=>x.classList.toggle('on',x===b))});
+$('wb').addEventListener('input',e=>{Wb=+e.target.value;$('wbv').textContent=Wb+' m/s'});$('wbv').textContent=Wb+' m/s';
+$('spd').onclick=()=>{fast=!fast;$('spd').classList.toggle('on',fast);$('spd').setAttribute('aria-pressed',fast)};
+$('go').onclick=()=>{sim=makeSim({mode,Wb,seed:(Date.now()%100000)+run});run++;sim.run=run;sim.logged=false;trail.length=0;ftrail.length=0;$('go').textContent='Qaytadan start'};
+function finish(){sim.logged=true;const ok=sim.caught,t=sim.t;
+ const row=document.createElement('tr');row.innerHTML='<td>'+sim.run+'</td><td>'+MN[sim.mode]+'</td><td>'+sim.Wb+' m/s</td><td>'+(ok?'<span class="ok">'+t.toFixed(1)+'soniyada tutildi</span>':'<span class="no">30 soniya davomida yo‘qotildi</span>')+'</td>';$('rec').appendChild(row);
+ const lines=[['asst',ok?'proud':'shock',(ok?t.toFixed(1)+'soniyada tutdingiz!':'Yo‘qotdingiz. Eng yaqin masofa '+sim.dmin.toFixed(1)+'m.')+' ('+MN[sim.mode]+')']];
+ if(sim.mode===0&&done(0))lines.push(['doc','board','Tuzatma bo‘lmasa, dron aylangan sari shamol raqamini noto‘g‘ri yo‘nalishda o‘qiydi va o‘zi siljib ketadi.']);
+ if(sim.mode===1&&ok&&done(1))lines.push(['sia','signal','② Aylanish tuzatmasi bilan tutdingiz! Faqat bo‘ron kelganda bir zarb kech qoldingiz.']);
+ if(sim.mode===2&&ok&&t<=12&&done(2))lines.push(['moa','sparkle','③ AI bo‘ronni oldindan sezdi. Natija yozildi!'],['fly','coffee','…Bugun yutqazdim. Keyingisida qanot qismida ko‘rishamiz.']);
+ if(!ok&&sim.mode<2)lines.push(['fly','point','Esayotgan shamol tomonini to‘g‘ri o‘qish kerak edi-da.']);
+ LAB.talk('#t1',lines)}
+// 3D
+const view=$('arena');let R=null;const trail=[],ftrail=[];
+if(window.THREE){
+ const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setClearColor(0xffffff);view.prepend(ren.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,200);cam.position.set(-4,14,22);
+ const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(0,3,0);ctl.enableDamping=true;
+ sc.add(new THREE.HemisphereLight(0xffffff,0xc8ced8,1));const dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(5,10,6);sc.add(dl);
+ sc.add(new THREE.GridHelper(22,22,0xc5ccd6,0xe8ebf0));
+ const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(22,9,22)),new THREE.LineBasicMaterial({color:0xd5dbe2}));box.position.y=4.5;sc.add(box);
+ // 바람 줄기
+ const NW=260,wp=new Float32Array(NW*6),seeds=[...Array(NW)].map(()=>[Math.random()*22-11,1+Math.random()*7,Math.random()*22-11]);
+ const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.BufferAttribute(wp,3));sc.add(new THREE.LineSegments(wg,new THREE.LineBasicMaterial({color:0xa35c00,transparent:true,opacity:.45})));
+ // 드론
+ const dr=new THREE.Group();const m=c=>new THREE.MeshStandardMaterial({color:c});dr.add(new THREE.Mesh(new THREE.BoxGeometry(.6,.18,.6),m(0x2a2f38)));
+ const rot=[];[[.5,.5,0x1e55c8],[.5,-.5,0xc9302c],[-.5,.5,0xc9302c],[-.5,-.5,0x1e55c8]].forEach(([x,z,c])=>{const d=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.03,20),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.5}));d.position.set(x,.12,z);dr.add(d);rot.push(d)});
+ dr.scale.set(1.8,1.8,1.8);sc.add(dr);
+ const img=new Image();img.src=(window.SPRITE||{}).fly_point||'';const tex=new THREE.Texture(img);img.onload=()=>{tex.needsUpdate=true};
+ const fly=new THREE.Sprite(new THREE.SpriteMaterial({map:tex}));fly.scale.set(1.5,1.5,1);sc.add(fly);
+ const mkTrail=(col)=>{const g=new THREE.BufferGeometry(),a=new Float32Array(400*3);g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setDrawRange(0,0);sc.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:col})));return {g,a}};
+ const T1=mkTrail(0x0b7a86),T2=mkTrail(0xc93030);
+ const fit=()=>{const w=view.clientWidth,h=view.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};fit();new ResizeObserver(fit).observe(view);
+ R={ren,cam,ctl,sc,dr,rot,fly,wp,wg,seeds,T1,T2};
+}else view.insertAdjacentHTML('beforeend','<p style="padding:70px 16px">3D vosita yuklanmadi.</p>');
+function setTrail(T,arr){arr.slice(-400).forEach((p,i)=>T.a.set(p,i*3));T.g.attributes.position.needsUpdate=true;T.g.setDrawRange(0,Math.min(400,arr.length))}
+let idle=makeSim({mode:1,Wb:3.5,seed:5});let tw=0;
+function mini(S){const {g,w,h}=LAB.fit($('mini'));g.clearRect(0,0,w,h);const s=Math.min(w,h)/24,cx=w/2,cy=h/2,X=x=>cx+x*s,Z=z=>cy+z*s;
+ g.strokeStyle='#eef2f6';for(let i=-11;i<=11;i+=2){g.beginPath();g.moveTo(X(i),Z(-11));g.lineTo(X(i),Z(11));g.stroke();g.beginPath();g.moveTo(X(-11),Z(i));g.lineTo(X(11),Z(i));g.stroke()}
+ g.strokeStyle='rgba(163,92,0,.6)';g.lineWidth=1.4;for(let i=-9;i<=9;i+=3)for(let j=-9;j<=9;j+=3){const wv=S.wind([i,4,j],S.t),k=.35;g.beginPath();g.moveTo(X(i),Z(j));g.lineTo(X(i+wv[0]*k),Z(j+wv[2]*k));g.stroke()}
+ const dot=(p,c,r)=>{g.fillStyle=c;g.beginPath();g.arc(X(p[0]),Z(p[2]),r,0,7);g.fill()};
+ g.strokeStyle='#0b7a86';g.lineWidth=2;g.beginPath();trail.slice(-150).forEach((p,i)=>i?g.lineTo(X(p[0]),Z(p[2])):g.moveTo(X(p[0]),Z(p[2])));g.stroke();
+ dot(S.dr.p,'#0b7a86',6);dot(S.fly.p,'#c93030',6);g.fillStyle='#5b6874';g.font='11px sans-serif';g.fillText('Tepadan xarita (x, z)',6,h-6)}
+LAB.loop(dt=>{
+ const S=sim||idle;const n=fast&&sim?2:1;
+ for(let k=0;k<n;k++){S.step(dt);if(sim&&!sim.logged&&(sim.caught||sim.t>=30)){finish();break}}
+ if(sim&&!sim.caught&&sim.t<30){trail.push(sim.dr.p.slice());ftrail.push(sim.fly.p.slice())}
+ if(!sim&&(idle.caught||idle.t>30)){idle=makeSim({mode:1,Wb:3.5,seed:Math.random()*1e5|0})}
+ const dist=Math.hypot(S.fly.p[0]-S.dr.p[0],S.fly.p[1]-S.dr.p[1],S.fly.p[2]-S.dr.p[2]),w=S.wind(S.dr.p,S.t);
+ $('hud').textContent=sim?(sim.caught?'Tutdi! '+sim.t.toFixed(1)+'M':sim.t>=30?'Yo‘qotdi':MN[sim.mode]+' · '+sim.t.toFixed(1)+'M'):'Mashq uchishi (startni bosing)';
+ $('hud2').textContent='Masofa '+dist.toFixed(1)+'m · dron ('+S.dr.p.map(v=>v.toFixed(1)).join(', ')+') · shamol ('+w.map(v=>v.toFixed(1)).join(', ')+')';
+ mini(S);
+ if(R){tw+=dt;R.seeds.forEach((p,i)=>{const v=S.wind(p,S.t);p[0]+=v[0]*dt*.6;p[1]+=v[1]*dt*.6;p[2]+=v[2]*dt*.6;if(Math.abs(p[0])>11||Math.abs(p[2])>11){p[0]=-11+Math.random()*2;p[2]=Math.random()*22-11}
+   R.wp.set([p[0],p[1],p[2],p[0]+v[0]*.25,p[1]+v[1]*.25,p[2]+v[2]*.25],i*6)});R.wg.attributes.position.needsUpdate=true;
+  R.dr.position.set(...S.dr.p);R.dr.rotation.y=-Math.atan2(S.dr.v[2],S.dr.v[0]);R.dr.rotation.z=-Math.min(.4,Math.hypot(S.dr.va[0],S.dr.va[2])*.05);R.rot.forEach((r,i)=>r.rotation.y+=dt*30*(i%3?1:-1));
+  R.fly.position.set(...S.fly.p);R.fly.position.y+=Math.sin(tw*12)*.05;
+  if(sim){setTrail(R.T1,trail);setTrail(R.T2,ftrail)}else{R.T1.g.setDrawRange(0,0);R.T2.g.setDrawRange(0,0)}
+  R.ctl.update();R.ren.render(R.sc,R.cam)}
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "loop.html", "en": "loop.en.html", "zh": "loop.zh.html", "ja": "loop.ja.html", "uz": "loop.uz.html", "ru": "loop.ru.html", "vi": "loop.vi.html"}, "cur": "en", "auto": true, "key": "air_flow_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix · Going around a loop reveals the inside</title>
+<meta name="claude:search" content="An appendix that shows Stokes' theorem with pictures. Change the loop's size and confirm that the flow summed around the path equals the sum of the small eddies inside; compare an animation where the inner boundaries cancel out, a scene where the circulation around a wing becomes lift, and a scene where an arrow carried around a closed path on the globe from Part 1 comes back rotated by 90°.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:image" content="assets/cover_op.webp">
+<meta property="og:title" content="Appendix · Going around a loop reveals the inside · AbaBot's Fruit Fly Chase Big Operation Part 3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+.three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:700px){.three3{grid-template-columns:minmax(0,1fr)}}
+.three3 div{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:15px}
+.three3 b{color:var(--amber);display:block;font-size:13px}
+.sq{height:clamp(300px,42vw,440px)}
+.eqrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:10px}
+.eqrow .kpi{text-align:center}
+.eqrow .kpi b{font-size:26px}
+.eqrow > span{font-size:26px;font-weight:700}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Appendix · Going around a loop reveals the inside">
+<meta name="dc.title" content="Appendix · Going around a loop reveals the inside">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Air Flow Lab">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="loop.html"><link rel="alternate" hreflang="en" href="loop.en.html"><link rel="alternate" hreflang="zh-CN" href="loop.zh.html"><link rel="alternate" hreflang="ja" href="loop.ja.html"><link rel="alternate" hreflang="uz" href="loop.uz.html"><link rel="alternate" hreflang="ru" href="loop.ru.html"><link rel="alternate" hreflang="vi" href="loop.vi.html"><link rel="alternate" hreflang="x-default" href="loop.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="series">AbaBot's Fruit Fly Chase Big Operation Part 3 · Appendix · Linking to Part 1</div>
+  <div class="lvh"><div class="hex">∮</div><h1>Going around a loop reveals the inside</h1></div>
+  <div class="three3"><div><b>What</b> why going only around the perimeter tells you the sum of the inner eddies</div><div><b>Why</b> the force on a wing (Ch. 3) and the curvature of the globe (Part 1) share one shape</div><div><b>In practice</b> a shared tool for wind tunnel measurement, electromagnetic design, and map navigation</div></div>
+  <div id="t0"></div>
+</div></header>
+
+<section class="wrap blk">
+  <div class="lvh"><div class="hex">1</div><h2>Summing around the loop = summing the inner eddies</h2></div>
+  <div class="stage">
+    <div class="view sq"><canvas id="ca" aria-label="Circular loop in a vortex flow"></canvas><div class="vtag" aria-live="polite"><b id="sa">Loop radius 1</b><span>Flow: wind circling the center (−y, x)</span></div></div>
+    <div class="panel">
+      <div class="glabel"><label for="r">Loop radius</label><span id="rv"></span></div><input type="range" id="r" min="0.5" max="2.4" step="0.1" value="1">
+      <div class="row"><button class="bt" id="cut" aria-pressed="false">Split the inside into small loops</button></div>
+      <div class="eqrow"><div class="kpi"><small>Flow summed around the loop</small><b id="lhs" style="color:var(--amber)">-</b></div><span>=</span><div class="kpi"><small>Sum of inner eddies (2 × area)</small><b id="rhs" style="color:var(--info)">-</b></div></div>
+      <div class="calc" id="steps"></div>
+    </div>
+  </div>
+  <div id="t1"></div>
+  <div id="ms"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="lvh"><div class="hex">2</div><h2>A loop wrapping a wing — circulation becomes force (Ch. 3)</h2></div>
+  <div class="stage">
+    <div class="view sq"><canvas id="cb" aria-label="Loop and flow wrapping a wing"></canvas><div class="vtag" aria-live="polite"><b id="sb">-</b><span id="sb2"></span></div><div class="stampx">Demonstration model</div></div>
+    <div class="panel">
+      <div class="glabel"><label for="g">Circulation around a wing</label><span id="gv"></span></div><input type="range" id="g" min="0" max="2" step="0.1" value="0.8">
+      <div class="calc" id="lift"></div>
+      <div style="font-size:14px;color:var(--muted);margin-top:6px">Conditions: wind 10 m/s, air density 1.2, force per 1 m of wing span. In the wind tunnel model of Chapter 3, this circulation is placed at the wing's location to speed up the flow above it.</div>
+    </div>
+  </div>
+  <div id="t2"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="lvh"><div class="hex">3</div><h2>Loop on the globe — the amount the arrow turns is the inner curvature (Part 1)</h2></div>
+  <div class="stage">
+    <div class="view sq"><canvas id="cc" aria-label="Arrow carried along a closed path on the globe"></canvas><div class="vtag" aria-live="polite"><b id="sc">Start: North Pole</b><span id="sc2"></span></div></div>
+    <div class="panel">
+      <div class="row" style="margin-top:0"><button class="bt primary" id="go">Turn around once</button></div>
+      <div class="calc">Path: North Pole → equator (longitude 0°) → along the equator to longitude 90° → North Pole<br>Inside area = 1/8 of the globe's surface = 4π ÷ 8 = <b>π/2</b> (radius 1)<br>Rotation of the returned arrow = <b id="ang">0°</b> = π/2</div>
+      <div style="font-size:14px;margin-top:8px"><a href="https://adminmrobo.github.io/covariant_chase_lab/#lv4">Turn it yourself in Part 1 "④ Curvature" →</a></div>
+    </div>
+  </div>
+  <div id="t3"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="judge"><h3 style="color:var(--eye)">AI judgment corner</h3>
+    <div class="eq" style="background:#fff">AbaBot's calculator: "Sum around a loop of radius 2 = 2 × circumference = 2 × 2π × 2 = 8π"</div>
+    <div class="quiz" id="q1" style="margin-bottom:0"></div></div>
+  <div class="quiz" id="q2"></div>
+  <div class="mbox"><h3>Name of this theorem</h3>
+    <div class="eq">∮<sub>C</sub> F · dr = ∬<sub>S</sub> (∇ × F) · n dS</div>
+    <span style="font-size:15px">On the left is the flow F summed along loop C (circulation); on the right is the sum of the small eddy strength (∇ × F, "curl") over the inner surface S. This is called <b>Stokes' theorem</b>. Use the right hand to set the direction of travel around the loop and the upward normal n of the surface (fingers = direction of travel, thumb = n). Reverse the direction and the sign flips. The curvature in Part 1 is the same idea applied to a curved surface (Gauss–Bonnet theorem).</span></div>
+  <div class="chnav"></div>
+</section>
+
+<script src="assets/sprites.js"></script>
+<script src="assets/lab.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),PI=Math.PI;
+LAB.talk('#t0',[['robo','calc','To count every inner eddy one by one would take forever…'],['fly','point','You only need to go once around the perimeter. The inner ones cancel each other out.']]);
+LAB.quiz('#q1',{q:'Where is the calculator\'s mistake?',o:['You must multiply by the area, not the circumference — 2 × π × 2² = 8π is just a coincidence','The calculation is correct','You must use radius 2 twice'],a:0,why:'Sum around the loop = 2 × area. At radius 2 it\'s 2 × π × 4 = 8π, so the numbers happen to match; at radius 1 the calculator\'s way gives 4π while the correct answer is 2π. Getting it right once doesn\'t mean the method is right.'});
+LAB.quiz('#q2',{q:'If you go around the loop the opposite way (clockwise), what is the sum around the loop?',o:['Stays the same','The sign flips','It becomes zero'],a:1,why:'By the right-hand rule the thumb direction n reverses, so both sides flip sign.'});
+const done=LAB.mission('#ms',['① Double the radius → check whether the sum quadruples','② Split the inside into small loops and look','③ In Chapter 2, make the circulation 0 and see the force disappear']);
+const arrow=(g,x0,y0,x1,y1,c,w)=>{g.strokeStyle=c;g.fillStyle=c;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const a=Math.atan2(y1-y0,x1-x0),h=6+(w||2)*1.5;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-h*Math.cos(a-.45),y1-h*Math.sin(a-.45));g.lineTo(x1-h*Math.cos(a+.45),y1-h*Math.sin(a+.45));g.fill()};
+// ---- 장면 1 ----
+let R=1,cut=false,cutT=0,r0=null,t=0;
+$('r').addEventListener('input',e=>{R=+e.target.value});
+$('cut').onclick=()=>{cut=!cut;cutT=0;$('cut').classList.toggle('on',cut);$('cut').setAttribute('aria-pressed',cut);if(cut&&done(1))LAB.talk('#t1',[['asst','report','Where the small loops touch, the arrows are opposite and cancel. Only the outer perimeter remains!']])};
+function circ(R){let s=0,n=720;for(let i=0;i<n;i++){const a=2*PI*i/n,x=R*Math.cos(a),y=R*Math.sin(a),dx=-Math.sin(a)*2*PI*R/n,dy=Math.cos(a)*2*PI*R/n;s+=(-y)*dx+x*dy}return s}
+function sceneA(dt){const {g,w,h}=LAB.fit($('ca'));g.clearRect(0,0,w,h);const s=Math.min(w,h)/6.2,cx=w/2,cy=h/2+8;t+=dt;
+ g.globalAlpha=.35;for(let i=-3;i<=3;i+=.6)for(let j=-2.6;j<=2.6;j+=.6){const k=.16;arrow(g,cx+i*s,cy-j*s,cx+(i-j*k)*s,cy-(j+i*k)*s,'#5b6874',1.2)}g.globalAlpha=1;
+ g.fillStyle='rgba(30,85,200,.10)';g.beginPath();g.arc(cx,cy,R*s,0,7);g.fill();
+ if(cut){cutT=Math.min(1,cutT+dt*.5);const st=.5;for(let x=-R;x<R;x+=st)for(let y=-R;y<R;y+=st){const mx=x+st/2,my=y+st/2;if(mx*mx+my*my>R*R)continue;const px=cx+x*s,py=cy-(y+st)*s,q=st*s;
+   g.strokeStyle='rgba(30,85,200,'+(0.9-0.6*cutT)+')';g.lineWidth=1;g.strokeRect(px+2,py+2,q-4,q-4);
+   const a=t*2;g.beginPath();g.arc(px+q/2,py+q/2,q*.22,a,a+4.5);g.stroke()}}
+ else{for(let x=-R+.25;x<R;x+=.5)for(let y=-R+.25;y<R;y+=.5){if(x*x+y*y>R*R*.85)continue;g.strokeStyle='rgba(30,85,200,.8)';g.lineWidth=1.5;const a=t*2+x+y;g.beginPath();g.arc(cx+x*s,cy-y*s,s*.12,a,a+4.6);g.stroke()}}
+ g.strokeStyle='#a35c00';g.lineWidth=4;g.beginPath();g.arc(cx,cy,R*s,0,7);g.stroke();
+ for(let k=0;k<6;k++){const a=-(t*.8+k*PI/3),x=cx+R*s*Math.cos(a),y=cy+R*s*Math.sin(a);arrow(g,x,y,x+Math.sin(a)*14,y-Math.cos(a)*14,'#a35c00',3)}
+ g.fillStyle='#a35c00';g.font='bold 13px sans-serif';g.fillText('Loop C',cx+R*s*.72+8,cy-R*s*.72-6);g.fillStyle='#1e55c8';g.fillText('Inner surface S',cx-28,cy+4)}
+// ---- 장면 2 ----
+let G=.8;$('g').addEventListener('input',e=>{G=+e.target.value});
+const P=[...Array(500)].map(()=>({x:Math.random()*5-2.5,y:Math.random()*2.6-1.3,px:0,py:0}));let seenZero=false;
+function sceneB(dt){const cv=$('cb'),{g,w,h}=LAB.fit(cv);const s=Math.min(w/5,h/2.8),cx=w/2,cy=h/2+10,X=x=>cx+x*s,Y=y=>cy-y*s;
+ if(cv._w!==w){g.fillStyle='#fff';g.fillRect(0,0,w,h);cv._w=w}g.fillStyle='rgba(255,255,255,.2)';g.fillRect(0,0,w,h);
+ for(const q of P){q.px=q.x;q.py=q.y;const r2=q.x*q.x+q.y*q.y+.04;let u=1+G*q.y/(2*PI*r2)*2,v=-G*q.x/(2*PI*r2)*2;
+  const e=(q.x/1)**2+(q.y/.18)**2;if(e<1.1){q.y+=q.y>0?.02:-.02}
+  q.x+=u*dt*.9;q.y+=v*dt*.9;if(q.x>2.6||Math.abs(q.y)>1.4){q.x=-2.5;q.y=Math.random()*2.6-1.3;q.px=q.x;q.py=q.y}
+  const sp=Math.hypot(u,v);g.strokeStyle=sp>1.08?'rgba(201,48,44,.75)':sp<.92?'rgba(30,85,200,.75)':'rgba(91,104,116,.5)';g.lineWidth=1.4;g.beginPath();g.moveTo(X(q.px),Y(q.py));g.lineTo(X(q.x),Y(q.y));g.stroke()}
+ g.fillStyle='#2a2f38';g.beginPath();g.ellipse(cx,cy,s,s*.16,-.08,0,7);g.fill();
+ g.strokeStyle='#a35c00';g.lineWidth=3;g.setLineDash([7,5]);g.beginPath();g.ellipse(cx,cy,s*1.5,s*.75,0,0,7);g.stroke();g.setLineDash([]);
+ if(G>0){for(let k=0;k<4;k++){const a=t*.6*G+k*PI/2,x=cx+s*1.5*Math.cos(a),y=cy+s*.75*Math.sin(a);arrow(g,x,y,x-Math.sin(a)*14,y+Math.cos(a)*7,'#a35c00',3)}}
+ const L=1.2*10*G*10;const len=Math.min(h*.4,10+L*.6);arrow(g,cx,cy,cx,cy-len,'#13733a',5);g.fillStyle='#13733a';g.font='bold 14px sans-serif';g.fillText('Lifting force',cx+8,cy-len+4);
+ g.fillStyle='#5b6874';g.font='12px sans-serif';g.fillText('Red = faster flow · Blue = slower flow',10,h-10)}
+// ---- 장면 3 ----
+let tour=-1,tq=0;$('go').onclick=()=>{tour=0;tq=0};
+const norm=v=>{const n=Math.hypot(...v);return v.map(x=>x/n)};
+function path(u){ // u 0~3
+ if(u<1){const th=u*PI/2;return[Math.sin(th),0,Math.cos(th)]}if(u<2){const ph=(u-1)*PI/2;return[Math.cos(ph),Math.sin(ph),0]}const th=(1-(u-2))*PI/2;return[0,Math.sin(th),Math.cos(th)]}
+function vecAt(u){ // 옮긴 화살표 (평행이동)
+ if(u<1){const th=u*PI/2;return[Math.cos(th),0,-Math.sin(th)]} // 남쪽(경선 따라)
+ if(u<2)return[0,0,-1]; // 적도에서 남쪽 유지
+ const th=(1-(u-2))*PI/2;return[0,Math.cos(th),-Math.sin(th)]} // 경도 90° 경선을 따라 올라가며 남쪽(뒤쪽) 유지
+function sceneC(dt){const {g,w,h}=LAB.fit($('cc'));g.clearRect(0,0,w,h);const s=Math.min(w,h)*.36,cx=w/2,cy=h/2+14;
+ const ry=-.75,rx=.45,pr=p=>{let [x,y,z]=p;let x1=x*Math.cos(ry)+y*Math.sin(ry),y1=-x*Math.sin(ry)+y*Math.cos(ry);let y2=y1*Math.cos(rx)-z*Math.sin(rx),z2=y1*Math.sin(rx)+z*Math.cos(rx);return[cx+x1*s,cy-z2*s,y2]};
+ g.fillStyle='#eef4fb';g.beginPath();g.arc(cx,cy,s,0,7);g.fill();g.strokeStyle='#c5ccd6';g.lineWidth=1;
+ for(let lon=0;lon<180;lon+=30){g.beginPath();for(let k=0;k<=72;k++){const th=k/72*2*PI,p=pr([Math.sin(th)*Math.cos(lon*PI/180),Math.sin(th)*Math.sin(lon*PI/180),Math.cos(th)]);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke()}
+ g.beginPath();for(let k=0;k<=72;k++){const p=pr([Math.cos(k/72*2*PI),Math.sin(k/72*2*PI),0]);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke();
+ g.fillStyle='rgba(163,92,0,.22)';g.beginPath();for(let k=0;k<=90;k++){const p=pr(path(k/30));k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.fill();
+ g.strokeStyle='#a35c00';g.lineWidth=3;g.stroke();
+ if(tour>=0){tour=Math.min(3,tour+dt*.45);if(tour>=3)tq+=dt}
+ const u=tour<0?0:tour,p=path(u),v=vecAt(u),a=pr(p),b=pr(p.map((x,i)=>x+v[i]*.35));arrow(g,a[0],a[1],b[0],b[1],'#13733a',4);
+ const v0=pr([0,0,1]),v0b=pr([.35,0,1]);g.globalAlpha=.35;arrow(g,v0[0],v0[1],v0b[0],v0b[1],'#13733a',3);g.globalAlpha=1;
+ g.fillStyle='#16212b';g.font='bold 13px sans-serif';g.fillText('North Pole',v0[0]-14,v0[1]-10);
+ const ang=tour>=3?90:Math.round(Math.max(0,(u-2))*90);$('ang').textContent=ang+'°';
+ $('sc').textContent=tour<0?'Start: North Pole':tour<1?'Heading down to the equator':tour<2?'Moving along the equator':tour<3?'Returning to the North Pole':'Arrived! The arrow is rotated 90°';
+ $('sc2').textContent='Green = carried arrow · faded green = original arrow';
+ if(tour>=3&&tq>.5&&tq<.6)LAB.talk('#t3',[['doc','board','We only moved it straight, yet it turned 90°. The turned angle π/2 equals the inner area π/2. It\'s the curvature you saw in Part 1.'],['x2','hint','(…sparkle)']])}
+let lastR=null,lastG=null;
+LAB.loop(dt=>{sceneA(dt);sceneB(dt);sceneC(dt);
+ if(R!==lastR){lastR=R;const c=circ(R),a=2*PI*R*R;$('rv').textContent=R.toFixed(1);$('sa').textContent='Loop radius '+R.toFixed(1);$('lhs').textContent=c.toFixed(2);$('rhs').textContent=a.toFixed(2);
+  $('steps').innerHTML='Area = π × '+R.toFixed(1)+'² = '+(PI*R*R).toFixed(2)+'<br>Eddy strength is 2 everywhere → 2 × '+(PI*R*R).toFixed(2)+' = <b>'+a.toFixed(2)+'</b>';
+  if(r0===null)r0=R;else if(R>=2*r0-1e-9&&done(0))LAB.talk('#t1',[['moa','sparkle','① Double the radius → the sum quadruples! Because the area quadruples.']]);if(R<r0)r0=R}
+ if(G!==lastG){lastG=G;const L=1.2*10*G;$('gv').textContent=G.toFixed(1)+' m²/s';$('sb').textContent=G===0?'Circulation 0 — no force':'Top speeds up, bottom slows down';$('sb2').textContent='Flow summed around the loop = '+G.toFixed(1);
+  $('lift').innerHTML='Force = air density × wind × circulation<br>= 1.2 × 10 × '+G.toFixed(1)+' = <b>'+L.toFixed(1)+' N</b> (per 1 m of width)';
+  if(G===0&&!seenZero){seenZero=true;if(done(2))LAB.talk('#t2',[['asst','report','③ If the circulation is 0, the speeds above and below are the same and there\'s no force.'],['doc','verdict','The shape of the wing and its angle are ultimately devices that create this circulation. This formula is called the Kutta–Joukowski theorem.']])}}
+});
+}
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "loop", "nodes": [{"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature"}, "page": "loop", "anchor": "#t2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "loop", "anchor": "#t2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "loop", "anchor": "#t3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/stokes-theorem", "type": "Concept", "label": {"ko": "스토크스 정리", "en": "Stokes' theorem"}, "page": "loop", "anchor": "#q2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "곡면 위 회전의 합 = 테두리 순환량."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "loop", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "loop", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "loop", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/differential-forms", "type": "Topic", "label": {"ko": "미분형식", "en": "Differential forms"}, "page": "loop", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#t2", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#t2", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#t3", "confidence": "medium"}, {"s": "lab:concept/stokes-theorem", "p": "lab:broader", "o": "lab:topic/differential-forms", "anchor": "#q2", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"부록 · 고리를 돌면 안쪽이 보인다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"공기 흐름 연구실","schema:about":[{"@id":"lab:concept/curvature"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/stokes-theorem"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"loop","lab:anchor":"#t2","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"loop","lab:anchor":"#t2","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"loop","lab:anchor":"#t3","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/stokes-theorem","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"스토크스 정리","@language":"ko"},{"@value":"Stokes' theorem","@language":"en"}],"skos:definition":[{"@value":"곡면 위 회전의 합 = 테두리 순환량.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"loop","lab:anchor":"#q2","lab:broader":[{"@id":"lab:topic/differential-forms"}],"skos:broader":[{"@id":"lab:topic/differential-forms"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"loop","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"loop","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"loop","lab:anchor":"#kg"},{"@id":"lab:topic/differential-forms","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미분형식","@language":"ko"},{"@value":"Differential forms","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"loop","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Appendix · Going around a loop reveals the inside", "number": "09", "series": "Air Flow Lab", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/curvature", "lab:concept/vector-2d", "lab:term/judgment", "lab:concept/stokes-theorem"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/air_flow_lab/loop.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 부록 · 고리를 돌면 안쪽이 보인다. 공기 흐름 연구실, v1.1.", "title_ko": "부록 · 고리를 돌면 안쪽이 보인다", "series_ko": "공기 흐름 연구실", "suggestedCitation_ko": "안상선 (2026). 부록 · 고리를 돌면 안쪽이 보인다. 공기 흐름 연구실, v1.1.", "language": ["en"], "translationOf": "loop.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "zh", "auto": true, "key": "air_flow_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算盘宝，制作无人机</title>
+<meta name="claude:search" content="这是一个把算盘宝制作的四旋翼无人机以3D呈现的交互讲解。用油门、前后、左右、旋转拉杆改变四个电机的转速，推力条、俯视电机图和x·y·z坐标会一起变化。还有改变空气箱体积、密度随之变化的动画与图表。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:image" content="assets/cover_01.webp">
+<meta property="og:title" content="算盘宝，制造无人机 · 算盘宝的果蝇追踪大作战第3篇">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+.three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:700px){.three3{grid-template-columns:minmax(0,1fr)}}
+.three3 div{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:15px}
+.three3 b{color:var(--amber);display:block;font-size:13px}
+.mot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end;height:120px;margin-top:8px}
+.mot div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px}
+.mot i{display:block;width:70%;border-radius:6px 6px 0 0;transition:height .1s}
+.wline{position:relative}
+</style>
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<figure class="pcover"><img src="assets/cover_01.webp" width="1600" height="900" alt="工作台上算盘宝正在组装四螺旋桨无人机，博士打开空气粒子箱，果蝇在一旁观察无人机的标志" fetchpriority="high"></figure>
+<header class="hero"><div class="wrap">
+  <div class="series">算盘宝的果蝇追踪大作战第3篇 · 第1章</div>
+  <div class="lvh"><div class="hex">1</div><h1>算盘宝，制作无人机</h1></div>
+  <div class="three3"><div><b>是什么</b>靠四个电机悬停、倾斜、转向的原理</div><div><b>为什么</b>第2章起要用的无人机机身与坐标</div><div><b>工作中</b>无人机与机器人控制的第一步</div></div>
+  <div id="t0"></div>
+</div></header>
+
+<section class="wrap blk" id="a">
+  <h2>四个电机驱动的3D无人机</h2>
+  <div class="stage">
+    <div class="view" id="v3" aria-label="四旋翼无人机3D场景">
+      <div class="vtag" aria-live="polite"><b id="st">在地面上</b><span id="xyz"></span></div>
+      <div class="hint">拖动旋转</div>
+    </div>
+    <div class="panel">
+      <div class="glabel"><label for="th">油门(整体转速)</label><span id="thv"></span></div><input type="range" id="th" min="0" max="1" step="0.005" value="0">
+      <div class="glabel"><label for="pi">前后倾斜</label><span id="piv"></span></div><input type="range" id="pi" min="-0.15" max="0.15" step="0.005" value="0">
+      <div class="glabel"><label for="ro">左右倾斜</label><span id="rov"></span></div><input type="range" id="ro" min="-0.15" max="0.15" step="0.005" value="0">
+      <div class="glabel"><label for="ya">原地旋转</label><span id="yav"></span></div><input type="range" id="ya" min="-0.15" max="0.15" step="0.005" value="0">
+      <div class="row"><button class="bt" id="hov">悬停数值</button><button class="bt" id="ctr">回到中间</button><button class="bt" id="rst">恢复初始</button></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="fig"><div class="ptitle" style="margin:0 0 4px">俯视电机 · 旋转方向</div><svg id="top" viewBox="0 0 300 230" style="max-width:330px;margin:0 auto" aria-label="俯视四个电机"></svg></div>
+    <div class="fig"><div class="ptitle" style="margin:0">各电机推力(向上推的力)</div>
+      <div class="mot" id="mot"></div>
+      <div class="calc" id="tcalc"></div>
+    </div>
+  </div>
+  <div id="ms"></div>
+  <div id="t1"></div>
+  <div class="quiz" id="q1"></div>
+</section>
+
+<section class="wrap blk" id="b">
+  <div class="lvh"><div class="hex">+</div><h2>空气也有重量</h2></div>
+  <div class="two">
+    <div class="view" style="height:320px"><canvas id="box" aria-label="装有空气分子的箱子"></canvas><div class="vtag"><b id="rho">-</b><span>将1.2kg空气装入箱中时</span></div></div>
+    <div class="view" style="height:320px"><canvas id="rg" aria-label="体积与密度图"></canvas></div>
+  </div>
+  <div class="glabel"><label for="vol">箱子体积</label><span id="volv"></span></div><input type="range" id="vol" min="0.5" max="1.5" step="0.01" value="1">
+  <div class="mbox" style="margin-top:10px">
+    <div class="eq">密度 = 重量 ÷ 体积 &nbsp;→&nbsp; 1.2kg ÷ <span id="ve">1</span>m³ = <b id="re2">1.2</b> kg/m³</div>
+    <span style="font-size:15px">箱子变小，同样的空气就变得更密集。这个数字1.2在第3章计算机翼的力时还会再用到。符号写作ρ(rho，希腊字母)。</span>
+  </div>
+  <div class="quiz" id="q2"></div>
+  <div class="chnav"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="assets/sprites.js"></script>
+<script src="assets/lab.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),F=LAB.fmt;
+LAB.talk('#t0',[['robo','calc','要抓果蝇就得飞上天。我做了一台四电机无人机！'],['fly','point','四个电机怎么前进、旋转？你自己动动看。']]);
+LAB.talk('#t1',[['asst','report','要浮起来，四个电机推力之和必须大于重量4.9N(0.5kg)。'],['doc','board','要向前飞，就让后方电机转得更快。机身前倾，推力的一部分就会推动它向前。']]);
+LAB.quiz('#q1',{q:'要让无人机向右倾斜，应该？',o:['右侧电机更用力','左侧电机更用力','四个电机同样减弱'],a:1,why:'左侧向上推得更强，机身就向右倾斜。'});
+LAB.quiz('#q2',{q:'把箱子体积减半，密度会？',o:['减半','不变','加倍'],a:2,why:'同样的1.2kg装入一半体积，1.2 ÷ 0.5 = 2.4，即加倍。'});
+const done=LAB.mission('#ms',['① 离地后在原地悬停2秒','② 向前飞行3m以上','③ 原地转动超过90°']);
+
+// --- 드론 물리 ---
+const K=4.9,M=0.5,G=9.8,W=M*G; // 추력 = 4.9 × 회전수²
+const ord=[['FL','前左',1],['FR','前右',-1],['RL','后左',-1],['RR','后右',1]]; // 1=시계, -1=반시계
+let S={x:0,y:0,z:0,vx:0,vy:0,vz:0,pitch:0,roll:0,yaw:0,hoverT:0};
+const inp={th:0,pi:0,ro:0,ya:0};
+['th','pi','ro','ya'].forEach(k=>$(k).addEventListener('input',e=>{inp[k]=+e.target.value;}));
+const hover=Math.sqrt(W/4/K);
+$('hov').onclick=()=>{inp.th=hover;$('th').value=hover;['pi','ro','ya'].forEach(k=>{inp[k]=0;$(k).value=0})};
+$('ctr').onclick=()=>{['pi','ro','ya'].forEach(k=>{inp[k]=0;$(k).value=0});S.x=S.z=0;S.vx=S.vz=0};
+$('rst').onclick=()=>{S={x:0,y:0,z:0,vx:0,vy:0,vz:0,pitch:0,roll:0,yaw:0,hoverT:0};inp.th=inp.pi=inp.ro=inp.ya=0;['th','pi','ro','ya'].forEach(k=>$(k).value=0)};
+function omegas(){const b=inp.th,p=inp.pi,r=inp.ro,y=inp.ya;
+ const w={FL:b-p+r-y,FR:b-p-r+y,RL:b+p+r+y,RR:b+p-r-y};for(const k in w)w[k]=Math.max(0,Math.min(1,w[k]));return w}
+function phys(dt){
+ const w=omegas(),T={};let sum=0;for(const k in w){T[k]=K*w[k]*w[k];sum+=T[k]}
+ // 기울기 목표: 앞뒤 차이, 좌우 차이, 회전
+ const tp=((T.RL+T.RR)-(T.FL+T.FR))*0.35, tr=((T.FL+T.RL)-(T.FR+T.RR))*0.35, ty=((T.FR+T.RL)-(T.FL+T.RR))*1.2;
+ const onG=S.y<=0.001&&sum<W;
+ S.pitch+=((onG?0:Math.max(-.6,Math.min(.6,tp)))-S.pitch)*Math.min(1,dt*4);
+ S.roll+=((onG?0:Math.max(-.6,Math.min(.6,tr)))-S.roll)*Math.min(1,dt*4);
+ if(!onG)S.yaw+=ty*dt;
+ // 몸 기울기에 따른 수평 힘 (몸 기준 앞=+x)
+ const fwd=sum*Math.sin(S.pitch),side=sum*Math.sin(S.roll),up=sum*Math.cos(S.pitch)*Math.cos(S.roll);
+ const cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);
+ const ax=(fwd*cy+side*sy)/M-0.8*S.vx, az=(-fwd*sy+side*cy)/M-0.8*S.vz, ay=(up-W)/M-0.9*S.vy;
+ S.vx+=ax*dt;S.vz+=az*dt;S.vy+=ay*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;S.z+=S.vz*dt;
+ if(S.y<0){S.y=0;S.vy=0;S.vx*=.5;S.vz*=.5}
+ S.x=Math.max(-12,Math.min(12,S.x));S.z=Math.max(-12,Math.min(12,S.z));S.y=Math.min(9,S.y);
+ if(S.y>0.4&&Math.abs(S.vy)<0.15&&Math.hypot(S.vx,S.vz)<0.4)S.hoverT+=dt;else S.hoverT=0;
+ if(S.hoverT>2&&done(0))LAB.talk('#t1',[['asst','proud','① 成功！推力之和 '+F(sum)+'N与重量4.9N几乎相等。'],['doc','board','要向前飞，请稍微提高「前后倾斜」。']]);
+ if(S.x>3&&S.y>0.2&&done(1))LAB.talk('#t1',[['sia','signal','② 前进3m！后方电机转得更快了。'],['fly','magnify','现在试着原地旋转。靠顺时针与逆时针电机的推力差来转动。']]);
+ if(Math.abs(S.yaw)>Math.PI/2&&done(2))LAB.talk('#t1',[['moa','sparkle','③ 完成90°旋转记录！'],['doc','verdict','旋转时，无人机所面对的"前方"会改变。这正是第4章协变微分的出发点。']]);
+ return {w,T,sum};
+}
+// --- 위에서 본 그림 ---
+const top=$('top');
+const pos={FL:[90,70],FR:[210,70],RL:[90,170],RR:[210,170]};
+top.innerHTML='<line x1="90" y1="70" x2="210" y2="170" stroke="#5b6874" stroke-width="8" stroke-linecap="round"/><line x1="210" y1="70" x2="90" y2="170" stroke="#5b6874" stroke-width="8" stroke-linecap="round"/><rect x="128" y="98" width="44" height="44" rx="8" fill="#16212b"/><path d="M150 20 l-10 16 h20z" fill="#13733a"/><text x="150" y="16" text-anchor="middle" font-size="12" fill="#13733a">前 (x)</text>'+
+ ord.map(([k,n,d])=>'<g><circle id="c'+k+'" cx="'+pos[k][0]+'" cy="'+pos[k][1]+'" r="34" fill="'+(d>0?'#e6eefb':'#fcebea')+'" stroke="'+(d>0?'#1e55c8':'#c9302c')+'" stroke-width="2"/><g id="r'+k+'"><line x1="'+(pos[k][0]-28)+'" y1="'+pos[k][1]+'" x2="'+(pos[k][0]+28)+'" y2="'+pos[k][1]+'" stroke="'+(d>0?'#1e55c8':'#c9302c')+'" stroke-width="5" stroke-linecap="round"/></g><text x="'+pos[k][0]+'" y="'+(pos[k][1]+52)+'" text-anchor="middle" font-size="12" fill="#5b6874">'+n+' · '+(d>0?'顺时针':'逆时针')+'</text></g>').join('');
+const ang={FL:0,FR:0,RL:0,RR:0};
+$('mot').innerHTML=ord.map(([k,n,d])=>'<div><span id="tv'+k+'">0</span><i id="b'+k+'" style="background:'+(d>0?'#1e55c8':'#c9302c')+';height:0"></i>'+n+'</div>').join('');
+
+// --- 3D ---
+const v3=$('v3');let R3=null;
+if(window.THREE){
+ const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setClearColor(0xffffff);v3.prepend(ren.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,200);cam.position.set(7,6,9);
+ const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(0,1.2,0);ctl.enableDamping=true;
+ sc.add(new THREE.HemisphereLight(0xffffff,0xc8ced8,1));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(5,10,6);sc.add(dl);
+ const grid=new THREE.GridHelper(24,24,0xc5ccd6,0xe6eaf0);sc.add(grid);
+ // 좌표축
+ const ax=(dir,col,lab,txt)=>{sc.add(new THREE.ArrowHelper(dir,new THREE.Vector3(-11,0.02,-11),3,col,.5,.3));const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');g.font='bold 34px sans-serif';g.fillStyle='#'+col.toString(16).padStart(6,'0');g.fillText(txt,6,44);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(1.6,.8,1);s.position.copy(new THREE.Vector3(-11,0,-11).add(dir.clone().multiplyScalar(3.6)));sc.add(s)};
+ ax(new THREE.Vector3(1,0,0),0x13733a,'x','x 前');ax(new THREE.Vector3(0,1,0),0x9b3fb5,'y','y 上');ax(new THREE.Vector3(0,0,1),0x1e55c8,'z','z 右');
+ const dr=new THREE.Group();sc.add(dr);
+ const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.5});
+ dr.add(new THREE.Mesh(new THREE.BoxGeometry(.8,.25,.8),mat(0x2a2f38)));
+ const nose=new THREE.Mesh(new THREE.ConeGeometry(.12,.35,12),mat(0x13733a));nose.rotation.z=-Math.PI/2;nose.position.set(.55,0,0);dr.add(nose);
+ for(const a of [Math.PI/4,-Math.PI/4]){const arm=new THREE.Mesh(new THREE.BoxGeometry(2.4,.08,.12),mat(0x5b6874));arm.rotation.y=a;dr.add(arm)}
+ const rp={FL:[.85,-.85],FR:[.85,.85],RL:[-.85,-.85],RR:[-.85,.85]},props={};
+ ord.forEach(([k,n,d])=>{const g=new THREE.Group();g.position.set(rp[k][0],.18,rp[k][1]);const m=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.2,12),mat(0x16212b));g.add(m);
+  const bl=new THREE.Group();for(let i=0;i<2;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.9,.02,.12),mat(d>0?0x1e55c8:0xc9302c));b.rotation.y=i*Math.PI/2;bl.add(b)}bl.position.y=.12;g.add(bl);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.01,32),new THREE.MeshBasicMaterial({color:d>0?0x1e55c8:0xc9302c,transparent:true,opacity:.12}));disc.position.y=.12;g.add(disc);
+  const ar=new THREE.ArrowHelper(new THREE.Vector3(0,1,0),new THREE.Vector3(0,.15,0),.1,d>0?0x1e55c8:0xc9302c,.15,.12);g.add(ar);
+  dr.add(g);props[k]={bl,ar,d}});
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.1,32),new THREE.MeshBasicMaterial({color:0x16212b,transparent:true,opacity:.12}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.01;sc.add(shadow);
+ const trailG=new THREE.BufferGeometry(),TP=new Float32Array(300*3);trailG.setAttribute('position',new THREE.BufferAttribute(TP,3));trailG.setDrawRange(0,0);sc.add(new THREE.Line(trailG,new THREE.LineBasicMaterial({color:0x13733a})));let tn=0,tt=0;
+ R3={ren,cam,ctl,sc,dr,props,shadow,trail(){tt++;if(tt%4)return;if(tn<300)tn++;TP.copyWithin(3,0,(tn-1)*3);TP[0]=S.x;TP[1]=S.y+.2;TP[2]=S.z;trailG.attributes.position.needsUpdate=true;trailG.setDrawRange(0,tn)}};
+ const fit=()=>{const w=v3.clientWidth,h=v3.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};fit();new ResizeObserver(fit).observe(v3);
+}else v3.insertAdjacentHTML('beforeend','<p style="padding:70px 16px">未能加载3D工具。</p>');
+
+LAB.loop(dt=>{
+ const {w,T,sum}=phys(dt);
+ $('thv').textContent=F(inp.th);$('piv').textContent=F(inp.pi);$('rov').textContent=F(inp.ro);$('yav').textContent=F(inp.ya);
+ ord.forEach(([k,n,d])=>{ang[k]+=d*w[k]*dt*30;$('r'+k).setAttribute('transform','rotate('+(ang[k]*57.3%360)+' '+pos[k][0]+' '+pos[k][1]+')');$('c'+k).setAttribute('fill-opacity',.25+.75*w[k]);
+  $('b'+k).style.height=Math.min(100,T[k]/2.5*100)+'%';$('tv'+k).textContent=F(T[k]);
+  if(R3){R3.props[k].bl.rotation.y+=d*w[k]*dt*60;R3.props[k].ar.setLength(.1+T[k]*.5,.15,.12)}});
+ $('tcalc').innerHTML='推力 = 4.9 × 转数² · 合计 <b>'+F(sum)+'N</b> '+(sum>W?'&gt;':'&lt;')+' 重量4.9N';
+ $('st').textContent=S.y<=0.001?'在地面上':S.hoverT>0.5?'原地悬停':S.vy>0.15?'上升中':S.vy<-0.15?'下降中':'飞行中';
+ $('xyz').textContent='x '+S.x.toFixed(1)+' · y '+S.y.toFixed(1)+' · z '+S.z.toFixed(1)+' m · 旋转 '+Math.round(-S.yaw*57.3)+'°';
+ if(R3){R3.dr.position.set(S.x,S.y+.2,S.z);R3.dr.rotation.set(0,0,0);R3.dr.rotateY(S.yaw);R3.dr.rotateZ(-S.pitch);R3.dr.rotateX(S.roll);
+  R3.shadow.position.set(S.x,.01,S.z);R3.shadow.material.opacity=.15/(1+S.y*.3);R3.trail();R3.ctl.target.lerp(new THREE.Vector3(S.x,S.y+.6,S.z),.05);R3.ctl.update();R3.ren.render(R3.sc,R3.cam)}
+ drawBox(dt);
+});
+
+// --- 밀도 상자 ---
+const box=$('box'),rg=$('rg');const P=[...Array(90)].map(()=>({x:Math.random(),y:Math.random(),vx:Math.random()-.5,vy:Math.random()-.5}));
+let V=1;$('vol').addEventListener('input',e=>{V=+e.target.value;upd()});
+function upd(){const r=1.2/V;$('volv').textContent=V.toFixed(2)+' m³';$('rho').textContent='密度 '+r.toFixed(2)+' kg/m³';$('ve').textContent=V.toFixed(2);$('re2').textContent=r.toFixed(2);drawGraph()}
+function drawBox(dt){const {g,w,h}=LAB.fit(box);g.clearRect(0,0,w,h);const side=Math.min(w*.55,h*.62)*Math.cbrt(V)/Math.cbrt(1.5)*1.1,x0=(w-side)/2,y0=(h-side)/2+20;
+ const r=1.2/V,c=r>1.4?'#c9302c':r<1.0?'#1e55c8':'#a35c00';g.strokeStyle=c;g.lineWidth=3;g.strokeRect(x0,y0,side,side);g.fillStyle=c+'14';g.fillRect(x0,y0,side,side);
+ for(const p of P){p.x+=p.vx*dt*.8;p.y+=p.vy*dt*.8;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;p.x=Math.max(0,Math.min(1,p.x));p.y=Math.max(0,Math.min(1,p.y));g.fillStyle=c;g.beginPath();g.arc(x0+4+p.x*(side-8),y0+4+p.y*(side-8),3.2,0,7);g.fill()}
+ g.fillStyle='#5b6874';g.font='13px sans-serif';g.textAlign='center';g.fillText('分子数不变，只有箱子变化',w/2,h-10)}
+function drawGraph(){const {g,w,h}=LAB.fit(rg);g.clearRect(0,0,w,h);const L=64,B=h-36,T=20,Rr=w-14;const X=v=>L+(v-.5)/(1)*(Rr-L),Y=r=>B-(r-.6)/(2.0)*(B-T);
+ g.strokeStyle='#d5dbe2';g.lineWidth=1;g.font='12px sans-serif';g.fillStyle='#5b6874';
+ for(let r=.8;r<=2.6;r+=.4){g.beginPath();g.moveTo(L,Y(r));g.lineTo(Rr,Y(r));g.stroke();g.fillText(r.toFixed(1),L-30,Y(r)+4)}
+ for(let v=.5;v<=1.51;v+=.25){g.fillText(v.toFixed(2),X(v)-12,B+16)}
+ g.fillText('体积 (m³) →',Rr-80,B+30);g.save();g.translate(16,T+110);g.rotate(-Math.PI/2);g.fillText('密度 (kg/m³)',0,0);g.restore();
+ g.strokeStyle='#a35c00';g.lineWidth=3;g.beginPath();for(let v=.5;v<=1.5;v+=.01){const p=[X(v),Y(1.2/v)];v===.5?g.moveTo(...p):g.lineTo(...p)}g.stroke();
+ g.setLineDash([4,4]);g.strokeStyle='#5b6874';g.beginPath();g.moveTo(X(1),T);g.lineTo(X(1),B);g.stroke();g.setLineDash([]);g.fillText('基准 1m³ → 1.2',X(1)+4,T+12);
+ g.fillStyle='#c9302c';g.beginPath();g.arc(X(V),Y(1.2/V),7,0,7);g.fill()}
+upd();new ResizeObserver(drawGraph).observe(rg);
+}
+</script>
+</body>
+</html>

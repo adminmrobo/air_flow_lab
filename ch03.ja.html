@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "ja", "auto": true, "key": "air_flow_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>翼が崩れる瞬間</title>
+<meta name="claude:search" content="翼の断面まわりを流れる空気を煙の筋のように見せる2Dの風洞アニメーションです。迎角のレバーを上げると揚力の矢印が大きくなり、15°付近で流れが翼から剥がれ（失速）、赤く乱れます。迎角と揚力のグラフ、失速した翼の後ろで渦が上下に交互に剥がれ、力（緑の上向きの分・オレンジの後ろへ引く分・ピンクの合計の力）が揺れる速さのマップ、迎角によって圧力中心（力がかかる点）が動き、重心との距離でまわす大きさ（モーメント）が変わる後退翼と対称翼の比較、翼の名札、揚力の計算ミッションとAI判断コーナーがあります。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:image" content="assets/cover_03.webp">
+<meta property="og:title" content="翼が失速する瞬間・アバボットのショウジョウバエ追跡大作戦 第3話">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+.three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:700px){.three3{grid-template-columns:minmax(0,1fr)}}
+.three3 div{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:15px}
+.three3 b{color:var(--amber);display:block;font-size:13px}
+#tun{height:clamp(300px,44vw,470px)}
+.chain{font-variant-numeric:tabular-nums;font-size:17px}
+.chain span{display:inline-block;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:2px 8px;margin:2px}
+.meter{height:22px;background:var(--panel2);border-radius:8px;position:relative;margin-top:6px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--gfp)}
+.meter b{position:absolute;top:-4px;width:3px;height:30px;background:var(--text)}
+#tun2{height:clamp(300px,44vw,470px)}
+.leg2{position:absolute;right:10px;bottom:8px;display:flex;align-items:center;gap:6px;font-size:12px;background:#ffffffe6;border-radius:6px;padding:2px 8px}
+.leg2 i{display:block;width:90px;height:10px;border-radius:5px;background:linear-gradient(90deg,#0b1f5c,#196ec8,#3ec7d6,#78dc8c,#f2d23c)}
+#tun3{height:clamp(300px,40vw,430px)}
+.more{margin-top:14px;border:1px solid var(--rule);border-radius:12px;padding:6px 14px;background:#fff}
+.more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--info)}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="翼が崩れる瞬間">
+<meta name="dc.title" content="翼が崩れる瞬間">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="空気の流れ研究室">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<figure class="pcover"><img src="assets/cover_03.webp" width="1600" height="900" alt="煙の風洞で大きく傾いた翼の上側の流れが剥がれて赤く乱れ、アバボットが角度のレバーを引く看板" fetchpriority="high"></figure>
+<header class="hero"><div class="wrap">
+  <div class="series">アバボットのショウジョウバエ追跡大作戦 第3話・3章</div>
+  <div class="lvh"><div class="hex">3</div><h1>翼が崩れる瞬間</h1></div>
+  <div class="three3"><div><b>何を</b>翼を傾けると力が大きくなってから急に崩れる理由</div><div><b>なぜ</b>ドローンのプロペラの羽も小さな翼</div><div><b>仕事では</b>飛行機・風力発電機・ドローン設計の安全の限界</div></div>
+  <div id="t0"></div>
+</div></header>
+
+<section class="wrap blk">
+  <h2>風洞 — 煙の筋で見る翼まわりの流れ</h2>
+  <div class="stage">
+    <div class="view" id="tun"><canvas id="cv" aria-label="翼の断面まわりの流れのアニメーション"></canvas>
+      <div class="vtag" aria-live="polite"><b id="stt">まとわりつく流れ</b><span id="sts"></span></div>
+      <div class="stampx">説明用モデル</div>
+    </div>
+    <div class="panel">
+      <div class="glabel"><label for="al">迎角（翼を傾けた角度）</label><span id="alv"></span></div>
+      <input type="range" id="al" min="-4" max="25" step="0.5" value="5">
+      <div style="font-weight:700;margin-top:10px">翼の大きさ（2章の流れの数）</div>
+      <div class="row" id="sz"></div>
+      <div id="szn" style="font-size:14px;color:var(--muted);margin-top:4px">教科書によく出てくる大きな翼の値です。</div>
+      <div style="font-size:12px;color:var(--muted)">大きさ別の値は理解を助ける目安で、翼の形や表面によって異なります。</div>
+      <div class="row"><button class="bt" id="lab" aria-pressed="false">名札を見る</button><button class="bt" id="sw">自動で見る</button></div>
+      <canvas id="cl" style="width:100%;height:210px;margin-top:8px;background:#fff;border:1px solid var(--rule);border-radius:10px" aria-label="迎角と揚力係数のグラフ"></canvas>
+    </div>
+  </div>
+  <div id="t1"></div>
+</section>
+
+<section class="wrap blk" id="shed">
+  <div class="lvh"><div class="hex">+</div><h2>失速の後 — 翼の後ろで渦が交互に剥がれ落ちる</h2></div>
+  <div id="t3"></div>
+  <div class="stage">
+    <div class="view" id="tun2"><canvas id="cv2" aria-label="失速した翼の後ろで渦が交互に剥がれ落ちる速さのマップのアニメーション"></canvas>
+      <div class="vtag" aria-live="polite"><b id="st2">渦が剥がれ落ちている</b><span id="ss2"></span></div>
+      <div class="stampx">説明用モデル</div>
+      <div class="leg2" aria-hidden="true"><span>遅い</span><i></i><span>速い</span></div>
+    </div>
+    <div class="panel">
+      <div class="glabel"><label for="al2">迎角</label><span id="al2v"></span></div>
+      <input type="range" id="al2" min="6" max="25" step="1" value="20">
+      <div class="row"><button class="bt" id="pz" aria-pressed="false">一時停止</button><button class="bt on" id="mp" aria-pressed="true">速さの色を見る</button></div>
+      <div style="font-size:14px;margin-top:10px"><b style="color:#13733a">緑</b> 上へ持ち上げる分 · <b style="color:#a35c00">オレンジ</b> 後ろへ引く分 · <b style="color:#c42a6e">ピンク</b> 二つを合わせた本当の力</div>
+      <canvas id="ft" style="width:100%;height:170px;margin-top:8px;background:#fff;border:1px solid var(--rule);border-radius:10px" aria-label="上へ持ち上げる力の時間グラフ"></canvas>
+      <div style="font-size:14px;color:var(--muted);margin-top:4px">過去6秒間の上へ持ち上げる力（まとわりつく流れのときを1とする）</div>
+    </div>
+  </div>
+  <div id="ms2"></div>
+  <div id="t4"></div>
+  <details class="more"><summary>数で見る — 力は1秒に何回揺れるか</summary>
+  <div class="mbox" style="margin-top:14px">
+    <h3>数で見る</h3>
+    <span style="font-size:15px">上のモデルでは渦は1秒に上と下が一つずつ、合計2つ剥がれます。一つ剥がれるごとに力が一度上下するので、上へ持ち上げる力は1秒に2回揺れます。たとえば平均0.9に対して0.7と1.1の間を行き来すると、ドローンは1秒に2回がたがた揺れます。プロペラが1秒に100回転すれば、羽一枚はこのような揺れをずっと頻繁に受けます。</span>
+  </div>
+  </details>
+  <div class="quiz" id="q3"></div>
+  <div class="mbox" style="margin-top:16px">
+    <h3>この現象の名前</h3>
+    <span style="font-size:15px">翼や柱の後ろで渦が上と下に交互に剥がれ落ちることを<b>渦の剥がれ（渦放出, vortex shedding）</b>と呼びます。2章の円柱の後ろの流れと同じ現象が、失速した翼でも起こります。</span>
+  </div>
+</section>
+
+<section class="wrap blk" id="cp">
+  <div class="lvh"><div class="hex">+</div><h2>力はどこにかかるのか — 圧力中心</h2></div>
+  <p style="margin:0;color:var(--muted)">翼の力は一点にまとめて見ることができ、その点は角度によって動きます。詳しい実験は開いて見てください。</p>
+  <details class="more" id="cpmore"><summary>開いて見る — 圧力中心（もっと知る・約5分）</summary>
+  <div id="t5"></div>
+  <div class="stage">
+    <div class="view" id="tun3"><canvas id="cv3" aria-label="迎角によって圧力中心が動く翼の図"></canvas>
+      <div class="vtag" aria-live="polite"><b id="st3"></b><span id="ss3"></span></div>
+      <div class="stampx">説明用モデル</div>
+    </div>
+    <div class="panel">
+      <div class="row" style="margin-top:0"><button class="bt on" id="wc" aria-pressed="true">後退翼</button><button class="bt" id="wsym" aria-pressed="false">対称翼</button></div>
+      <div class="glabel"><label for="al3">迎角</label><span id="al3v"></span></div>
+      <input type="range" id="al3" min="0" max="22" step="1" value="5">
+      <div class="glabel"><label for="cg3">重心の位置（前から）</label><span id="cg3v"></span></div>
+      <input type="range" id="cg3" min="0.15" max="0.5" step="0.01" value="0.3">
+      <canvas id="cpg" style="width:100%;height:190px;margin-top:8px;background:#fff;border:1px solid var(--rule);border-radius:10px" aria-label="迎角による圧力中心の位置のグラフ"></canvas>
+      <div style="font-size:14px;color:var(--muted);margin-top:4px">圧力中心が翼の前からどのあたりにあるか（0 前の端 · 1 後ろの端）</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px">条件：長さ10cm、風10m/s、面積0.01m²—下の「力を数で」と同じ条件です。後退翼は大きな翼（飛行機の翼）の値として見ています。</div>
+    </div>
+  </div>
+  <div class="mbox" style="margin-top:14px"><div class="chain" id="mom"></div><div id="momw" style="font-size:16px;margin-top:6px"></div></div>
+  <div id="ms3"></div>
+  <div id="t6"></div>
+  <div class="mbox" style="margin-top:14px">
+    <h3>数で見る</h3>
+    <span style="font-size:15px">長さ10cmの後退翼、重心は前から3cm、風10m/s・面積0.01m²（下の力の計算と同じ条件）。迎角5°では力は0.45N、圧力中心は前から約3.8cmです。2点は0.83cm（0.0083m）離れているので、0.45 × 0.0083 ≈ 0.0037 N·mだけ前を下げるように回します。12°に上げると力は0.83Nに大きくなりますが、圧力中心は約3.2cmに前へ来て、距離は0.22cm、0.83 × 0.0022 ≈ 0.0019 N·mとなり、回す大きさはほぼ半分に減ります。翼だけで見ると、角度を上げるほど前を下げさせていた力が弱まり、相対的に頭を上げやすくなります。（ドローンが風で頭を上げるにはプロペラの羽がはためく効果など、ほかの原因も一緒に働きます。）</span>
+  </div>
+  <div class="quiz" id="q4"></div>
+  <div class="mbox" style="margin-top:16px">
+    <h3>これらの名前</h3>
+    <span style="font-size:15px">翼の各所の小さな力をすべて合わせた力がかかる点を<b>圧力中心（center of pressure）</b>、力×離れた距離で生じる回す大きさを<b>モーメント</b>と呼びます。後退翼は圧力中心が動くので計算が面倒です。そこで技術者は、角度が変わってもまわす大きさがほぼ同じままの点を別に決めて使います。これが<b>空力中心</b>（図のオレンジのひし形）で、ふつうの速さでは前から約1/4、音速より速いと1/2の方へ動きます。</span>
+  </div>
+  </details>
+</section>
+
+<section class="wrap blk">
+  <div class="lvh"><div class="hex">N</div><h2>力を数で — 一枚の翼でドローンの4分の1を持ち上げられる？</h2></div>
+  <div class="two">
+    <div class="panel">
+      <div class="glabel"><label for="vv">風の速さ</label><span id="vvv"></span></div><input type="range" id="vv" min="4" max="30" step="0.5" value="10">
+      <div class="glabel"><label for="ss">翼の面積</label><span id="ssv"></span></div><input type="range" id="ss" min="0.004" max="0.04" step="0.001" value="0.01">
+      <div style="font-size:14px;color:var(--muted);margin-top:6px">迎角は上の風洞のレバーと同じように動きます。</div>
+    </div>
+    <div class="mbox">
+      <div class="chain" id="chain"></div>
+      <div style="margin-top:10px;font-size:15px">目標：重さ4.9N ÷ 翼4枚 = <b>1.23N</b></div>
+      <div class="meter"><i id="mi"></i><b id="mt"></b></div>
+    </div>
+  </div>
+  <div id="ms"></div>
+  <div id="t2"></div>
+  <div class="quiz" id="q1"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="judge">
+    <h3 style="color:var(--eye)">AIの判断コーナー</h3>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img data-who="robo" data-mood="chart" alt="" aria-hidden="true" style="width:64px;height:64px"><div class="eq" style="background:#fff;flex:1">アバボットの予測機：「0°〜10°のデータに直線を引いたら、30°では揚力係数は<b>3.3</b>！ 翼を30°に傾けよう。」</div></div>
+    <div class="quiz" id="q2" style="margin-bottom:0"></div>
+  </div>
+  <div class="mbox" style="margin-top:16px">
+    <h3>この式の名前</h3>
+    <div class="eq">揚力 L = ½ × ρ × v² × S × C<sub>L</sub></div>
+    <span style="font-size:15px">ρ（ロー）空気の密度1.2 · v 速さ · S 翼の面積 · C<sub>L</sub> 迎角によって変わる数（揚力係数）。速さは2乗なので、2倍速いと力は4倍です。翼を包む空気の「循環」がなぜ力になるのかは、<a href="loop.html">付録「輪を回ると内側が見える」</a>で見ます。</span>
+  </div>
+  <div class="chnav"></div>
+</section>
+
+<script src="assets/sprites.js"></script>
+<script src="assets/lab.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),F=LAB.fmt;
+LAB.talk('#t0',[['sia','think','翼をもっと傾ければ、もっとよく浮くよね？'],['robo','happy','もちろん！ 30°に傾けよう！'],['fly','magnify','棒を上げてみて。ある瞬間に流れが翼から剥がれるはずだ。']]);
+LAB.talk('#t1',[['fly','magnify','「ドローンの羽」を押してみて。2章で見た流れの数が小さくなると、失速がより早く来ます。'],['asst','report','大きな翼は15°近くまで角度を上げるほど力が大きくなります。超えると上側の流れが剥がれ、力が減ります。'],['doc','board','この瞬間を失速と呼びます。飛行機が最も気をつける瞬間です。']]);
+LAB.quiz('#q1',{q:'風の速さを2倍にすると、力は？',o:['2倍','4倍','変わらない'],a:1,why:'速さは2乗で入るので、2 × 2 = 4倍になります。'});
+LAB.quiz('#q2',{q:'アバボットの予測を信じてよい？',o:['信じてよい','だめだ — 15°を超えると直線が折れる','30°は計算できない'],a:1,why:'学んだ範囲(0〜10°)の外まで直線を延ばしました。実際には15°付近で失速して力が減ります。5章で、AI予測機の同じ落とし穴をもう一度見ます。'});
+const done=LAB.mission('#ms',['① 失速を見る（失速角を超える）','② 失速直前の最大の力（失速角2°以内）','③ 失速せずに1.23N以上を作る']);
+const SZ={plane:{n:'飛行機の翼',re:'約300万',c0:.3,k:.09,st:15,dr:.09},drone:{n:'ドローンの羽',re:'約10万',c0:.25,k:.085,st:11,dr:.05},fly:{n:'ショウジョウバエの羽',re:'約170',c0:0,k:.045,st:99,dr:0}};
+let Z=SZ.plane,zk='plane';const ST=()=>Math.min(25,Z.st);
+$('sz').innerHTML=Object.keys(SZ).map(k=>'<button class="bt'+(k==='plane'?' on':'')+'" data-z="'+k+'" aria-pressed="'+(k==='plane')+'">'+SZ[k].n+'<br><small>流れの数 '+SZ[k].re+'</small></button>').join('');
+$('sz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zk=b.dataset.z;Z=SZ[zk];$('sz').querySelectorAll('.bt').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});first=true;$('szn').textContent=zk==='fly'?'ショウジョウバエの大きさでは空気がねばっこいため、はっきりした失速はありません。そのかわり同じ角度では力が小さくなります。':zk==='drone'?'ドローンの羽の大きさでは失速が約11°で早く来て、最大の力も小さくなります。':'教科書によく出てくる大きな翼の値です。'});
+const CL=a=>{const st=Z.st,pk=Z.c0+Z.k*Math.min(a,st);return a<=st?Z.c0+Z.k*a:Math.max(.2,pk-Z.dr*(a-st))}, CD=a=>{const st=Z.st;return (zk==='fly'?.08:.01)+0.0006*a*a+(a>st?0.03*(a-st):0)};
+let A=5,V=10,SS=0.01,labels=false,sweep=false,sw=1;
+$('al').addEventListener('input',e=>{A=+e.target.value;sweep=false});$('vv').addEventListener('input',e=>{V=+e.target.value});$('ss').addEventListener('input',e=>{SS=+e.target.value});
+$('lab').onclick=()=>{labels=!labels;$('lab').classList.toggle('on',labels);$('lab').setAttribute('aria-pressed',labels)};
+$('sw').onclick=()=>{sweep=!sweep;$('sw').classList.toggle('on',sweep)};
+// NACA 4412
+const m=.04,p=.4,tk=.12,yc=x=>x<p?m/p/p*(2*p*x-x*x):m/(1-p)/(1-p)*((1-2*p)+2*p*x-x*x),yt=x=>5*tk*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4);
+const shape=[];for(let i=0;i<=60;i++){const x=(1-Math.cos(i/60*Math.PI))/2;shape.push([x,yc(x)+yt(x)])}for(let i=60;i>=0;i--){const x=(1-Math.cos(i/60*Math.PI))/2;shape.push([x,yc(x)-yt(x)])}
+const N=1100,P=[];for(let i=0;i<N;i++)P.push({x:-1.2+Math.random()*3.8,y:(Math.random()*2-1)*.95,px:0,py:0,sep:0});
+let t=0;const cv=$('cv');
+function toA(X,Y,a){const c=Math.cos(a),s=Math.sin(a);return[X*c-Y*s+.25,X*s+Y*c]} // 세계 → 날개 (위가 +)
+function toW(xa,ya,a){const X=xa-.25,c=Math.cos(-a),s=Math.sin(-a);return[X*c-ya*s,X*s+ya*c]}
+function step(dt){
+ const a=A*Math.PI/180,cl=CL(A),G=cl*.5,stall=A>Z.st;t+=dt;
+ const sepX=Math.max(.02,.62-(A-Z.st)*.07),SW=toW(sepX,yc(sepX)+yt(sepX),a),TE=toW(1,yc(1),a);
+ for(const q of P){q.px=q.x;q.py=q.y;let u=1,v=0;
+  const dx=q.x,dy=q.y,r2=dx*dx+dy*dy+.03;u+=G*dy/(6.283*r2);v+=-G*dx/(6.283*r2);
+  let xa,ya;q.sep=0;
+  if(stall&&q.x>SW[0]){const lo=q.x<TE[0]?SW[1]+(TE[1]-SW[1])*(q.x-SW[0])/(TE[0]-SW[0]):TE[1],hi=SW[1]+.04+(.22+(A-Z.st)*.02)*(q.x-SW[0]);
+   if(q.y>lo-.03&&q.y<hi){q.sep=1;u*=.25;v*=.25;u+=(Math.random()-.5)*.9;v+=(Math.random()-.5)*.9+.5*Math.sin(9*q.x-7*t)}}
+  q.x+=u*dt*.9;q.y+=v*dt*.9;
+  [xa,ya]=toA(q.x,q.y,a);
+  if(xa>0&&xa<1){const up=yc(xa)+yt(xa),lo=yc(xa)-yt(xa);if(ya<up&&ya>lo){const ny=ya>yc(xa)?up+.004:lo-.004;[q.x,q.y]=toW(xa,ny,a);q.px=q.x;q.py=q.y}}
+  if(q.x>2.6||q.y>1.05||q.y<-1.05||q.x<-1.4){q.x=-1.2;q.y=(Math.random()*2-1)*.95;q.px=q.x;q.py=q.y}}
+}
+let first=true;
+function draw(){
+ const {g,w,h}=LAB.fit(cv);const sc=Math.min(w/3.4,h/2.1),ox=w*.36,oy=h*.52;const X=x=>ox+x*sc,Y=y=>oy-y*sc;
+ if(first||cv._w!==w){g.fillStyle='#fff';g.fillRect(0,0,w,h);cv._w=w;first=false}
+ g.fillStyle='rgba(255,255,255,.16)';g.fillRect(0,0,w,h);
+ g.lineWidth=1.4;for(const q of P){g.strokeStyle=q.sep?'rgba(201,48,44,.85)':'rgba(30,85,200,.55)';g.beginPath();g.moveTo(X(q.px),Y(q.py));g.lineTo(X(q.x),Y(q.y));g.stroke()}
+ const a=A*Math.PI/180;g.fillStyle='#2a2f38';g.beginPath();shape.forEach(([xa,ya],i)=>{const [x,y]=toW(xa,ya,a);i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))});g.closePath();g.fill();
+ // 힘 화살표
+ const cl=CL(A),L=.5*1.2*V*V*SS*cl,len=Math.min(h*.42,30+L*70);const [qx,qy]=toW(.25,0,a);
+ const arrow=(x0,y0,x1,y1,c,lab)=>{g.strokeStyle=c;g.fillStyle=c;g.lineWidth=4;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const an=Math.atan2(y1-y0,x1-x0);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-12*Math.cos(an-.4),y1-12*Math.sin(an-.4));g.lineTo(x1-12*Math.cos(an+.4),y1-12*Math.sin(an+.4));g.fill();g.font='bold 14px sans-serif';g.fillText(lab,x1+6,y1)};
+ arrow(X(qx),Y(qy),X(qx),Y(qy)-len,'#13733a','揚力 '+F(L)+'N');
+ arrow(X(qx),Y(qy),X(qx)+20+CD(A)*400,Y(qy),'#a35c00','');
+ // 바람 화살표
+ g.fillStyle='#1e55c8';g.font='13px sans-serif';g.fillText('風 →',12,h-14);
+ if(labels){const [lx,ly]=toW(0,0,a),[tx,ty]=toW(1,0,a);g.setLineDash([5,4]);g.strokeStyle='#9b3fb5';g.lineWidth=1.5;g.beginPath();g.moveTo(X(lx)-30,Y(ly)+30*Math.tan(a)*0);g.moveTo(X(lx),Y(ly));g.lineTo(X(tx),Y(ty));g.stroke();
+  g.strokeStyle='#5b6874';g.beginPath();g.moveTo(X(lx),Y(ly));g.lineTo(X(lx)+sc*1.2,Y(ly));g.stroke();g.setLineDash([]);
+  g.strokeStyle='#9b3fb5';g.beginPath();g.arc(X(lx),Y(ly),sc*.6,-0,a>0?-a:0,a>0);g.stroke();
+  g.fillStyle='#9b3fb5';g.font='bold 14px sans-serif';g.fillText('迎角 '+A+'°',X(lx)+sc*.62,Y(ly)-8);g.fillText('前縁',X(lx)-40,Y(ly)-8);g.fillText('後縁',X(tx)+6,Y(ty)+16);
+  const [mx,my]=toW(.55,0,a);g.fillText('翼弦線',X(mx),Y(my)+22)}
+}
+const clc=$('cl');
+function graph(){const {g,w,h}=LAB.fit(clc);g.clearRect(0,0,w,h);const L=36,B=h-26,T=14,R=w-10,X=a=>L+(a+4)/29*(R-L),Y=c=>B-c/2*(B-T);
+ g.fillStyle='rgba(201,48,44,.1)';g.fillRect(X(ST()),T,R-X(ST()),B-T);g.strokeStyle='#d5dbe2';g.fillStyle='#5b6874';g.font='11px sans-serif';
+ for(let c=0;c<=2;c+=.5){g.beginPath();g.moveTo(L,Y(c));g.lineTo(R,Y(c));g.stroke();g.fillText(c.toFixed(1),6,Y(c)+4)}
+ for(let a=0;a<=25;a+=5)g.fillText(a+'°',X(a)-6,B+16);if(Z.st<26){g.fillStyle='#c9302c';g.fillText('失速',X(ST())+4,T+12)}
+ g.strokeStyle='#13733a';g.lineWidth=2.5;g.beginPath();for(let a=-4;a<=25;a+=.25){a===-4?g.moveTo(X(a),Y(CL(a))):g.lineTo(X(a),Y(CL(a)))}g.stroke();
+ g.fillStyle=A>Z.st?'#c9302c':'#13733a';g.beginPath();g.arc(X(A),Y(CL(A)),6,0,7);g.fill();g.fillStyle='#16212b';g.font='bold 12px sans-serif';g.fillText('C_L '+CL(A).toFixed(2),Math.min(X(A)+8,R-60),Y(CL(A))-8)}
+let lastMsg='';
+LAB.loop(dt=>{
+ if(sweep){A+=sw*dt*4;if(A>24){A=24;sw=-1}if(A<0){A=0;sw=1}$('al').value=A}
+ A=Math.round(A*2)/2;
+ step(dt);draw();graph();
+ const cl=CL(A),L=.5*1.2*V*V*SS*cl;
+ $('alv').textContent=A+'°';$('vvv').textContent=V+' m/s';$('ssv').textContent=SS.toFixed(3)+' m²';
+ $('stt').textContent=A>Z.st?'失速！ 流れが剥がれる':A>Z.st-3?'失速直前':'まとわりつく流れ';$('sts').textContent='揚力係数 C_L '+cl.toFixed(2);
+ $('chain').innerHTML='<span>½</span>×<span>1.2</span>×<span>'+V+'²</span>×<span>'+SS.toFixed(3)+'</span>×<span>'+cl.toFixed(2)+'</span> = <b style="font-size:24px;color:var(--gfp)">'+L.toFixed(2)+' N</b>';
+ $('mi').style.width=Math.min(100,L/2.5*100)+'%';$('mi').style.background=A>Z.st?'#c9302c':L>=1.23?'#13733a':'#a35c00';$('mt').style.left=(1.23/2.5*100)+'%';
+ if(!sweep){if(A>Z.st&&done(0))LAB.talk('#t2',[['fly','arms','① 見たでしょ？ 上側が赤く乱れた。']]);
+  if(A>=Z.st-2&&A<=Z.st&&done(1))LAB.talk('#t2',[['asst','proud','② 失速直前、いちばん大きな力！ C_L '+cl.toFixed(2)]]);
+  if(A<=Z.st&&L>=1.23&&done(2))LAB.talk('#t2',[['moa','sparkle','③ 失速せずに '+L.toFixed(2)+'N達成！ 記録しました。'],['doc','verdict','速さを上げるほうが、角度を無理に立てるより安全だよね。']])}
+});
+new ResizeObserver(()=>{first=true}).observe(cv);
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+LAB.talk('#t3',[['robo','wow','失速すると力がゼロになるんでしょ？ じゃあそのまま落ちるね。'],['asst','report','ゼロにはなりません。そのかわり、翼の後ろで渦が一つずつ剥がれるたびに力が上下に揺れます。'],['fly','point','色を見て。黄色いところは速い空気、濃い青はほぼ止まった空気だよ。']]);
+LAB.quiz('#q3',{q:'迎角20°で失速した翼の上へ持ち上げる力は？',o:['ゼロになる','減って、渦が剥がれるたびに上下に揺れる','かえって増え続ける'],a:1,why:'流れが剥がれても、翼の前側はなお空気を押し下げています。ただ後ろの渦が交互に剥がれ、力が揺れるのです。'});
+const done=LAB.mission('#ms2',['① 渦が6つ剥がれるのを見る','② 角度を下げて渦を止める（15°以下）','③ 止めて、ピンクの矢印が緑・オレンジに分かれるのを確認']);
+const m=.04,p=.4,tk=.12,yc=x=>x<p?m/p/p*(2*p*x-x*x):m/(1-p)/(1-p)*((1-2*p)+2*p*x-x*x),yt=x=>5*tk*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4);
+const shape=[];for(let i=0;i<=50;i++){const x=(1-Math.cos(i/50*Math.PI))/2;shape.push([x,yc(x)+yt(x)])}for(let i=50;i>=0;i--){const x=(1-Math.cos(i/50*Math.PI))/2;shape.push([x,yc(x)-yt(x)])}
+const toW=(xa,ya,a)=>{const X=xa-.25,c=Math.cos(-a),s=Math.sin(-a);return[X*c-ya*s,X*s+ya*c]};
+const toA=(X,Y,a)=>{const c=Math.cos(a),s=Math.sin(a);return[X*c-Y*s+.25,X*s+Y*c]};
+let A=20,paused=false,map=true,t=0,nextShed=0,top=true,count=0,stopSeen=false;
+const VX=[],P=[...Array(700)].map(()=>({x:-1.3+Math.random()*4,y:(Math.random()*2-1)*1.05,px:0,py:0}));
+const hist=[];
+$('al2').addEventListener('input',e=>{A=+e.target.value});
+$('pz').onclick=()=>{paused=!paused;$('pz').classList.toggle('on',paused);$('pz').setAttribute('aria-pressed',paused);$('pz').textContent=paused?'再び動かす':'一時停止';if(paused&&A>15&&done(2))LAB.talk('#t4',[['sia','explain','③ ピンクの矢印1本が上へ持ち上げる緑と、後ろへ引くオレンジに分かれます。失速するとオレンジが長くなります。']])};
+$('mp').onclick=()=>{map=!map;$('mp').classList.toggle('on',map);$('mp').setAttribute('aria-pressed',map)};
+const CL=a=>a<=15?0.3+0.09*a:1.65-0.09*(a-15), CD=a=>0.01+0.0006*a*a+(a>15?0.03*(a-15):0);
+const stall=()=>A>15, f=2; // 1초에 2개
+function vel(x,y,a,G){let u=1,v=0;const r2=x*x+y*y+.04;u+=G*y/(6.283*r2);v+=-G*x/(6.283*r2);
+ if(stall()){const TE=toW(1,0,a);if(x>TE[0]-.3){const k=Math.min(1,(x-TE[0]+.3)/.5),w=.12+.08*(x-TE[0]);const yc0=(TE[1]+toW(.15,.12,a)[1])/2;u-=.45*k*Math.exp(-((y-yc0)**2)/(w*w))}}
+ for(const c of VX){const dx=x-c.x,dy=y-c.y,d=dx*dx+dy*dy+.004,e=1-Math.exp(-d/.018);u+=-c.g*dy/(6.283*d)*e;v+=c.g*dx/(6.283*d)*e}
+ return[u,v]}
+function inside(x,y,a){const [xa,ya]=toA(x,y,a);return xa>0&&xa<1&&ya<yc(xa)+yt(xa)&&ya>yc(xa)-yt(xa)}
+function step(dt){const a=A*Math.PI/180,G=CL(A)*.5;t+=dt;
+ if(stall()){if(t>=nextShed){nextShed=t+1/f;const s=A-15,src=top?toW(.08+.02*Math.max(0,10-s),yc(.1)+yt(.1)+.06,a):toW(1.02,yc(1)-.02,a);VX.push({x:src[0]+.1,y:src[1],g:(top?-1:1)*(.8+.03*s)});top=!top;count++;
+   if(count>=6&&done(0))LAB.talk('#t4',[['moa','cheer','① 上、下、上、下…と交互に剥がれました！ 記録しました。']])}}
+ else{nextShed=t;if(VX.length===0&&count>0&&!stopSeen){stopSeen=true;if(done(1))LAB.talk('#t4',[['asst','proud','② '+A+'°では流れが翼にまとわりつき、渦はできません。力も揺れません。']])}}
+ for(const c of VX){const [u,v]=vel(c.x,c.y,a,G);c.x+=(.55+.25*u)*dt;c.y+=.15*v*dt;c.g*=1-.04*dt}
+ for(let i=VX.length-1;i>=0;i--)if(VX[i].x>3.2)VX.splice(i,1);
+ for(const q of P){q.px=q.x;q.py=q.y;const [u,v]=vel(q.x,q.y,a,G);q.x+=u*dt*.8;q.y+=v*dt*.8;q.s=Math.hypot(u,v);
+  if(inside(q.x,q.y,a)){const [xa,ya]=toA(q.x,q.y,a);[q.x,q.y]=toW(xa,ya>yc(xa)?yc(xa)+yt(xa)+.01:yc(xa)-yt(xa)-.01,a);q.px=q.x;q.py=q.y}
+  if(q.x>3.1||Math.abs(q.y)>1.12||q.x<-1.5){q.x=-1.3;q.y=(Math.random()*2-1)*1.05;q.px=q.x;q.py=q.y}}
+}
+const col=s=>{s=Math.max(0,Math.min(1,(s-.25)/1.3));const c=[[11,31,92],[25,110,200],[62,199,214],[120,220,140],[242,210,60]];const k=s*4,i=Math.min(3,Math.floor(k)),r=k-i;return c[i].map((v,j)=>Math.round(v+(c[i+1][j]-v)*r))};
+function up(){if(!stall())return CL(A)/1.5;let s=0;for(const c of VX){if(c.x<1.6)s+=Math.sign(c.g)*Math.exp(-((c.x-.9)**2)/.12)}return CL(A)/1.5+.18*s}
+const cv=$('cv2'),ft=$('ft');let mapC=document.createElement('canvas');
+function draw(){const {g,w,h}=LAB.fit(cv);const sc=Math.min(w/3.6,h/2.3),ox=w*.33,oy=h*.5,X=x=>ox+x*sc,Y=y=>oy-y*sc,a=A*Math.PI/180,G=CL(A)*.5;
+ if(map){const nx=72,ny=Math.round(72*h/w);mapC.width=nx;mapC.height=ny;const mg=mapC.getContext('2d'),id=mg.createImageData(nx,ny);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=(i+.5)/nx*w,y=(j+.5)/ny*h,wx=(x-ox)/sc,wy=(oy-y)/sc;const [u,v]=vel(wx,wy,a,G);const c=col(Math.hypot(u,v)),o=(j*nx+i)*4;id.data[o]=c[0];id.data[o+1]=c[1];id.data[o+2]=c[2];id.data[o+3]=255}
+  mg.putImageData(id,0,0);g.imageSmoothingEnabled=true;g.drawImage(mapC,0,0,w,h)}
+ else{g.fillStyle='#fff';g.fillRect(0,0,w,h)}
+ g.lineWidth=1.3;for(const q of P){g.strokeStyle=map?'rgba(255,255,255,.75)':'rgba(30,85,200,.6)';g.beginPath();g.moveTo(X(q.px),Y(q.py));g.lineTo(X(q.x)+(q.x-q.px)*sc*2,Y(q.y)-(q.y-q.py)*sc*2);g.stroke()}
+ g.fillStyle='#16212b';g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();shape.forEach(([xa,ya],i)=>{const [x,y]=toW(xa,ya,a);i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))});g.closePath();g.fill();g.stroke();
+ const U=up(),D=CD(A)*1.6,[qx,qy]=toW(.3,0,a),L=Math.min(h*.36,sc*.55);
+ const ar=(x1,y1,c,lw)=>{const x0=X(qx),y0=Y(qy);g.strokeStyle=c;g.fillStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const an=Math.atan2(y1-y0,x1-x0);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-11*Math.cos(an-.45),y1-11*Math.sin(an-.45));g.lineTo(x1-11*Math.cos(an+.45),y1-11*Math.sin(an+.45));g.fill()};
+ ar(X(qx),Y(qy)-U*L,'#2ecc71',3);ar(X(qx)+D*L,Y(qy),'#f39c12',3);ar(X(qx)+D*L,Y(qy)-U*L,'#ff4fa3',4);
+ g.fillStyle='#ffd23c';g.fillRect(X(qx)-4,Y(qy)-4,8,8)}
+function graph(){const {g,w,h}=LAB.fit(ft);g.clearRect(0,0,w,h);const L=30,B=h-18,T=10,R=w-8,Y=v=>B-v/1.6*(B-T);
+ g.strokeStyle='#e3e8ee';g.fillStyle='#5b6874';g.font='11px sans-serif';for(const v of [0,.5,1,1.5]){g.beginPath();g.moveTo(L,Y(v));g.lineTo(R,Y(v));g.stroke();g.fillText(v.toFixed(1),4,Y(v)+4)}
+ g.fillText('今',R-26,B+14);g.fillText('6秒前',L,B+14);
+ g.strokeStyle='#13733a';g.lineWidth=2.5;g.beginPath();hist.forEach((v,i)=>{const x=L+(i/(360-1))*(R-L);i?g.lineTo(x,Y(v)):g.moveTo(x,Y(v))});g.stroke()}
+let acc=0;
+LAB.loop(dt=>{if(!paused){step(dt);acc+=dt;while(acc>1/60){acc-=1/60;hist.push(up());if(hist.length>360)hist.shift()}}
+ draw();graph();$('al2v').textContent=A+'°';
+ $('st2').textContent=stall()?'渦が交互に剥がれている途中':'流れが翼にまとわりついている';
+ $('ss2').textContent=stall()?'剥がれた渦 '+count+'個 · 上へ持ち上げる力 '+up().toFixed(2):'上へ持ち上げる力 '+up().toFixed(2)+' （揺れなし）'});
+new ResizeObserver(()=>{}).observe(cv);
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+LAB.talk('#t5',[['robo','calc','力は翼の真ん中にかかるんじゃないの？ 計算終わり！'],['asst','report','翼の上下の小さな力をすべて足すと、一点にかかる一つの力になります。その点は角度によって動きます。'],['fly','magnify','緑の点を見て。角度を上げると前へ這っていくよ。']]);
+LAB.quiz('#q4',{q:'対称翼で迎角を5°から10°に上げると、圧力中心は？',o:['前へ行く','後ろへ行く','前から1/4あたりのまま'],a:2,why:'上下が同じ対称翼は、失速の前なら力が大きくなっても、かかる点は1/4あたりにとどまります。動くのは後退翼だけです。'});
+const done=LAB.mission('#ms3',['① 後退翼で圧力中心がいちばん前に来る角度を探す','② 対称翼に替えて、角度を5°より大きく動かしても点がそのままなのを見る','③ 重心を動かして、まわす大きさをほぼゼロにする']);
+let A=5,CG=.3,cam=true,symMin=99,symMax=-99;
+const CL=a=>cam?(a<=15?0.3+0.09*a:1.65-0.09*(a-15)):(a<=14?0.1*a:1.4-0.09*(a-14));
+const XCP=a=>{const st=cam?15:14;let x;if(cam){x=a<=15?0.25+0.1/CL(a):0.25+0.1/1.65+0.014*(a-15)}else{x=a<=14?0.25:0.25+0.016*(a-14)}return Math.min(.9,x)};
+const geo=c=>{const m=c?.04:0,p=.4,tk=.12,yc=x=>m?(x<p?m/p/p*(2*p*x-x*x):m/(1-p)/(1-p)*((1-2*p)+2*p*x-x*x)):0,yt=x=>5*tk*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4);return{yc,yt}};
+$('al3').addEventListener('input',e=>{A=+e.target.value});$('cg3').addEventListener('input',e=>{CG=+e.target.value});
+const setW=c=>{cam=c;$('wc').classList.toggle('on',c);$('wsym').classList.toggle('on',!c);$('wc').setAttribute('aria-pressed',c);$('wsym').setAttribute('aria-pressed',!c);symMin=99;symMax=-99};
+$('wc').onclick=()=>setW(true);$('wsym').onclick=()=>setW(false);
+const cv=$('cv3'),gr=$('cpg');
+const arrow=(g,x0,y0,x1,y1,c,lw)=>{g.strokeStyle=c;g.fillStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const an=Math.atan2(y1-y0,x1-x0),k=Math.max(7,lw*3);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-k*Math.cos(an-.45),y1-k*Math.sin(an-.45));g.lineTo(x1-k*Math.cos(an+.45),y1-k*Math.sin(an+.45));g.fill()};
+const tag=(g,t,x,y,c)=>{g.font='bold 13px sans-serif';const tw=g.measureText(t).width;g.fillStyle='rgba(255,255,255,.92)';g.strokeStyle=c;g.lineWidth=1.2;g.beginPath();g.roundRect?g.roundRect(x-4,y-14,tw+8,20,6):g.rect(x-4,y-14,tw+8,20);g.fill();g.stroke();g.fillStyle=c;g.fillText(t,x,y)};
+function draw(){const {g,w,h}=LAB.fit(cv);g.fillStyle='#fff';g.fillRect(0,0,w,h);
+ const sc=Math.min(w*.66,h*1.45),ox=w*.2,oy=h*.5,a=A*Math.PI/180,{yc,yt}=geo(cam);
+ const P=(xa,ya)=>[ox+xa*sc,oy-ya*sc];
+ // 바람 (아래 왼쪽에서 받음각만큼 기울어 들어옴)
+ for(let k=-1;k<=1;k++){const bx=w*.03,by=oy+k*sc*.13+sc*.05,L=Math.min(w*.13,70);arrow(g,bx,by,bx+L*Math.cos(a),by-L*Math.sin(a),'#9aa7b4',2)}
+ g.fillStyle='#5b6874';g.font='12px sans-serif';g.fillText('風 '+A+'°',w*.03,oy+sc*.27);
+ // 시위선과 눈금
+ g.strokeStyle='#c5ccd6';g.setLineDash([5,5]);g.lineWidth=1.2;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+sc,oy);g.stroke();
+ const ry=oy+h*.3;g.setLineDash([]);g.strokeStyle='#5b6874';g.fillStyle='#5b6874';g.font='12px sans-serif';g.beginPath();g.moveTo(ox,ry);g.lineTo(ox+sc,ry);g.stroke();
+ [['0',0],['1/4',.25],['1/2',.5],['3/4',.75],['1',1]].forEach(([t,v])=>{g.beginPath();g.moveTo(ox+v*sc,ry-5);g.lineTo(ox+v*sc,ry+5);g.stroke();g.fillText(t,ox+v*sc-8,ry+19)});
+ // 작은 힘 화살표
+ const cl=CL(A),xc=XCP(A);
+ for(let i=0;i<9;i++){const x=.06+i*.105,wgt=Math.exp(-((x-xc)**2)/.05)*.8+.2,L=Math.min(h*.16,cl*wgt*h*.09);if(L<3)continue;
+  const [tx,ty]=P(x,yc(x)+yt(x)),[bx,by]=P(x,yc(x)-yt(x));
+  arrow(g,tx,ty-4,tx,ty-4-L,'#3a8ee6',2);arrow(g,bx,by+6+L*.6,bx,by+6,'#e88a2e',2)}
+ // 날개
+ g.fillStyle='#2a2f38';g.beginPath();for(let i=0;i<=40;i++){const x=(1-Math.cos(i/40*Math.PI))/2,[px,py]=P(x,yc(x)+yt(x));i?g.lineTo(px,py):g.moveTo(px,py)}for(let i=40;i>=0;i--){const x=(1-Math.cos(i/40*Math.PI))/2,[px,py]=P(x,yc(x)-yt(x));g.lineTo(px,py)}g.closePath();g.fill();
+ // 눈금으로 내리는 점선
+ const drop=(x,c)=>{g.strokeStyle=c;g.setLineDash([3,4]);g.lineWidth=1.3;g.beginPath();g.moveTo(ox+x*sc,oy+yt(x)*sc*.2);g.lineTo(ox+x*sc,ry);g.stroke();g.setLineDash([])};
+ drop(.25,'#e88a2e');drop(CG,'#16212b');drop(xc,'#13733a');
+ // 공력 중심
+ const [ax,ay]=P(.25,yc(.25));g.fillStyle='#e88a2e';g.save();g.translate(ax,ay);g.rotate(Math.PI/4);g.fillRect(-6,-6,12,12);g.restore();
+ // 무게 중심
+ const [gx,gy]=P(CG,yc(CG));g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(gx,gy,9,0,7);g.fill();g.fillStyle='#16212b';g.beginPath();g.moveTo(gx,gy);g.arc(gx,gy,9,0,Math.PI/2);g.lineTo(gx,gy);g.arc(gx,gy,9,Math.PI,Math.PI*1.5);g.fill();
+ // 압력 중심과 합친 힘 (바람에 수직, 뒤로 조금 기울어짐)
+ const [px,py]=P(xc,yc(xc)),FL=Math.min(h*.4,cl*h*.2);if(cl>.02)arrow(g,px,py,px+FL*Math.sin(a),py-FL*Math.cos(a),'#13733a',5);
+ g.fillStyle='#13733a';g.beginPath();g.arc(px,py,7,0,7);g.fill();
+ // 이름표 (날개 밖)
+ const yb=oy+sc*.12;
+ tag(g,'空力中心',ox+.25*sc-70,yb+30,'#c26a12');tag(g,'重心',ox+CG*sc+6,yb+52,'#16212b');tag(g,'圧力中心',ox+xc*sc+8,yb+8,'#13733a');
+ // 돌리는 화살표
+ const M=0.6*cl*(xc-CG)*0.1;if(Math.abs(M)>.0004){const r=30;g.strokeStyle=M>0?'#c42a6e':'#1e55c8';g.lineWidth=3;g.beginPath();const s0=-Math.PI*.85,s1=-Math.PI*.15,cy=gy-sc*.16;g.arc(gx,cy,r,s0,s1,false);g.stroke();
+  const ex=gx+r*Math.cos(M>0?s1:s0),ey=cy+r*Math.sin(M>0?s1:s0);g.fillStyle=g.strokeStyle;g.beginPath();g.arc(ex,ey,5,0,7);g.fill()}
+ return M}
+function graph(){const {g,w,h}=LAB.fit(gr);g.clearRect(0,0,w,h);const L=34,B=h-22,T=12,R=w-10,X=a=>L+a/22*(R-L),Y=x=>T+x/.8*(B-T);
+ g.strokeStyle='#e3e8ee';g.fillStyle='#5b6874';g.font='11px sans-serif';for(const v of [0,.25,.5,.75]){g.beginPath();g.moveTo(L,Y(v));g.lineTo(R,Y(v));g.stroke();g.fillText(v===0?'前':v===.25?'1/4':v===.5?'1/2':'3/4',4,Y(v)+4)}
+ for(let a=0;a<=20;a+=5)g.fillText(a+'°',X(a)-6,B+15);
+ const st=cam?15:14;g.fillStyle='rgba(201,48,44,.08)';g.fillRect(X(st),T,R-X(st),B-T);
+ g.strokeStyle='#13733a';g.lineWidth=2.5;g.beginPath();for(let a=cam?0:1;a<=22;a+=.25){const y=Y(XCP(a));a<=(cam?0:1)?g.moveTo(X(a),y):g.lineTo(X(a),y)}g.stroke();
+ if(!(A===0&&!cam)){g.fillStyle='#13733a';g.beginPath();g.arc(X(A),Y(XCP(A)),6,0,7);g.fill()}
+ g.strokeStyle='#16212b';g.setLineDash([4,4]);g.lineWidth=1.2;g.beginPath();g.moveTo(L,Y(CG));g.lineTo(R,Y(CG));g.stroke();g.setLineDash([]);g.fillStyle='#16212b';g.fillText('重心',R-56,Y(CG)-4)}
+LAB.loop(()=>{if(!$('cpmore').open)return;const M=draw();graph();const cl=CL(A),xc=XCP(A),F=0.6*cl,none=cl<.02;
+ $('al3v').textContent=A+'°';$('cg3v').textContent=(CG*10).toFixed(1)+'cm（10cmのうち）';
+ $('st3').textContent=none?'ほとんど力がない':(A>(cam?15:14)?'失速 — 点が後ろへ下がる':'圧力中心の前から '+(xc*10).toFixed(1)+'cm');
+ $('ss3').textContent=(cam?'後退翼':'対称翼')+' · 合わせた力 '+F.toFixed(2)+'N';
+ const d=(xc-CG)*0.1;
+ $('mom').innerHTML=none?'対称翼を0°にすると、上下が同じなので力がありません。':'<span>力 '+F.toFixed(2)+'N</span>×<span>距離 '+(Math.abs(d)*100).toFixed(1)+'cm = '+Math.abs(d).toFixed(3)+'m</span> = <b style="font-size:22px">'+Math.abs(M).toFixed(4)+' N·m</b>';
+ $('momw').innerHTML=none?'':Math.abs(M)<.0004?'<b style="color:#13733a">ほとんど回らない</b> — 力が重心のちょうど上にかかっています。':M>0?'<b style="color:#c42a6e">前を下げるように回る</b> — 力が重心より後ろにかかります。':'<b style="color:#1e55c8">前を上げるように回る</b> — 力が重心より前にかかります。';
+ if(cam&&A>=13&&A<=15&&done(0))LAB.talk('#t6',[['sia','explain','① 後退翼は15°付近で点がいちばん前（約3.1cm）に来ます。失速を超えるとまた後ろへ下がります。']]);
+ if(!cam&&A>=1&&A<=14){symMin=Math.min(symMin,A);symMax=Math.max(symMax,A);if(symMax-symMin>=5&&done(1))LAB.talk('#t6',[['doc','board','② 対称翼は点が1/4にそのままあります。だからドローンのプロペラや尾翼には対称の形がよく使われます。']])}
+ if(!none&&cl>.5&&Math.abs(M)<.0003&&done(2))LAB.talk('#t6',[['moa','sparkle','③ 重心を圧力中心の真下へ動かしたら回らなくなりました！ 記録しました。'],['fly','point','でも角度を変えると後退翼は点がまた動く。もう一度確かめてみて。']]);
+});
+}
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/centroid", "type": "Concept", "label": {"ko": "중심", "en": "centroid"}, "page": "ch03", "anchor": "#cp", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "묶음에 든 데이터들의 평균 위치."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#q1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch03", "anchor": "#tun3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:topic/clustering", "type": "Topic", "label": {"ko": "군집화", "en": "Clustering"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch03", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/centroid", "p": "lab:broader", "o": "lab:topic/clustering", "anchor": "#cp", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#q1", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#tun3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"날개가 지는 순간","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"공기 흐름 연구실","schema:about":[{"@id":"lab:concept/centroid"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/norm"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/centroid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"중심","@language":"ko"},{"@value":"centroid","@language":"en"}],"skos:definition":[{"@value":"묶음에 든 데이터들의 평균 위치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#cp","lab:broader":[{"@id":"lab:topic/clustering"}],"skos:broader":[{"@id":"lab:topic/clustering"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#q1","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#tun3","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:topic/clustering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군집화","@language":"ko"},{"@value":"Clustering","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "翼が崩れる瞬間", "number": "04", "series": "空気の流れ研究室", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/centroid", "lab:term/judgment", "lab:concept/norm"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/air_flow_lab/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 날개가 지는 순간. 공기 흐름 연구실, v1.1.", "title_ko": "날개가 지는 순간", "series_ko": "공기 흐름 연구실", "suggestedCitation_ko": "안상선 (2026). 날개가 지는 순간. 공기 흐름 연구실, v1.1.", "language": ["ja"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

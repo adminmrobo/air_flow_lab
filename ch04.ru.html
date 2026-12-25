@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch04.html", "en": "ch04.en.html", "zh": "ch04.zh.html", "ja": "ch04.ja.html", "uz": "ch04.uz.html", "ru": "ch04.ru.html", "vi": "ch04.vi.html"}, "cur": "ru", "auto": true, "key": "air_flow_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>При вращении ветер меняется</title>
+<meta name="claude:search" content="Интерактивное объяснение ковариантной производной: показано, как при вращении дрона на месте один и тот же ветер читается по-разному в координатах дрона, и как складываются прочитанное изменение числа и поправка на поворот. В виде вида сверху, с кругом координат и графиками, видно, как появляется «реальное изменение». Для летящего по кругу дрона сравнивается обратный случай, где прочитанное число остаётся тем же, а реальное изменение возникает.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:image" content="assets/cover_04.webp">
+<meta property="og:title" content="Когда крутишься, ветер меняется · Приключение Абабота по поиску дрозофилы, часть 3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+.three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:700px){.three3{grid-template-columns:minmax(0,1fr)}}
+.three3 div{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:15px}
+.three3 b{color:var(--amber);display:block;font-size:13px}
+.sq{height:clamp(320px,44vw,460px)}
+.vec{display:grid;grid-template-columns:7em minmax(0,1fr) 4.5em;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.vec .tr{height:16px;background:var(--panel2);border-radius:6px;position:relative}
+.vec .tr i{position:absolute;top:0;bottom:0;border-radius:6px}
+.vec .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.vec b{text-align:right;font-variant-numeric:tabular-nums}
+.ex{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:#fff;border-radius:10px;overflow:hidden}
+.ex td,.ex th{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:center}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="При вращении ветер меняется">
+<meta name="dc.title" content="При вращении ветер меняется">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория воздушного потока">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch04.html"><link rel="alternate" hreflang="en" href="ch04.en.html"><link rel="alternate" hreflang="zh-CN" href="ch04.zh.html"><link rel="alternate" hreflang="ja" href="ch04.ja.html"><link rel="alternate" hreflang="uz" href="ch04.uz.html"><link rel="alternate" hreflang="ru" href="ch04.ru.html"><link rel="alternate" hreflang="vi" href="ch04.vi.html"><link rel="alternate" hreflang="x-default" href="ch04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<figure class="pcover"><img src="assets/cover_04.webp" width="1600" height="900" alt="На круглом планшете координат виден дрон, поворачивающийся с лучами вперёд и вправо, и оранжевый прямой ветер; Доктор рисует фиолетовую дугу поворота" fetchpriority="high"></figure>
+<header class="hero"><div class="wrap">
+  <div class="series">Приключение Абабота по поиску дрозофилы, часть 3 · Глава 4</div>
+  <div class="lvh"><div class="hex">4</div><h1>При вращении ветер меняется</h1></div>
+  <div class="three3"><div><b>Что</b> — отличить изменение числа, вызванное поворотом, от настоящего изменения</div><div><b>Зачем</b> — дрон меряет ветер относительно своего корпуса</div><div><b>Где в работе</b> — коррекция датчиков дронов, роботов и беспилотных автомобилей</div></div>
+  <div id="t0"></div>
+</div></header>
+
+<section class="wrap blk">
+  <h2>Сцена 1 — ветер тот же, поворачивается только дрон</h2>
+  <div class="stage">
+    <div class="view sq"><canvas id="ca" aria-label="Ветер и вращающийся дрон сверху"></canvas><div class="vtag"><b>Ветер: 3 м/с на восток (неподвижен)</b><span id="hd"></span></div></div>
+    <div class="panel">
+      <div class="glabel"><label for="th">Направление, куда смотрит дрон (по часовой от севера)</label><span id="thv"></span></div>
+      <input type="range" id="th" min="0" max="360" step="1" value="0">
+      <div class="row"><button class="bt" id="auto" aria-pressed="false">Автоповорот</button></div>
+      <div class="ptitle" style="margin-top:10px">Ветер, который считывает дрон</div>
+      <div class="kpis"><div class="kpi"><small>Составляющая вперёд</small><b id="rf" style="color:var(--gfp)">0</b></div><div class="kpi"><small>Составляющая вправо</small><b id="rr" style="color:var(--info)">3</b></div></div>
+      <div class="ptitle">Изменение за 1 с</div>
+      <div class="vec"><span>Прочитанное изменение</span><div class="tr"><i id="b1"></i></div><b id="n1">0</b></div>
+      <div class="vec"><span>Поправка на поворот</span><div class="tr"><i id="b2"></i></div><b id="n2">0</b></div>
+      <div class="vec"><span><b>Реальное изменение</b></span><div class="tr"><i id="b3"></i></div><b id="n3">0</b></div>
+    </div>
+  </div>
+  <div class="fig" style="margin-top:12px"><div class="ptitle" style="margin:0">Прочитанные числа во времени — только поворот, а волна уже появилась</div><canvas id="ct" style="width:100%;height:170px" aria-label="График прочитанных составляющих во времени"></canvas></div>
+  <div class="two">
+    <table class="ex"><tr><th>Направление взгляда</th><th>Компонента «вперёд»</th><th>Компонента «вправо»</th></tr><tr><td>Север (0°)</td><td>0</td><td>3</td></tr><tr><td>Северо-восток (45°)</td><td>2.1</td><td>2.1</td></tr><tr><td>Восток (90°)</td><td>3</td><td>0</td></tr><tr><td>Юг (180°)</td><td>0</td><td>−3</td></tr></table>
+    <div id="t1"></div>
+  </div>
+</section>
+
+<section class="wrap blk">
+  <h2>Сцена 2 — обратный случай: прочитанное число то же, а реально меняется</h2>
+  <div class="stage">
+    <div class="view sq"><canvas id="cb" aria-label="Дрон, летящий по кругу"></canvas><div class="vtag"><b>Полёт по кругу</b><span>Приборная панель дрона: вперёд <span id="vf">4</span> м/с, вправо 0</span></div></div>
+    <div class="panel">
+      <div class="glabel"><label for="vs">Скорость полёта</label><span id="vsv"></span></div><input type="range" id="vs" min="2" max="8" step="0.5" value="4">
+      <div class="glabel"><label for="rs">Радиус круга</label><span id="rsv"></span></div><input type="range" id="rs" min="2" max="6" step="0.5" value="4">
+      <div class="vec"><span>Прочитанное изменение</span><div class="tr"><i id="c1"></i></div><b>0</b></div>
+      <div class="vec"><span>Поправка на поворот</span><div class="tr"><i id="c2"></i></div><b id="m2"></b></div>
+      <div class="vec"><span><b>Реальное изменение</b></span><div class="tr"><i id="c3"></i></div><b id="m3"></b></div>
+      <div class="calc" id="cc"></div>
+    </div>
+  </div>
+  <div id="ms"></div>
+  <div id="t2"></div>
+</section>
+
+<section class="wrap blk">
+  <div class="judge">
+    <h3 style="color:var(--eye)">Уголок суждений ИИ</h3>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img data-who="robo" data-mood="wow" alt="" aria-hidden="true" style="width:64px;height:64px"><div class="eq" style="background:#fff;flex:1">Автопилот АбаБота: «Ветер сменился на «вперёд 3», как только мы повернули! Срочно наклоняем обратно!»</div></div>
+    <div class="quiz" id="q2" style="margin-bottom:0"></div>
+  </div>
+  <div class="mbox" style="margin-top:16px">
+    <h3>Название этого вычисления</h3>
+    <div class="eq">Истинное изменение = наблюдаемое изменение + поправка на поворот</div>
+    <span style="font-size:15px">Производная, которая вносит поправку на вращение или изгиб вашей системы координат, называется <b>ковариантной производной</b>. Она имеет ту же форму, что ∇ = ∂ + Γ из <a href="https://adminmrobo.github.io/covariant_chase_lab/#lv2">«② Таблица поправок Γ»</a> в части 1: ∂ — «наблюдаемое изменение», Γ — «поправка на поворот». Часть 1 — поправка на искривлённый путь, глава 4 — поправка на вращающиеся координаты.</span>
+  </div>
+  <div class="quiz" id="q1"></div>
+  <div class="chnav"></div>
+</section>
+
+<script src="assets/sprites.js"></script>
+<script src="assets/lab.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),F=LAB.fmt;
+LAB.talk('#t0',[['robo','calc','Ветер на приборной панели был «вправо 3», а стал «вперёд 3». Значит, ветер изменился?'],['fly','point','Это ты сам повернулся. Покрути ползунок.']]);
+LAB.talk('#t1',[['asst','report','Числа волнуются, но при добавлении поправки на поворот истинное изменение всегда равно 0.'],['doc','board','Компоненты «вперёд» и «вправо» — это лишь две тени числа 3. Именно это и делают синус и косинус.']]);
+LAB.quiz('#q1',{q:'Если повернуться на 30° по часовой стрелке от севера, какова компонента «вперёд»? (Ветер восток 3)',o:['0','1.5','3'],a:1,why:'Компонента «вперёд» = 3 × sin 30° = 3 × 0.5 = 1.5.'});
+LAB.quiz('#q2',{q:'Каков вывод автопилота?',o:['Верно — ветер изменился','Неверно — повернулись только координаты дрона, забыли поправку на поворот','Невозможно определить'],a:1,why:'Истинное изменение = наблюдаемое изменение + поправка на поворот = 0. Ветер остался прежним; в числах проявилась только часть поворота самого дрона.'});
+const done=LAB.mission('#ms',['① На сцене 1 повернуть дрон на полный круг','② Смотреть, что истинное изменение равно 0 во время автоповорота','③ На сцене 2 поднять скорость до 8 и увидеть, как растёт истинное изменение']);
+let TH=0,auto=false,turned=0,autoT=0,lastTH=0,rate=0;
+$('th').addEventListener('input',e=>{TH=+e.target.value});
+$('auto').onclick=()=>{auto=!auto;$('auto').classList.toggle('on',auto);$('auto').setAttribute('aria-pressed',auto)};
+let VS=4,RS=4,phi=0;$('vs').addEventListener('input',e=>VS=+e.target.value);$('rs').addEventListener('input',e=>RS=+e.target.value);
+const hist=[];
+function bar(id,val,max,col){const el=$(id),w=Math.min(50,Math.abs(val)/max*50);el.style.background=col;el.style.width=w+'%';el.style.left=(val>=0?50:50-w)+'%'}
+function arrow(g,x0,y0,x1,y1,c,wd){g.strokeStyle=c;g.fillStyle=c;g.lineWidth=wd||3;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const a=Math.atan2(y1-y0,x1-x0),h=8+(wd||3);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-h*Math.cos(a-.45),y1-h*Math.sin(a-.45));g.lineTo(x1-h*Math.cos(a+.45),y1-h*Math.sin(a+.45));g.fill()}
+let tw=0;
+function sceneA(dt){
+ const {g,w,h}=LAB.fit($('ca'));g.clearRect(0,0,w,h);const cx=w/2,cy=h/2+10,s=Math.min(w,h)/10;
+ g.strokeStyle='#eef2f6';g.lineWidth=1;for(let i=-6;i<=6;i++){g.beginPath();g.moveTo(cx+i*s,0);g.lineTo(cx+i*s,h);g.stroke();g.beginPath();g.moveTo(0,cy+i*s);g.lineTo(w,cy+i*s);g.stroke()}
+ g.strokeStyle='#9aa4ae';g.lineWidth=1.5;g.beginPath();g.moveTo(cx-4.6*s,cy);g.lineTo(cx+4.6*s,cy);g.moveTo(cx,cy-4.4*s);g.lineTo(cx,cy+4.4*s);g.stroke();
+ g.fillStyle='#5b6874';g.font='bold 13px sans-serif';g.fillText('Север',cx+6,cy-4.1*s);g.fillText('Восток (мировой x)',cx+3.3*s,cy-6);g.fillText('Юг',cx+6,cy+4.3*s);g.fillText('Запад',cx-4.6*s,cy-6);
+ tw+=dt;for(let i=-4;i<=4;i+=2)for(let j=-4;j<=4;j+=2){if(Math.abs(i)<2&&Math.abs(j)<2)continue;const x=cx+i*s+((tw*30)%(2*s))-s,y=cy+j*s;g.globalAlpha=.35;arrow(g,x-s*.4,y,x+s*.4,y,'#a35c00',2);g.globalAlpha=1}
+ const a=TH*Math.PI/180,fx=Math.sin(a),fy=-Math.cos(a),rx=Math.cos(a),ry=Math.sin(a);
+ // 드론
+ g.save();g.translate(cx,cy);g.rotate(a);g.strokeStyle='#5b6874';g.lineWidth=6;g.beginPath();g.moveTo(-s*.8,-s*.8);g.lineTo(s*.8,s*.8);g.moveTo(s*.8,-s*.8);g.lineTo(-s*.8,s*.8);g.stroke();
+ for(const [px,py] of [[-.8,-.8],[.8,-.8],[-.8,.8],[.8,.8]]){g.fillStyle='rgba(30,85,200,.15)';g.beginPath();g.arc(px*s,py*s,s*.45,0,7);g.fill()}
+ g.fillStyle='#16212b';g.fillRect(-s*.3,-s*.3,s*.6,s*.6);g.restore();
+ arrow(g,cx,cy,cx+fx*s*2.6,cy+fy*s*2.6,'#13733a',4);arrow(g,cx,cy,cx+rx*s*2.2,cy+ry*s*2.2,'#1e55c8',4);
+ g.font='bold 13px sans-serif';g.fillStyle='#13733a';g.fillText('вперёд',cx+fx*s*2.9-6,cy+fy*s*2.9+4);g.fillStyle='#1e55c8';g.fillText('Вправо',cx+rx*s*2.6-10,cy+ry*s*2.6+4);
+ // 바람 벡터와 그림자
+ const wf=3*Math.sin(a),wr=3*Math.cos(a),k=s*.8;arrow(g,cx,cy,cx+3*k,cy,'#a35c00',5);
+ g.setLineDash([4,4]);g.strokeStyle='#13733a';g.lineWidth=1.5;g.beginPath();g.moveTo(cx+3*k,cy);g.lineTo(cx+fx*wf*k,cy+fy*wf*k);g.stroke();g.strokeStyle='#1e55c8';g.beginPath();g.moveTo(cx+3*k,cy);g.lineTo(cx+rx*wr*k,cy+ry*wr*k);g.stroke();g.setLineDash([]);
+ g.fillStyle='#13733a';g.beginPath();g.arc(cx+fx*wf*k,cy+fy*wf*k,5,0,7);g.fill();g.fillStyle='#1e55c8';g.beginPath();g.arc(cx+rx*wr*k,cy+ry*wr*k,5,0,7);g.fill();
+ return [wf,wr]}
+function chart(){const {g,w,h}=LAB.fit($('ct'));g.clearRect(0,0,w,h);const Y=v=>h/2-v*(h/2-14)/3.3;g.strokeStyle='#d5dbe2';g.beginPath();g.moveTo(0,Y(0));g.lineTo(w,Y(0));g.stroke();
+ g.fillStyle='#5b6874';g.font='11px sans-serif';g.fillText('+3',4,Y(3)+4);g.fillText('−3',4,Y(-3)+4);
+ const n=hist.length;[['f','#13733a'],['r','#1e55c8'],['z','#c9302c']].forEach(([k,c])=>{g.strokeStyle=c;g.lineWidth=k==='z'?3:2;g.beginPath();hist.forEach((p,i)=>{const x=w-(n-1-i)*2;i?g.lineTo(x,Y(p[k])):g.moveTo(x,Y(p[k]))});g.stroke()});
+ g.font='bold 12px sans-serif';g.fillStyle='#13733a';g.fillText('Компонента «вперёд»',w-170,14);g.fillStyle='#1e55c8';g.fillText('Компонента «вправо»',w-112,14);g.fillStyle='#c9302c';g.fillText('Истинное изменение',w-170,h-6)}
+function sceneB(dt){const {g,w,h}=LAB.fit($('cb'));g.clearRect(0,0,w,h);const cx=w/2,cy=h/2+10,s=Math.min(w,h)/15;
+ const om=VS/RS;phi+=om*dt;const x=cx+RS*s*Math.cos(phi),y=cy+RS*s*Math.sin(phi);
+ g.lineWidth=1;g.strokeStyle='#eef2f6';for(let i=-8;i<=8;i++){g.beginPath();g.moveTo(cx+i*s,0);g.lineTo(cx+i*s,h);g.stroke();g.beginPath();g.moveTo(0,cy+i*s);g.lineTo(w,cy+i*s);g.stroke()}
+ g.strokeStyle='#c5ccd6';g.setLineDash([5,5]);g.beginPath();g.arc(cx,cy,RS*s,0,7);g.stroke();g.setLineDash([]);
+ // 지나온 속도 화살표들 (몇 개)
+ for(let k=1;k<=5;k++){const p=phi-k*.5,px=cx+RS*s*Math.cos(p),py=cy+RS*s*Math.sin(p);g.globalAlpha=.18;arrow(g,px,py,px-Math.sin(p)*VS*s*.6,py+Math.cos(p)*VS*s*.6,'#13733a',2);g.globalAlpha=1}
+ const vx=-Math.sin(phi),vy=Math.cos(phi);arrow(g,x,y,x+vx*VS*s*.6,y+vy*VS*s*.6,'#13733a',4);
+ const acc=VS*VS/RS;arrow(g,x,y,x+(cx-x)/(RS*s)*acc*s*.25,y+(cy-y)/(RS*s)*acc*s*.25,'#c9302c',4);
+ g.save();g.translate(x,y);g.rotate(Math.atan2(vy,vx)+Math.PI/2);g.fillStyle='#16212b';g.fillRect(-7,-7,14,14);g.restore();
+ g.fillStyle='#13733a';g.font='bold 13px sans-serif';g.fillText('Скорость',x+vx*VS*s*.6+6,y+vy*VS*s*.6);g.fillStyle='#c9302c';g.fillText('Истинное изменение (к центру)',x+(cx-x)/(RS*s)*acc*s*.25+8,y+(cy-y)/(RS*s)*acc*s*.25+16);
+ return acc}
+LAB.loop(dt=>{
+ if(auto){TH=(TH+40*dt)%360;$('th').value=TH;autoT+=dt}else autoT=0;
+ let d=TH-lastTH;if(d>180)d-=360;if(d<-180)d+=360;turned+=Math.abs(d);rate=rate*.8+(d/Math.max(dt,1e-3))*.2;lastTH=TH;
+ const [wf,wr]=sceneA(dt);const om=rate*Math.PI/180;
+ const d1=[3*Math.cos(TH*Math.PI/180)*om,-3*Math.sin(TH*Math.PI/180)*om],cor=[-om*wr,om*wf],tr=[d1[0]+cor[0],d1[1]+cor[1]];
+ const mag=v=>Math.hypot(v[0],v[1])*((v[0]*d1[0]+v[1]*d1[1])>=0?1:-1);
+ $('thv').textContent=Math.round(TH)+'°';$('hd').textContent='Направление дрона '+Math.round(TH)+'°';$('rf').textContent=wf.toFixed(2);$('rr').textContent=wr.toFixed(2);
+ bar('b1',mag(d1),3,'#a35c00');bar('b2',mag(cor),3,'#9b3fb5');bar('b3',mag(tr),3,'#c9302c');$('n1').textContent=mag(d1).toFixed(2);$('n2').textContent=mag(cor).toFixed(2);$('n3').textContent=Math.abs(mag(tr))<.005?'0':mag(tr).toFixed(2);
+ hist.push({f:wf,r:wr,z:mag(tr)});if(hist.length>700)hist.shift();chart();
+ const acc=sceneB(dt);$('vsv').textContent=VS+' m/s';$('rsv').textContent=RS+' m';$('vf').textContent=VS;
+ bar('c1',0,16,'#a35c00');bar('c2',acc,16,'#9b3fb5');bar('c3',acc,16,'#c9302c');$('m2').textContent=acc.toFixed(1);$('m3').textContent=acc.toFixed(1);
+ $('cc').innerHTML='Истинное изменение = скорость² ÷ радиус = '+VS+'² ÷ '+RS+' = <b>'+acc.toFixed(1)+' м/с²</b> (к центру)';
+ if(turned>=360&&done(0))LAB.talk('#t2',[['sia','signal','① Полный круг! Числа прошли 3 → 0 → −3 → 0 → 3 и вернулись.']]);
+ if(autoT>3&&done(1))LAB.talk('#t2',[['asst','proud','② За 3 секунды автоповорота истинное изменение всё время 0. Ветер действительно не менялся.']]);
+ if(VS>=8&&done(2))LAB.talk('#t2',[['moa','sparkle','③ Вдвое большая скорость → вчетверо большее истинное изменение!'],['doc','verdict','Приборная панель всё время показывает «вперёд '+VS+'», хотя на деле направление непрерывно загибается. Без поправки этого не увидеть.']]);
+});
+}
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch04", "nodes": [{"id": "lab:term/true-change", "type": "Term", "label": {"ko": "진짜 변화", "en": "true-change", "ru": "Истинное изменение"}, "page": "ch04", "anchor": "#t0", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자가 변한 것과 실제로 변한 것을 구분해, 눈금(기준)이 돌아서 생긴 겉보기 변화를 걸러낸 변화이다."}}, {"id": "lab:concept/curl", "type": "Concept", "label": {"ko": "회전", "en": "Curl"}, "page": "ch04", "anchor": "#t0", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배)."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch04", "anchor": "#t2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/covariant-derivative", "type": "Concept", "label": {"ko": "공변미분", "en": "Covariant derivative"}, "page": "ch04", "anchor": "#q2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자(성분) 변화에서 눈금이 돈 몫을 빼고 남은 진짜 변화. ∇ = ∂ + Γ."}}, {"id": "lab:concept/derivative", "type": "Concept", "label": {"ko": "미분", "en": "Derivative"}, "page": "ch04", "anchor": "#q2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다."}}, {"id": "lab:topic/tensor-transformation", "type": "Topic", "label": {"ko": "텐서의 변환 법칙", "en": "Tensor transformation laws"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/true-change", "p": "lab:broader", "o": "lab:topic/tensor-transformation", "anchor": "#t0", "confidence": "medium"}, {"s": "lab:concept/curl", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#t0", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#t2", "confidence": "medium"}, {"s": "lab:concept/covariant-derivative", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#q2", "confidence": "medium"}, {"s": "lab:concept/derivative", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#q2", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"돌면서 보면 바람이 바뀐다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"공기 흐름 연구실","schema:about":[{"@id":"lab:term/true-change"},{"@id":"lab:concept/curl"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/covariant-derivative"},{"@id":"lab:concept/derivative"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/true-change","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"진짜 변화","@language":"ko"},{"@value":"true-change","@language":"en"}],"skos:definition":[{"@value":"숫자가 변한 것과 실제로 변한 것을 구분해, 눈금(기준)이 돌아서 생긴 겉보기 변화를 걸러낸 변화이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#t0","lab:broader":[{"@id":"lab:topic/tensor-transformation"}],"skos:broader":[{"@id":"lab:topic/tensor-transformation"}]},{"@id":"lab:concept/curl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"회전","@language":"ko"},{"@value":"Curl","@language":"en"}],"skos:definition":[{"@value":"∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#t0","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#t2","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/covariant-derivative","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"공변미분","@language":"ko"},{"@value":"Covariant derivative","@language":"en"}],"skos:definition":[{"@value":"숫자(성분) 변화에서 눈금이 돈 몫을 빼고 남은 진짜 변화. ∇ = ∂ + Γ.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#q2","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/derivative","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"미분","@language":"ko"},{"@value":"Derivative","@language":"en"}],"skos:definition":[{"@value":"곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#q2","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/tensor-transformation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"텐서의 변환 법칙","@language":"ko"},{"@value":"Tensor transformation laws","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "При вращении ветер меняется", "number": "05", "series": "Лаборатория воздушного потока", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/true-change", "lab:concept/curl", "lab:term/judgment", "lab:concept/covariant-derivative", "lab:concept/derivative"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/air_flow_lab/ch04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 돌면서 보면 바람이 바뀐다. 공기 흐름 연구실, v1.1.", "title_ko": "돌면서 보면 바람이 바뀐다", "series_ko": "공기 흐름 연구실", "suggestedCitation_ko": "안상선 (2026). 돌면서 보면 바람이 바뀐다. 공기 흐름 연구실, v1.1.", "language": ["ru"], "translationOf": "ch04.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

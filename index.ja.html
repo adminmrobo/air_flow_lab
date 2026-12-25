@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "air_flow_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空気の流れ研究室</title>
+<meta name="claude:search" content="アバボットのショウジョウバエ追跡大作戦 3編「空気中の動き」の目次ページです。渦が流れるアニメーションのバナーの下に、ドローン、粘り（レイノルズ数）、翼の失速、共変微分、AI代理モデル、風の中の追跡戦までの六つの章のインタラクティブ解説へ向かうアイソメトリックの学習マップ（読んだ章の表示、アバボットが次の章の前で待機）とカードや登場人物紹介があります。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:image" content="assets/cover_00.webp">
+<meta property="og:title" content="空気の流れ研究室 · アバボットのショウジョウバエ追跡大作戦 3編">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+.ban{position:relative;height:clamp(260px,36vw,380px);border:1px solid var(--rule);border-radius:16px;overflow:hidden;margin-top:16px;background:#fff}
+.ban canvas{width:100%;height:100%;display:block}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:block;border:1px solid var(--rule);border-radius:14px;padding:14px;text-decoration:none;color:var(--text);background:#fff;transition:transform .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--gfp)}
+.card .th{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px}.card svg{width:100%;height:64px;display:block;background:var(--panel);border-radius:8px;margin:8px 0}
+.card b{font-size:18px;display:block}
+.card span{font-size:14px;color:var(--muted)}
+.cast{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.cast div{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:12px;padding:6px 12px 6px 6px;font-size:14px}
+.cast img{width:48px;height:48px}
+.cover{position:relative;margin:0;background:linear-gradient(180deg,#dcefff,#ffffff 80%);aspect-ratio:16/9;max-height:72vh;width:100%;overflow:hidden;border-bottom:1px solid var(--rule)}
+.cover img.cv{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.cover .fallback{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.cover .line7{display:flex;gap:clamp(2px,1vw,14px);align-items:flex-end;margin-bottom:7%}
+.cover .line7 img{width:clamp(40px,7vw,96px);height:auto}
+.cover .line7 .vs{font-weight:700;color:var(--muted);font-size:clamp(14px,2vw,22px);align-self:center;padding:0 4px}
+.cover-chip{position:absolute;left:16px;bottom:14px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--rule);font-size:13px}
+.cover-badge{position:absolute;right:16px;top:14px;padding:3px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:12px;font-weight:700}
+.cover.has-img .fallback,.cover.has-img .cover-badge{display:none}
+@media(max-width:600px){.cover{max-height:none}.cover-badge{top:44px;left:12px;right:auto}.cover-chip{top:12px;bottom:auto;left:12px}}
+.mapw{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:start;margin-top:12px}
+@media(max-width:860px){.mapw{grid-template-columns:minmax(0,1fr)}}
+.isomap{border:1px solid var(--rule);border-radius:16px;background-color:#fff;background-image:linear-gradient(30deg,#eef2f6 1px,transparent 1px),linear-gradient(150deg,#eef2f6 1px,transparent 1px);background-size:34px 20px;overflow:hidden}
+.isomap svg{display:block;width:100%;height:auto}
+.isomap a{cursor:pointer}
+.isomap a:hover .top,.isomap a:focus-visible .top{fill:#e7f5ec}
+.isomap a:focus{outline:none}
+.isomap a:focus-visible .top{stroke:#e0b400;stroke-width:4}
+.start{border:2px solid var(--info);border-radius:14px;padding:12px 14px;background:var(--info-soft)}
+.start ol{margin:6px 0 0;padding-left:22px}
+.start li{margin:4px 0}
+.sband{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.sband a,.sband b{border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:14px;text-decoration:none;flex:none}.sband b{background:var(--gfp);color:#fff;border-color:var(--gfp)}
+.appcard{display:block;margin-top:12px;border:2px dashed var(--amber);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--text);background:var(--amber-soft)}.appcard b{display:block;font-size:18px;color:var(--amber)}.appcard span{font-size:15px;color:var(--muted)}
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="cover" id="cover" data-img="cover_01">
+  <div class="fallback" aria-hidden="true"><div class="line7"><img data-who="robo" data-mood="wow" alt=""><img data-who="sia" data-mood="smile" alt=""><img data-who="moa" data-mood="cheer" alt=""><img data-who="asst" data-mood="shock" alt=""><span class="vs">VS</span><img data-who="fly" data-mood="arms" alt=""><img data-who="doc" data-mood="front" alt=""><img data-who="x1" data-mood="hint" alt=""></div></div>
+  <span class="cover-chip">アバボットのショウジョウバエ追跡大作戦 · ③編</span><span class="cover-badge">表紙イラスト準備中</span>
+</header>
+<header class="hero"><div class="wrap">
+  <div class="series">アバボットのショウジョウバエ追跡大作戦 3編</div>
+  <nav class="sband" aria-label="シリーズ"><a href="https://adminmrobo.github.io/covariant_chase_lab/">① 共変微分 — 本当に曲がった分だけ測る</a><a href="https://adminmrobo.github.io/covariant_chase_lab/part2/index.html">② 追跡ドローンとジンバルロック</a><b aria-current="page">③ 空気中の動き（今回）</b></nav>
+  <h1>空気中の動き</h1>
+  <p class="lead">同じ空気なのに、ショウジョウバエは軽やかに抜けていき、ドローンは渦に揺さぶられます。六つの章で3Dに回し、レバーを動かし、自分で操縦しながらその理由を探します。</p>
+  <div class="ban"><canvas id="bn" aria-label="渦が流れるバナーアニメーション"></canvas></div>
+</div></header>
+
+<section class="wrap blk" style="padding-top:40px">
+  <h2>学習マップ</h2>
+  <p style="margin:0;color:var(--muted)">章の床板を押すとその章へ行けます。読んだ章は道が青くつながり、床板に確認マークがつきます。アバボットはまだ読んでいない次の章の前で待っています。</p>
+  <div class="mapw">
+    <div class="isomap"><svg id="imap" viewBox="0 0 1000 600" role="group" aria-label="六つの章の学習マップ"></svg></div>
+    <div>
+      <div class="start"><b>初めてならこの三つの章から</b><ol><li><a href="ch01.html">1章 ドローン</a> — 浮く原理</li><li><a href="ch03.html">3章 翼</a> — 力が崩れる瞬間</li><li><a href="ch06.html">6章 追跡戦</a> — すぐに操縦してみる</li></ol></div>
+      <div id="mapst" style="margin-top:10px;font-size:15px" aria-live="polite"></div>
+      <button class="bt" id="mapreset" style="margin-top:8px">読んだ記録を消す</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap blk" style="padding-top:40px">
+  <h2>六つの章</h2>
+  <div class="cards" id="cards"></div>
+  <a class="appcard" href="app.html"><b>応用編 · 空気抵抗を減らす</b><span>トラックの後ろの扉を下ろすと抵抗は減る？ そり選手は頭をどれくらい上げる？ 予測して確かめよう</span></a>
+  <a class="appcard" href="loop.html" style="border-color:var(--info);background:var(--info-soft)"><b style="color:var(--info)">付録 · 輪を回ると内側が見える</b><span>ストークスの定理 — 翼の力（3章）と地球儀の曲がり（1編）が同じ形になる理由</span></a>
+</section>
+
+<section class="wrap blk">
+  <h2>登場人物</h2>
+  <div class="cast" id="cast"></div>
+  <div class="lim">参考にした動画（円柱の後ろの流れ、翼の失速、ドローンの部品、密度、乱流計算の比較、失速した翼の後ろの渦の速度マップ、アイソメトリックの学習マップなど）の場面は、すべて直接作り直した説明用のモデルです。</div>
+</section>
+
+<script src="assets/sprites.js"></script>
+<script src="assets/lab.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const C=[
+ ['ch01.html','1章','アバボット、ドローンを作る','モーター四つで浮き、傾き、回る3Dドローン','<rect x="0" y="0" width="300" height="110" fill="#f6f8fa"/><line x1="100" y1="25" x2="200" y2="85" stroke="#5b6874" stroke-width="7"/><line x1="200" y1="25" x2="100" y2="85" stroke="#5b6874" stroke-width="7"/><circle cx="100" cy="25" r="20" fill="#e6eefb" stroke="#1e55c8" stroke-width="2"/><circle cx="200" cy="25" r="20" fill="#fcebea" stroke="#c9302c" stroke-width="2"/><circle cx="100" cy="85" r="20" fill="#fcebea" stroke="#c9302c" stroke-width="2"/><circle cx="200" cy="85" r="20" fill="#e6eefb" stroke="#1e55c8" stroke-width="2"/><rect x="138" y="43" width="24" height="24" rx="5" fill="#16212b"/>'],
+ ['ch02.html','2章','空気はねばねばしている？','流れの数字一つで渦を読む','<circle cx="70" cy="55" r="22" fill="#2a2f38"/><path d="M95 40 q20 -20 40 0 t40 0 t40 0 t40 0" fill="none" stroke="#c9302c" stroke-width="3"/><path d="M95 70 q20 20 40 0 t40 0 t40 0 t40 0" fill="none" stroke="#0b7a86" stroke-width="3"/><circle cx="150" cy="45" r="9" fill="none" stroke="#c9302c" stroke-width="2"/><circle cx="210" cy="66" r="9" fill="none" stroke="#0b7a86" stroke-width="2"/>'],
+ ['ch03.html','3章','翼が崩れる瞬間','迎え角15°を超えると流れが剥がれる','<path d="M60 70 Q120 25 230 78 Q130 70 60 70z" fill="#2a2f38"/><line x1="120" y1="62" x2="120" y2="12" stroke="#13733a" stroke-width="5"/><path d="M112 20 l8 -12 l8 12z" fill="#13733a"/><path d="M180 50 q15 -15 25 0 t25 0" fill="none" stroke="#c9302c" stroke-width="2"/>'],
+ ['ch04.html','4章','回りながら見ると風が変わる','回転補正 = 共変微分','<line x1="20" y1="55" x2="280" y2="55" stroke="#c5ccd6"/><line x1="150" y1="5" x2="150" y2="105" stroke="#c5ccd6"/><line x1="150" y1="55" x2="230" y2="55" stroke="#a35c00" stroke-width="5"/><line x1="150" y1="55" x2="195" y2="18" stroke="#13733a" stroke-width="4"/><line x1="150" y1="55" x2="187" y2="100" stroke="#1e55c8" stroke-width="4"/><path d="M175 55 A25 25 0 0 0 168 38" fill="none" stroke="#9b3fb5" stroke-width="2"/>'],
+ ['ch05.html','5章','AIが空気を学ぶ','小さなニューラルネットワークが翼の曲線を学習','<polyline points="30,95 70,78 110,60 150,40 190,28 220,40 260,60" fill="none" stroke="#9b3fb5" stroke-width="4"/>'+[[30,92],[60,82],[90,70],[120,55],[150,42],[180,30]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#13733a"/>').join('')+'<rect x="200" y="5" width="95" height="100" fill="#c9302c" fill-opacity=".08"/>'],
+ ['ch06.html','6章 · 実戦練習場','追跡戦 2ラウンド','風の中の3D追跡、操縦方式の比較','<path d="M30 80 C80 20 150 100 200 40 S260 30 270 50" fill="none" stroke="#0b7a86" stroke-width="3"/><path d="M60 30 C120 70 180 10 270 50" fill="none" stroke="#c93030" stroke-width="3"/><circle cx="270" cy="50" r="8" fill="#c93030"/>'+[0,1,2,3].map(i=>'<line x1="'+(40+i*60)+'" y1="100" x2="'+(70+i*60)+'" y2="95" stroke="#a35c00" stroke-width="2"/>').join('')]];
+$('cards').innerHTML=C.map((c,i)=>'<a class="card" href="'+c[0]+'"><img class="th" src="assets/cover_0'+(i+1)+'.webp" alt="" loading="lazy"><svg viewBox="0 0 300 110" aria-hidden="true">'+c[4]+'</svg><small style="color:var(--gfp);font-weight:700">'+c[1]+'</small><b>'+c[2]+'</b><span>'+c[3]+'</span></a>').join('');
+const P=[['robo','happy','アバボット','ドローンを飛ばした張本人'],['sia','smile','インターンのシア','速度・大きさの測定'],['moa','cheer','インターンのモア','記録係'],['asst','smile','助手のハル','数字で判定'],['fly','point','ショウジョウバエ研究員','疑って指摘する'],['doc','front','博士','ショウジョウバエ編のコーチ'],['x1','hint','未公開 X1〜X3','応援席']];
+$('cast').innerHTML=P.map(p=>'<div><img data-who="'+p[0]+'" data-mood="'+p[1]+'" alt="" aria-hidden="true"><span><b>'+p[2]+'</b><br>'+p[3]+'</span></div>').join('');LAB.fill($('cast'));
+
+// 공부 지도
+{const svg=$('imap'),NS='http://www.w3.org/2000/svg';const seen=LAB.seen();
+ const T=[[180,150],[500,150],[820,150],[820,410],[500,410],[180,410]];
+ const W=230,H=115,D=22;
+ const ICO=C.map(c=>c[4]);
+ let html='';
+ // 길
+ for(let i=0;i<5;i++){const a=T[i],b=T[i+1],ok=seen.includes(C[i][0])&&seen.includes(C[i+1][0]);
+  const mid=i===2?' L'+(a[0]+150)+' '+a[1]+' L'+(b[0]+150)+' '+b[1]:'';
+  html+='<path d="M'+a[0]+' '+a[1]+mid+' L'+b[0]+' '+b[1]+'" fill="none" stroke="'+(ok?'#1e55c8':'#9aa7b4')+'" stroke-width="'+(ok?5:3)+'" stroke-dasharray="'+(ok?'0':'8 8')+'"/>'}
+ T.forEach((p,i)=>{const [x,y]=p,c=C[i],ok=seen.includes(c[0]);
+  html+='<a href="'+c[0]+'" aria-label="'+c[1]+' '+c[2]+(ok?'（既読）':'')+'"><g>'+
+  '<path d="M'+(x-W/2)+' '+y+' L'+x+' '+(y+H/2)+' L'+x+' '+(y+H/2+D)+' L'+(x-W/2)+' '+(y+D)+'z" fill="#c9d3de"/>'+
+  '<path d="M'+(x+W/2)+' '+y+' L'+x+' '+(y+H/2)+' L'+x+' '+(y+H/2+D)+' L'+(x+W/2)+' '+(y+D)+'z" fill="#aeb9c6"/>'+
+  '<path class="top" d="M'+x+' '+(y-H/2)+' L'+(x+W/2)+' '+y+' L'+x+' '+(y+H/2)+' L'+(x-W/2)+' '+y+'z" fill="'+(ok?'#eef5ff':'#ffffff')+'" stroke="'+(ok?'#1e55c8':'#c5ccd6')+'" stroke-width="2"/>'+
+  '<g transform="translate('+(x-78)+','+(y-118)+')"><rect x="-4" y="-4" width="164" height="68" rx="8" fill="#fff" stroke="#16212b" stroke-width="2"/><svg x="0" y="0" width="156" height="60" viewBox="0 0 300 110">'+ICO[i]+'</svg><path d="M70 64 L78 92 L86 64z" fill="#16212b"/></g>'+
+  '<text x="'+(x-W/2+18)+'" y="'+(y+H/2+D+26)+'" font-size="20" font-weight="700" fill="#16212b">'+c[1]+' '+c[2]+'</text>'+
+  (ok?'<circle cx="'+(x+W/2-26)+'" cy="'+(y-4)+'" r="15" fill="#1e55c8"/><path d="M'+(x+W/2-34)+' '+(y-4)+' l6 6 l11 -12" fill="none" stroke="#fff" stroke-width="3.5"/>':'')+
+  '</g></a>'});
+ html+='<image id="walker" width="80" height="80" href="" x="0" y="0"/>';
+ svg.innerHTML=html;
+ const S=window.SPRITE||{};const wk=svg.querySelector('#walker');if(S.robo_happy)wk.setAttribute('href',S.robo_happy);
+ let tgt=C.findIndex(c=>!seen.includes(c[0]));const all=tgt<0;if(all)tgt=5;
+ $('mapst').innerHTML=all?'<b>六つの章をすべて読みました。</b>アバボットが追跡戦の床板で休んでいます。':(seen.length?'読んだ章 <b>'+seen.filter(s=>C.some(c=>c[0]===s)).length+'個</b> · 次は <a href="'+C[tgt][0]+'">'+C[tgt][1]+' '+C[tgt][2]+'</a>':'まだ読んだ章がありません。アバボットが1章の前で待っています。');
+ const pts=[];for(let i=0;i<tgt;i++){const a=T[i],b=T[i+1];if(i===2){pts.push([a,[a[0]+150,a[1]]],[[a[0]+150,a[1]],[b[0]+150,b[1]]],[[b[0]+150,b[1]],b])}else pts.push([a,b])}
+ let k=0,u=0,tt=0;
+ LAB.loop(dt=>{tt+=dt;let x,y;if(k<pts.length){u+=dt*2.2;if(u>=1){u=0;k++}}
+  if(k<pts.length){const [a,b]=pts[k];x=a[0]+(b[0]-a[0])*u;y=a[1]+(b[1]-a[1])*u}else{const p=T[tgt];x=p[0];y=p[1]+Math.sin(tt*4)*4}
+  wk.setAttribute('x',x-40+(k>=pts.length?-70:0));wk.setAttribute('y',y-70)});
+ $('mapreset').onclick=()=>{LAB.unsee();location.reload()};
+}
+// 표지 그림
+{const cov=$('cover');const ci=new Image();ci.onload=()=>{ci.className='cv';ci.alt='白い研究室の透明な風洞で、円柱の後ろに渦が交互に流れ、ショウジョウバエ研究員とドローンを飛ばしたアバボットが向き合い、研究室の仲間が見守る表紙';cov.prepend(ci);cov.classList.add('has-img')};ci.src='assets/cover_00.webp'}
+// 배너
+const cv=$('bn');const S=window.SPRITE||{};const im={};for(const k of ['fly_point','robo_calc'])if(S[k]){im[k]=new Image();im[k].src=S[k]}
+const N=700,Q=[...Array(N)].map(()=>({x:Math.random()*14-3,y:(Math.random()*2-1)*2.6,px:0,py:0}));let V=[],t=0,nx=0,fl=1;
+LAB.loop(dt=>{t+=dt;if(t>=nx){nx=t+1.6;fl=-fl;V.push({x:1.3,y:.45*fl,g:-2.6*fl})}for(const v of V){v.x+=.8*dt}V=V.filter(v=>v.x<12);
+ const {g,w,h}=LAB.fit(cv);const s=Math.min(w/13,h/5.4),ox=w*.22,oy=h/2,X=x=>ox+x*s,Y=y=>oy-y*s;
+ if(cv._w!==w){g.fillStyle='#fff';g.fillRect(0,0,w,h);cv._w=w}g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,0,w,h);g.lineWidth=1.4;
+ for(const q of Q){q.px=q.x;q.py=q.y;const r2=q.x*q.x+q.y*q.y,qq=r2*r2;let u=1-(q.x*q.x-q.y*q.y)/qq,v=-2*q.x*q.y/qq;if(q.x>0)u-=.4*Math.exp(-q.y*q.y/.7);
+  for(const c of V){const dx=q.x-c.x,dy=q.y-c.y,d=dx*dx+dy*dy+.25;u+=-c.g*dy/(6.283*d);v+=c.g*dx/(6.283*d)}
+  q.x+=u*dt*1.3;q.y+=v*dt*1.3;const rr=q.x*q.x+q.y*q.y;if(rr<1.02){const k=1.01/Math.sqrt(rr);q.x*=k;q.y*=k;q.px=q.x;q.py=q.y}
+  if(q.x>11||Math.abs(q.y)>2.8){q.x=-3;q.y=(Math.random()*2-1)*2.6;q.px=q.x;q.py=q.y}
+  g.strokeStyle=q.py>0?'rgba(201,48,44,.7)':'rgba(11,122,134,.7)';g.beginPath();g.moveTo(X(q.px),Y(q.py));g.lineTo(X(q.x),Y(q.y));g.stroke()}
+ g.fillStyle='#2a2f38';g.beginPath();g.arc(X(0),Y(0),s,0,7);g.fill();
+ const z=Math.min(110,h*.3);
+ if(im.fly_point&&im.fly_point.complete){g.clearRect(w*.72-6,h*.16+Math.sin(t*5)*10-6,z+12,z+12);g.drawImage(im.fly_point,w*.72,h*.16+Math.sin(t*5)*10,z,z)}
+ if(im.robo_calc&&im.robo_calc.complete){g.clearRect(w*.83-6,h*.55+Math.sin(t*2)*6-6,z+12,z+12);g.drawImage(im.robo_calc,w*.83,h*.55+Math.sin(t*2)*6,z,z)}
+});
+}
+</script>
+</body>
+</html>
